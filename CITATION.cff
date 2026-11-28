@@ -3,8 +3,20 @@ message: "If you cite this methodology manuscript or its archived benchmark arti
 title: "Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery"
 version: "1.0"
 date-released: "2026-11-27"
+doi: "10.5281/zenodo.24626946"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1"
 license: CC-BY-4.0
 repository-code: "https://github.com/mathesis-papers/human-in-the-loop-automated-research"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24626946"
+    description: "Version v1.0 exact archive DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.24626945"
+    description: "All-versions Concept DOI on Zenodo"
+  - type: url
+    value: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1"
+    description: "Published v1.0 reading page on Mathesis"
 authors:
   - given-names: Chloe
     family-names: Chew
