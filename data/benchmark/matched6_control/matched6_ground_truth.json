@@ -1,0 +1,182 @@
+[
+  {
+    "blind_id": "mc_01",
+    "problem_id": "mp_01",
+    "category": "quant-ph",
+    "domain": "Quantum Information",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2611.15431v1",
+    "raw_chars": 233710,
+    "sanitized_chars": 36065
+  },
+  {
+    "blind_id": "mc_02",
+    "problem_id": "mp_03",
+    "category": "math.NT",
+    "domain": "Number Theory",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2610.29608v1",
+    "raw_chars": 15575,
+    "sanitized_chars": 15612
+  },
+  {
+    "blind_id": "mc_03",
+    "problem_id": "mp_01",
+    "category": "quant-ph",
+    "domain": "Quantum Information",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2611.15431v1",
+    "raw_chars": 15534,
+    "sanitized_chars": 15106
+  },
+  {
+    "blind_id": "mc_04",
+    "problem_id": "mp_05",
+    "category": "math.GR",
+    "domain": "Group Theory & Cellular Automata",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2610.20329v1",
+    "raw_chars": 26646,
+    "sanitized_chars": 24539
+  },
+  {
+    "blind_id": "mc_05",
+    "problem_id": "mp_04",
+    "category": "cs.IT",
+    "domain": "Information Theory",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2611.01064v1",
+    "raw_chars": 15962,
+    "sanitized_chars": 15957
+  },
+  {
+    "blind_id": "mc_06",
+    "problem_id": "mp_05",
+    "category": "math.GR",
+    "domain": "Group Theory & Cellular Automata",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2610.20329v1",
+    "raw_chars": 17809,
+    "sanitized_chars": 17864
+  },
+  {
+    "blind_id": "mc_07",
+    "problem_id": "mp_03",
+    "category": "math.NT",
+    "domain": "Number Theory",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2610.29608v1",
+    "raw_chars": 70633,
+    "sanitized_chars": 36065
+  },
+  {
+    "blind_id": "mc_08",
+    "problem_id": "mp_03",
+    "category": "math.NT",
+    "domain": "Number Theory",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2610.29608v1",
+    "raw_chars": 16199,
+    "sanitized_chars": 16239
+  },
+  {
+    "blind_id": "mc_09",
+    "problem_id": "mp_02",
+    "category": "math.CO",
+    "domain": "Graph Theory & Combinatorics",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2610.24059v1",
+    "raw_chars": 30495,
+    "sanitized_chars": 28868
+  },
+  {
+    "blind_id": "mc_10",
+    "problem_id": "mp_06",
+    "category": "cs.FL",
+    "domain": "Formal Languages & Combinatorics on Words",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2610.39941v2",
+    "raw_chars": 17513,
+    "sanitized_chars": 17525
+  },
+  {
+    "blind_id": "mc_11",
+    "problem_id": "mp_02",
+    "category": "math.CO",
+    "domain": "Graph Theory & Combinatorics",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2610.24059v1",
+    "raw_chars": 16983,
+    "sanitized_chars": 16934
+  },
+  {
+    "blind_id": "mc_12",
+    "problem_id": "mp_06",
+    "category": "cs.FL",
+    "domain": "Formal Languages & Combinatorics on Words",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2610.39941v2",
+    "raw_chars": 71306,
+    "sanitized_chars": 36065
+  },
+  {
+    "blind_id": "mc_13",
+    "problem_id": "mp_05",
+    "category": "math.GR",
+    "domain": "Group Theory & Cellular Automata",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2610.20329v1",
+    "raw_chars": 18228,
+    "sanitized_chars": 18258
+  },
+  {
+    "blind_id": "mc_14",
+    "problem_id": "mp_04",
+    "category": "cs.IT",
+    "domain": "Information Theory",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2611.01064v1",
+    "raw_chars": 16345,
+    "sanitized_chars": 16435
+  },
+  {
+    "blind_id": "mc_15",
+    "problem_id": "mp_02",
+    "category": "math.CO",
+    "domain": "Graph Theory & Combinatorics",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2610.24059v1",
+    "raw_chars": 14084,
+    "sanitized_chars": 13693
+  },
+  {
+    "blind_id": "mc_16",
+    "problem_id": "mp_01",
+    "category": "quant-ph",
+    "domain": "Quantum Information",
+    "arm": "ai_only_exec",
+    "collab_arxiv": "2611.15431v1",
+    "raw_chars": 17233,
+    "sanitized_chars": 17225
+  },
+  {
+    "blind_id": "mc_17",
+    "problem_id": "mp_06",
+    "category": "cs.FL",
+    "domain": "Formal Languages & Combinatorics on Words",
+    "arm": "ai_only_prose",
+    "collab_arxiv": "2610.39941v2",
+    "raw_chars": 15261,
+    "sanitized_chars": 15251
+  },
+  {
+    "blind_id": "mc_18",
+    "problem_id": "mp_04",
+    "category": "cs.IT",
+    "domain": "Information Theory",
+    "arm": "hitl_collab",
+    "collab_arxiv": "2611.01064v1",
+    "raw_chars": 28410,
+    "sanitized_chars": 27578
+  }
+]

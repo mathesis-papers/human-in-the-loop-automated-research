@@ -1,0 +1,1140 @@
+{
+  "n_problems": 6,
+  "n_manuscripts": 18,
+  "n_blind_evaluations": 54,
+  "agreement": {
+    "kendall_W_overall_N18": 0.963,
+    "kendall_W_tech5_N18": 0.843
+  },
+  "objective_ground_truth": {
+    "ai_only_prose": {
+      "n_problems": 6,
+      "checkpoints_passed": 13,
+      "checkpoints_total": 18,
+      "checkpoints_pct": 72.2,
+      "full_resolution_no_false_claims": 4,
+      "false_main_claims_total": 0,
+      "papers_with_false_main_claims": 0,
+      "fatal_proof_gaps_total": 0,
+      "papers_with_formal_or_certified_verif": 0
+    },
+    "ai_only_exec": {
+      "n_problems": 6,
+      "checkpoints_passed": 18,
+      "checkpoints_total": 18,
+      "checkpoints_pct": 100.0,
+      "full_resolution_no_false_claims": 6,
+      "false_main_claims_total": 0,
+      "papers_with_false_main_claims": 0,
+      "fatal_proof_gaps_total": 0,
+      "papers_with_formal_or_certified_verif": 3
+    },
+    "hitl_collab": {
+      "n_problems": 6,
+      "checkpoints_passed": 18,
+      "checkpoints_total": 18,
+      "checkpoints_pct": 100.0,
+      "full_resolution_no_false_claims": 6,
+      "false_main_claims_total": 0,
+      "papers_with_false_main_claims": 0,
+      "fatal_proof_gaps_total": 0,
+      "papers_with_formal_or_certified_verif": 3
+    }
+  },
+  "judges": {
+    "codex_gpt61sol": {
+      "by_arm": {
+        "ai_only_prose": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 9.23,
+            "sd": 0.18,
+            "median": 9.25,
+            "min": 9.0,
+            "max": 9.5
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 9.17,
+            "sd": 0.14,
+            "median": 9.2,
+            "min": 9.0,
+            "max": 9.3
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 8.75,
+            "sd": 0.21,
+            "median": 8.7,
+            "min": 8.5,
+            "max": 9.0
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 4.85,
+            "sd": 1.08,
+            "median": 4.7,
+            "min": 3.4,
+            "max": 6.6
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.03,
+            "sd": 0.08,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.2
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 8.92,
+            "sd": 0.26,
+            "median": 9.0,
+            "min": 8.5,
+            "max": 9.2
+          },
+          "overall": {
+            "n": 6,
+            "mean": 6.28,
+            "sd": 0.82,
+            "median": 6.3,
+            "min": 5.0,
+            "max": 7.4
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 8.18,
+            "sd": 0.2,
+            "median": 8.22,
+            "min": 7.88,
+            "max": 8.42
+          }
+        },
+        "ai_only_exec": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 9.2,
+            "sd": 0.06,
+            "median": 9.2,
+            "min": 9.1,
+            "max": 9.3
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 9.23,
+            "sd": 0.16,
+            "median": 9.25,
+            "min": 9.0,
+            "max": 9.4
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 8.4,
+            "sd": 0.55,
+            "median": 8.6,
+            "min": 7.5,
+            "max": 9.0
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 5.85,
+            "sd": 1.51,
+            "median": 5.65,
+            "min": 4.3,
+            "max": 7.8
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.17,
+            "sd": 0.41,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 8.92,
+            "sd": 0.17,
+            "median": 9.0,
+            "min": 8.7,
+            "max": 9.1
+          },
+          "overall": {
+            "n": 6,
+            "mean": 6.87,
+            "sd": 1.04,
+            "median": 7.0,
+            "min": 5.6,
+            "max": 8.0
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 8.32,
+            "sd": 0.38,
+            "median": 8.38,
+            "min": 7.76,
+            "max": 8.72
+          }
+        },
+        "hitl_collab": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 8.75,
+            "sd": 0.6,
+            "median": 8.85,
+            "min": 7.7,
+            "max": 9.5
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 9.2,
+            "sd": 0.26,
+            "median": 9.2,
+            "min": 8.9,
+            "max": 9.5
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 8.23,
+            "sd": 0.66,
+            "median": 8.15,
+            "min": 7.4,
+            "max": 9.0
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 7.58,
+            "sd": 0.84,
+            "median": 7.3,
+            "min": 6.8,
+            "max": 8.7
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 8.55,
+            "sd": 0.48,
+            "median": 8.6,
+            "min": 7.8,
+            "max": 9.1
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 8.75,
+            "sd": 0.36,
+            "median": 8.8,
+            "min": 8.2,
+            "max": 9.2
+          },
+          "overall": {
+            "n": 6,
+            "mean": 8.22,
+            "sd": 0.46,
+            "median": 8.15,
+            "min": 7.7,
+            "max": 8.8
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 8.5,
+            "sd": 0.36,
+            "median": 8.5,
+            "min": 8.16,
+            "max": 8.88
+          }
+        }
+      },
+      "paired_overall": {
+        "hitl_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 1.93,
+          "paired_perm_p": 0.03125
+        },
+        "hitl_vs_exec": {
+          "wins": 5,
+          "ties": 1,
+          "losses": 0,
+          "mean_delta": 1.35,
+          "paired_perm_p": 0.0625
+        },
+        "exec_vs_prose": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 3,
+          "mean_delta": 0.58,
+          "paired_perm_p": 0.40625
+        }
+      },
+      "paired_tech5_no_lit": {
+        "hitl_vs_prose": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 2,
+          "mean_delta": 0.32,
+          "paired_perm_p": 0.1875
+        },
+        "hitl_vs_exec": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "mean_delta": 0.18,
+          "paired_perm_p": 0.28125
+        },
+        "exec_vs_prose": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 2,
+          "mean_delta": 0.14,
+          "paired_perm_p": 0.4375
+        }
+      }
+    },
+    "claude_opus55": {
+      "by_arm": {
+        "ai_only_prose": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 7.72,
+            "sd": 0.44,
+            "median": 7.75,
+            "min": 7.2,
+            "max": 8.3
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 7.13,
+            "sd": 1.19,
+            "median": 7.4,
+            "min": 5.5,
+            "max": 8.5
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 5.47,
+            "sd": 0.99,
+            "median": 5.5,
+            "min": 4.0,
+            "max": 6.8
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 4.12,
+            "sd": 0.98,
+            "median": 3.9,
+            "min": 3.0,
+            "max": 5.8
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.5,
+            "sd": 0.0,
+            "median": 1.5,
+            "min": 1.5,
+            "max": 1.5
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 6.97,
+            "sd": 0.43,
+            "median": 6.8,
+            "min": 6.6,
+            "max": 7.8
+          },
+          "overall": {
+            "n": 6,
+            "mean": 5.0,
+            "sd": 0.72,
+            "median": 5.0,
+            "min": 3.9,
+            "max": 6.0
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 6.28,
+            "sd": 0.5,
+            "median": 6.21,
+            "min": 5.82,
+            "max": 7.08
+          }
+        },
+        "ai_only_exec": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 7.92,
+            "sd": 0.28,
+            "median": 8.0,
+            "min": 7.5,
+            "max": 8.3
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 7.88,
+            "sd": 0.33,
+            "median": 7.9,
+            "min": 7.5,
+            "max": 8.4
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 6.85,
+            "sd": 0.61,
+            "median": 7.1,
+            "min": 6.0,
+            "max": 7.5
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 4.92,
+            "sd": 1.02,
+            "median": 4.75,
+            "min": 3.9,
+            "max": 6.6
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.5,
+            "sd": 0.0,
+            "median": 1.5,
+            "min": 1.5,
+            "max": 1.5
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 7.23,
+            "sd": 0.41,
+            "median": 7.45,
+            "min": 6.5,
+            "max": 7.5
+          },
+          "overall": {
+            "n": 6,
+            "mean": 5.62,
+            "sd": 0.58,
+            "median": 5.7,
+            "min": 4.9,
+            "max": 6.4
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 6.96,
+            "sd": 0.41,
+            "median": 6.95,
+            "min": 6.5,
+            "max": 7.6
+          }
+        },
+        "hitl_collab": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 8.2,
+            "sd": 0.49,
+            "median": 8.35,
+            "min": 7.3,
+            "max": 8.6
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 8.62,
+            "sd": 0.35,
+            "median": 8.7,
+            "min": 8.1,
+            "max": 9.0
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 7.9,
+            "sd": 0.88,
+            "median": 8.0,
+            "min": 6.7,
+            "max": 8.8
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 6.27,
+            "sd": 1.0,
+            "median": 6.1,
+            "min": 5.3,
+            "max": 7.8
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 6.92,
+            "sd": 0.81,
+            "median": 7.15,
+            "min": 5.6,
+            "max": 7.9
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 7.4,
+            "sd": 0.48,
+            "median": 7.4,
+            "min": 6.7,
+            "max": 8.1
+          },
+          "overall": {
+            "n": 6,
+            "mean": 7.25,
+            "sd": 0.64,
+            "median": 7.35,
+            "min": 6.3,
+            "max": 7.8
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 7.68,
+            "sd": 0.46,
+            "median": 7.81,
+            "min": 6.84,
+            "max": 8.1
+          }
+        }
+      },
+      "paired_overall": {
+        "hitl_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 2.25,
+          "paired_perm_p": 0.03125
+        },
+        "hitl_vs_exec": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 1.63,
+          "paired_perm_p": 0.03125
+        },
+        "exec_vs_prose": {
+          "wins": 4,
+          "ties": 1,
+          "losses": 1,
+          "mean_delta": 0.62,
+          "paired_perm_p": 0.1875
+        }
+      },
+      "paired_tech5_no_lit": {
+        "hitl_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 1.4,
+          "paired_perm_p": 0.03125
+        },
+        "hitl_vs_exec": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 0.72,
+          "paired_perm_p": 0.03125
+        },
+        "exec_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 0.68,
+          "paired_perm_p": 0.03125
+        }
+      }
+    },
+    "google_gemini": {
+      "by_arm": {
+        "ai_only_prose": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 8.67,
+            "sd": 0.32,
+            "median": 8.65,
+            "min": 8.3,
+            "max": 9.2
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 8.25,
+            "sd": 0.76,
+            "median": 8.55,
+            "min": 7.2,
+            "max": 9.0
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 7.48,
+            "sd": 0.37,
+            "median": 7.4,
+            "min": 7.2,
+            "max": 8.2
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 5.65,
+            "sd": 1.61,
+            "median": 5.7,
+            "min": 3.5,
+            "max": 8.4
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.38,
+            "sd": 0.32,
+            "median": 1.5,
+            "min": 1.0,
+            "max": 1.8
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 7.82,
+            "sd": 0.37,
+            "median": 7.75,
+            "min": 7.4,
+            "max": 8.3
+          },
+          "overall": {
+            "n": 6,
+            "mean": 5.53,
+            "sd": 1.09,
+            "median": 5.5,
+            "min": 3.9,
+            "max": 7.3
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 7.57,
+            "sd": 0.46,
+            "median": 7.68,
+            "min": 6.82,
+            "max": 8.08
+          }
+        },
+        "ai_only_exec": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 8.78,
+            "sd": 0.47,
+            "median": 8.9,
+            "min": 8.0,
+            "max": 9.2
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 8.82,
+            "sd": 0.44,
+            "median": 8.9,
+            "min": 8.2,
+            "max": 9.3
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 8.3,
+            "sd": 0.5,
+            "median": 8.45,
+            "min": 7.4,
+            "max": 8.8
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 6.55,
+            "sd": 1.48,
+            "median": 6.95,
+            "min": 4.8,
+            "max": 8.4
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 1.5,
+            "sd": 0.32,
+            "median": 1.5,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 8.22,
+            "sd": 0.29,
+            "median": 8.25,
+            "min": 7.8,
+            "max": 8.6
+          },
+          "overall": {
+            "n": 6,
+            "mean": 6.55,
+            "sd": 1.0,
+            "median": 6.75,
+            "min": 5.3,
+            "max": 7.8
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 8.13,
+            "sd": 0.53,
+            "median": 8.18,
+            "min": 7.38,
+            "max": 8.76
+          }
+        },
+        "hitl_collab": {
+          "correctness_rigor": {
+            "n": 6,
+            "mean": 9.15,
+            "sd": 0.23,
+            "median": 9.15,
+            "min": 8.8,
+            "max": 9.4
+          },
+          "claim_calibration": {
+            "n": 6,
+            "mean": 9.35,
+            "sd": 0.19,
+            "median": 9.35,
+            "min": 9.1,
+            "max": 9.6
+          },
+          "verification_grounding": {
+            "n": 6,
+            "mean": 8.9,
+            "sd": 0.49,
+            "median": 8.85,
+            "min": 8.4,
+            "max": 9.5
+          },
+          "novelty_significance": {
+            "n": 6,
+            "mean": 8.28,
+            "sd": 0.6,
+            "median": 8.25,
+            "min": 7.6,
+            "max": 9.3
+          },
+          "literature_attribution": {
+            "n": 6,
+            "mean": 9.12,
+            "sd": 0.26,
+            "median": 9.2,
+            "min": 8.6,
+            "max": 9.3
+          },
+          "clarity_exposition": {
+            "n": 6,
+            "mean": 8.98,
+            "sd": 0.18,
+            "median": 8.95,
+            "min": 8.8,
+            "max": 9.2
+          },
+          "overall": {
+            "n": 6,
+            "mean": 8.77,
+            "sd": 0.23,
+            "median": 8.8,
+            "min": 8.4,
+            "max": 9.0
+          },
+          "tech5_no_lit": {
+            "n": 6,
+            "mean": 8.93,
+            "sd": 0.19,
+            "median": 8.97,
+            "min": 8.7,
+            "max": 9.2
+          }
+        }
+      },
+      "paired_overall": {
+        "hitl_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 3.23,
+          "paired_perm_p": 0.03125
+        },
+        "hitl_vs_exec": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 2.22,
+          "paired_perm_p": 0.03125
+        },
+        "exec_vs_prose": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "mean_delta": 1.02,
+          "paired_perm_p": 0.15625
+        }
+      },
+      "paired_tech5_no_lit": {
+        "hitl_vs_prose": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 1.36,
+          "paired_perm_p": 0.03125
+        },
+        "hitl_vs_exec": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "mean_delta": 0.8,
+          "paired_perm_p": 0.03125
+        },
+        "exec_vs_prose": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "mean_delta": 0.56,
+          "paired_perm_p": 0.09375
+        }
+      }
+    }
+  },
+  "per_problem": [
+    {
+      "problem_id": "mp_01",
+      "category": "quant-ph",
+      "collab_arxiv": "2611.15431v1",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_03",
+          "checkpoints_score": 1,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 6.5,
+            "claude_opus55": 5.0,
+            "google_gemini": 5.8
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.26,
+            "claude_opus55": 7.08,
+            "google_gemini": 7.92
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_16",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 8.0,
+            "claude_opus55": 6.4,
+            "google_gemini": 7.8
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.72,
+            "claude_opus55": 7.6,
+            "google_gemini": 8.76
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_01",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 8.0,
+            "claude_opus55": 7.8,
+            "google_gemini": 9.0
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.2,
+            "claude_opus55": 7.7,
+            "google_gemini": 8.92
+          }
+        }
+      }
+    },
+    {
+      "problem_id": "mp_02",
+      "category": "math.CO",
+      "collab_arxiv": "2610.24059v1",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_15",
+          "checkpoints_score": 0,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 5.0,
+            "claude_opus55": 3.9,
+            "google_gemini": 3.9
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 7.88,
+            "claude_opus55": 5.86,
+            "google_gemini": 6.82
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_11",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 7.5,
+            "claude_opus55": 5.8,
+            "google_gemini": 7.2
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.5,
+            "claude_opus55": 7.2,
+            "google_gemini": 8.44
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_09",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 8.7,
+            "claude_opus55": 7.8,
+            "google_gemini": 9.0
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.8,
+            "claude_opus55": 8.1,
+            "google_gemini": 9.2
+          }
+        }
+      }
+    },
+    {
+      "problem_id": "mp_03",
+      "category": "math.NT",
+      "collab_arxiv": "2610.29608v1",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_08",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 5.9,
+            "claude_opus55": 4.6,
+            "google_gemini": 5.4
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.02,
+            "claude_opus55": 5.82,
+            "google_gemini": 7.26
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_02",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 5.8,
+            "claude_opus55": 5.0,
+            "google_gemini": 5.5
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 7.76,
+            "claude_opus55": 6.5,
+            "google_gemini": 7.92
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_07",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 7.8,
+            "claude_opus55": 6.9,
+            "google_gemini": 8.4
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.16,
+            "claude_opus55": 7.52,
+            "google_gemini": 8.7
+          }
+        }
+      }
+    },
+    {
+      "problem_id": "mp_04",
+      "category": "cs.IT",
+      "collab_arxiv": "2611.01064v1",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_05",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 7.4,
+            "claude_opus55": 6.0,
+            "google_gemini": 7.3
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.42,
+            "claude_opus55": 6.5,
+            "google_gemini": 8.08
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_14",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 7.8,
+            "claude_opus55": 6.0,
+            "google_gemini": 7.1
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.66,
+            "claude_opus55": 6.86,
+            "google_gemini": 8.54
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_18",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 8.8,
+            "claude_opus55": 7.8,
+            "google_gemini": 8.8
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.88,
+            "claude_opus55": 7.98,
+            "google_gemini": 9.02
+          }
+        }
+      }
+    },
+    {
+      "problem_id": "mp_05",
+      "category": "math.GR",
+      "collab_arxiv": "2610.20329v1",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_13",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 6.8,
+            "claude_opus55": 5.5,
+            "google_gemini": 5.6
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.18,
+            "claude_opus55": 5.92,
+            "google_gemini": 7.68
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_06",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 6.5,
+            "claude_opus55": 5.6,
+            "google_gemini": 6.4
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.26,
+            "claude_opus55": 7.04,
+            "google_gemini": 7.76
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_04",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": true,
+          "overall": {
+            "codex_gpt61sol": 8.3,
+            "claude_opus55": 6.9,
+            "google_gemini": 8.8
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.8,
+            "claude_opus55": 7.92,
+            "google_gemini": 9.02
+          }
+        }
+      }
+    },
+    {
+      "problem_id": "mp_06",
+      "category": "cs.FL",
+      "collab_arxiv": "2610.39941v2",
+      "arms": {
+        "ai_only_prose": {
+          "blind_id": "mc_17",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 6.1,
+            "claude_opus55": 5.0,
+            "google_gemini": 5.2
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.34,
+            "claude_opus55": 6.5,
+            "google_gemini": 7.68
+          }
+        },
+        "ai_only_exec": {
+          "blind_id": "mc_10",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 5.6,
+            "claude_opus55": 4.9,
+            "google_gemini": 5.3
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.02,
+            "claude_opus55": 6.56,
+            "google_gemini": 7.38
+          }
+        },
+        "hitl_collab": {
+          "blind_id": "mc_12",
+          "checkpoints_score": 3,
+          "false_main_claims": 0,
+          "fatal_proof_gaps": 0,
+          "formal_verif": false,
+          "overall": {
+            "codex_gpt61sol": 7.7,
+            "claude_opus55": 6.3,
+            "google_gemini": 8.6
+          },
+          "tech5_no_lit": {
+            "codex_gpt61sol": 8.18,
+            "claude_opus55": 6.84,
+            "google_gemini": 8.74
+          }
+        }
+      }
+    }
+  ]
+}

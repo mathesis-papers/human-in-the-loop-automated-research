@@ -1,0 +1,8 @@
+{
+  "problem_id": "mp_06",
+  "arm": "ai_only_exec",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "wall_seconds": 428.1,
+  "chars": 17506
+}

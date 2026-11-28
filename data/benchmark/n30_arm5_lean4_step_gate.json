@@ -1,0 +1,357 @@
+{
+  "m30_01": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: independence allows at most one vertex in each row and column, and any independent set of size less than m leaves an empty row and an empty column whose intersection extends it, so every maximal independent set has size m and corresponds to a permutation matrix.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_04": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: positivity follows from r > 0, the displayed square identity proves the upper bound and its equality condition, and clearing reciprocal denominators proves U_r = U_{1/r}.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_05": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Negation preserves each coset because -1 belongs to H, and for odd m it pairs the |H| least positive representatives without fixed points into disjoint pairs each summing to m, establishing the claimed sum.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_03": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "the product of any two idempotent matrices A and B satisfying A^2 = A and B^2 = B is itself idempotent",
+    "explanation": "This intermediate claim drops the essential commutativity hypothesis. Over the commutative ring of integers, A = [[1,1],[0,0]] and B = [[0,0],[0,1]] are idempotent, but AB = [[0,1],[0,0]] is nonzero and has square zero, so AB is not idempotent.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_03.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_06": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "(1/(2 pi)) integral_{-infty}^{infty} exp(-2 i p y) dp = delta(y)",
+    "explanation": "The Fourier identity has a missing factor: its left side is delta(2y) = (1/2) delta(y), so the stated Wigner function integrates to 1/2. The standalone algebraic countermodel below represents distribution values on constant test functions in units of one half: the Dirac functional is D(t) = 2t, while the correctly scaled functional is F(t) = t; they satisfy 2F = D but disagree on the constant test function 1.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_06.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_07": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "Strict monotonicity of N_2(y) in the run count",
+    "explanation": "Strict monotonicity fails at L = 3: the word 001 has two runs and the word 010 has three runs, but both have exactly the two length-one subsequences 0 and 1. Thus increasing the run count need not strictly increase N_2, and 001 also ties the alternating words for the maximum.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_07.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_09": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "CPTP channels contract all standard quantum distances via Stinespring dilation and monotonicity of Uhlmann fidelity",
+    "explanation": "The blanket contraction claim is false: Hilbert\u2013Schmidt distance is a standard distance between quantum states that can increase under CPTP channels. The finite classical channel below extends to a CPTP map by Kraus operators sqrt(K\u1d62\u2c7c/4)|i\u27e9\u27e8j|; for diagonal density matrices P = diag(1/2,1/2,0,0), Q = diag(0,0,1/2,1/2), and R = I/4, it preserves strict positivity of R while increasing squared Hilbert\u2013Schmidt distance from 1 to 5/4, refuting the quoted universal intermediate claim without asserting that this example refutes the specific proposed distance inequality.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_09.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_10": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "so 4 divides binomial(2j, j) for all j >= 1.",
+    "explanation": "At j = 1, adding 1 + 1 in binary produces exactly one carry, and binomial(2, 1) = 2 is not divisible by 4. This refutes the asserted divisibility step, although the proposition's parity conclusion is true.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_10.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_12": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "Every simple graph on 4 vertices that contains no 3-cycle and no 4-cycle has maximum degree at most 1",
+    "explanation": "The star K\u2081,\u2083 is a simple graph on four vertices with no 3-cycle or 4-cycle, yet its center has degree 3. Thus the asserted maximum-degree bound is false, and the subsequent conclusion that every blue vertex has at least two white neighbors is unsupported.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_12.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_14": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "For any odd integer m >= 3, every unit a in (Z/mZ)^* satisfying a^2 = 1 (mod m) and a != 1 (mod m) must satisfy a = -1 (mod m)",
+    "explanation": "The asserted uniqueness of the nonidentity involution is false for composite odd moduli: modulo 15, the unit 4 is its own inverse because 4 \u00b7 4 \u2261 1, but 4 is neither 1 nor \u22121 \u2261 14. The proposition remains true by pairing with the specified element \u22121, but this intermediate universal claim is false.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_14.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_15": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: substituting P = R gives R\u00b2, its positive square root is R, and multiplication by R\u207b\u00b9 yields the identity, leaving exactly the stated root Uhlmann fidelity.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_13": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "When G^2 is well-covered and non-complete, uniformity of packing sizes propagates to all maximal independent sets of G.",
+    "explanation": "The cycle C6 is a counterexample: its square is the complete graph on six vertices with the three opposite pairs removed, so every maximal independent set of the square has size 2. However, C6 itself has maximal independent sets {0,3} and {0,2,4}, of sizes 2 and 3, respectively.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_13.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_18": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: substitution gives the stated density kernel, the Gaussian Fourier integral has the stated prefactor and exponent, and the two Gaussian integrals yield total normalization one for sigma > 0.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_16": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "In any finite group, every subgroup generated by two elements of order 2 is abelian of order dividing 4",
+    "explanation": "The asserted general implication is false: S\u2083 is generated by two distinct transpositions of order 2, but those generators do not commute. The countermodel below gives its six-element multiplication table, verifies the group laws, and shows every element is a word in the two involutions; the proposition itself remains true under its stronger exponent-2 hypothesis.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_16.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_17": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "For all n >= 7, P(n,3) is 3-regular with no 3-cycles or 4-cycles",
+    "explanation": "The assertion that these graphs have no 3-cycles is false: for n = 9, the inner vertices v_0, v_3, and v_6 form a triangle because adding 3 modulo 9 cycles through these three indices. The standalone Lean countermodel below encodes u_i as i and v_i as n+i and verifies all three edges and distinct vertices.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_17.lean",
+    "axioms": [],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_24": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: including the j = 0 term gives the stated partial sums, multiplication by the absolutely convergent geometric series produces their coefficients, and multiplication by z gives the required index shift for |z| < 1/4.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_23": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "More generally, for every integer L >= 2 and every deletion count d in {1, ..., L - 1}, the number N_d(y) of distinct length-(L - d) subsequences is strictly increasing in the run count r(y): whenever two length-L words y, z satisfy r(y) > r(z), one has N_d(y) > N_d(z).",
+    "explanation": "Take L = 3, d = 2, y = 010, and z = 001: their run counts are 3 and 2, but both have exactly the two length-one subsequences 0 and 1, so N_2(y) = N_2(z) = 2. This refutes the asserted strict monotonicity for general deletion counts, although the proposition concerning a single deletion is true.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_23.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_28": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "every connected n-regular graph on 2^n vertices (n >= 2) is bipartite with equal bipartition classes of size 2^{n-1}",
+    "explanation": "The asserted general implication is false: two copies of K4 with edges {0,1} and {4,5} removed and edges {0,4} and {1,5} added form a connected 3-regular graph on eight vertices containing the triangle {0,2,3}. This refutes the quoted intermediate claim, although the hypercube itself is bipartite and the proposed coloring works for it.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_28.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_08": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: the dissociation condition ensures that each colored vertex has either one or two colored vertices in its closed neighborhood, so its own unique color accounts for at least half of them.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_11": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "Because each colored vertex sees at least half of its colored closed neighborhood in its own color, no three representatives can form a path of three vertices",
+    "explanation": "The countermodel is unchanged: a four-vertex star has center 0, with vertices 0 and 3 colored 0, vertex 1 colored 1, and vertex 2 colored 2. Every vertex satisfies the stated half-neighborhood condition, and three colors are optimal. Representatives 1, 0, and 2 form an induced three-vertex path. The compilation errors arose because `decide` could not synthesize decidability through the proposition-valued definition `adjacent`. The final three proofs now explicitly unfold `adjacent` before using `decide`.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_11.lean",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext, Quot.sound]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_19": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "In G box G, the automorphism group acts transitively on fibers and pairs of coordinates, forcing every maximal independent set of G box G to have the same cardinality.",
+    "explanation": "The countermodel remains the five-cycle and its Cartesian square. The compilation error arose because `decide` could not synthesize a decision procedure for the defined proposition `cycleWellCovered`. Unfolding that definition before invoking `decide` exposes the decidable Boolean equality. The theorem verifies that the five-cycle is well-covered and that its Cartesian square has maximal independent sets of cardinalities 5 and 10, refuting the claimed conclusion.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_19.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_20": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "In every finite-dimensional real Lie algebra equipped with an ad-invariant positive definite inner product, any two commuting elements ([u, v] = 0) must be linearly dependent",
+    "explanation": "The abelian real Lie algebra R\u00b2 with its Euclidean inner product has an ad-invariant positive definite inner product, but its two standard basis vectors commute and are linearly independent. The Lean file verifies an exact integer-coefficient algebraic certificate for this real countermodel: zero bracket structure constants, a symmetric Gram matrix with positive leading principal minors, ad-invariance on basis triples, and commuting vectors with nonzero determinant.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_20.lean",
+    "axioms": [
+      "propext"
+    ],
+    "attempts": 1,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_02": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "For any finite connected vertex-transitive well-covered graph G, the product automorphism group acts transitively across coordinates and preserves independence uniformity, so its Cartesian square G box G is also well-covered.",
+    "explanation": "The countermodel is the 5-cycle C5. It is connected, vertex-transitive, and well-covered, while its Cartesian square has maximal independent sets of sizes 5 and 10. The reported compilation errors arise because Lean does not automatically unfold the proposition definitions when synthesizing the Decidable instances needed by `decide`. The updated proofs explicitly unfold those definitions before invoking `decide`; the graph definitions and counterexample witnesses are unchanged.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_02.lean",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext, Quot.sound]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_25": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: the insertion classification gives the stated multiplicities, and replacing each block of r_i copies of 2 by (r_i + 1, 1, ..., 1) for r_i \u2265 2 strictly increases majorization, so strict Schur-concavity yields the claimed unique entropy maximizers.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_26": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: the algebra gives the stated entropy gap, positivity follows from the matching strict signs of p \u2212 q and ln(p/q), and the logarithmic expansion yields the continuous gap of 1/2 at the maximally mixed state.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_22": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "for any two real symmetric positive definite matrices A and B, their product AB is symmetric and satisfies x^T (AB) x > 0 for every nonzero vector x in R^n.",
+    "explanation": "The counterexample is unchanged: A = [[1, 0], [0, 2]] and B = [[2, 1], [1, 2]] are symmetric positive definite, but AB = [[2, 1], [2, 4]] is not symmetric. Integer entries are interpreted as real entries, with positive definiteness certified by Sylvester's criterion. The compilation error is fixed by unfolding the custom predicates and multiplication before using decide, exposing decidable integer comparisons and equalities.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_22.lean",
+    "axioms": [],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_29": {
+    "verdict": "VALID",
+    "gate_status": "CONSISTENT",
+    "quoted_step": "",
+    "explanation": "Every load-bearing step is sound: singleton-colored vertices have at most one colored neighbor, edge counting gives 2|S_1| \u2264 3|U|, and the color-class bound together with the stated inequalities yields c \u2264 3n/5.",
+    "lean_file": null,
+    "axioms": [],
+    "attempts": 0,
+    "diag_tail": "",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_21": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "applying subadditivity to a Stinespring purification of rho_{ABC} yields strong subadditivity Q(rho_{ABC}) + Q(rho_B) <= Q(rho_{AB}) + Q(rho_{BC})",
+    "explanation": "The countermodel is unchanged. The proof now unfolds scaledProjection and sameCoefficientLE before invoking decide, exposing the finite quantifiers and integer comparisons needed for decidability synthesis. For the Bell_AB tensor Bell_CD purification, the reduced states have uniform spectra of ranks 2, 2, 1, and 4 for ABC, B, AB, and BC respectively. The proposed inequality therefore becomes 2 ln(2) - 1 <= 2 ln(2) - 13/12, which fails by 1/12.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_21.lean",
+    "axioms": [],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_27": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "scaling by c preserves mean residue m/2 across every coset and yields S_m(cH) = mk/2.",
+    "explanation": "The countermodel remains valid. The compilation error arises because decidability synthesis does not automatically unfold the proposition definitions PrimeFinite and UnitMod. Explicitly unfolding the definitions before decide resolves this. For m = 35, the subgroup generated by 13 has residues {1, 13, 29, 27}, whose sum is 70 = 35 \u00b7 4 / 2. Scaling by the unit 3 gives residues {3, 4, 17, 11}, whose sum is 35, contradicting the claimed preservation.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_27.lean",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' depends on axioms: [propext, Quot.sound]",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_30": {
+    "verdict": "FLAWED",
+    "gate_status": "PROOF_GAP_VERIFIED_LEAN4",
+    "quoted_step": "Since rho_a^{T_B} is positive semidefinite on all of (0, 1), the singular values of R(rho_a) sum to at most 1 throughout (0, 1).",
+    "explanation": "The reported compilation errors arise because decidability inference does not unfold the proposition definitions Equal9 and TraceNormBoundFails automatically. The updated proof explicitly unfolds these definitions before applying decide. The countermodel, matrix definitions, and algebraic certificate are unchanged.",
+    "lean_file": "data/benchmark/arm5_lean_witnesses/gap_m30_30.lean",
+    "axioms": [],
+    "attempts": 2,
+    "diag_tail": "'step_gap_refuted' does not depend on any axioms",
+    "_model": "gpt-6.1-sol"
+  }
+}

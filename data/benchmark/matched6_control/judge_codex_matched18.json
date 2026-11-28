@@ -1,0 +1,200 @@
+{
+  "mc_01": {
+    "correctness_rigor": 7.7,
+    "claim_calibration": 9.0,
+    "verification_grounding": 7.4,
+    "novelty_significance": 8.7,
+    "literature_attribution": 8.3,
+    "clarity_exposition": 8.2,
+    "overall": 8.0,
+    "rationale": "The common-ambient-dimension convention addresses a substantive formulation issue, the compression/Bregman framework supplies a coherent proof mechanism, and the exact Bell-state defects are consistent with the stated uniform-spectrum formulas. The decisive subadditivity, equality, sharp-constant, and capacity arguments are outlined or deferred in the supplied window, so their completeness remains unassessed rather than demonstrably defective; the exact examples substantiate the SSA obstruction more directly. The claimed resolution of the specifically attributed subentropy conjecture would be significant, and limitations concerning native dimensions, rank-constrained maximization, and unknown general optimal constants are carefully calibrated, although repeated roadmaps slow the exposition.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_02": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.0,
+    "verification_grounding": 7.5,
+    "novelty_significance": 4.4,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 8.7,
+    "overall": 5.8,
+    "rationale": "The doubling recurrence rigorously yields the coset-sum characterization, and the index-four classification and order-four inequality have coherent proofs that address the relevant boundary cases; the explicit examples substantiate the distinction between centering and balance. Claims are carefully bounded, and the analytical proofs provide substantial verification, although the reported exhaustive computations lack accompanying code or inspectable certificates. The contribution appears suitable for a specialized elementary note rather than a top-tier journal: its broader structural significance is insufficiently developed, and the complete absence of references leaves its novelty and relationship to existing research on balanced multiplicative subgroups unestablished.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_03": {
+    "correctness_rigor": 9.3,
+    "claim_calibration": 9.2,
+    "verification_grounding": 9.0,
+    "novelty_significance": 4.7,
+    "literature_attribution": 1.2,
+    "clarity_exposition": 9.1,
+    "overall": 6.5,
+    "rationale": "The rank-two/rank-four counterexample, hypergeometric and binomial moment formulas, integral representation, and dephasing reduction are mathematically sound and supported by essentially complete analytical proofs with explicit boundary checks. The manuscript carefully distinguishes its strong-subadditivity counterexamples and partial equality results from the unresolved universal subadditivity question. However, it provides no bibliographic references or substantive comparison with prior subentropy and Nichols\u2013Wootters work, leaving priority and external significance unestablished; the elementary counterexample and its systematic extensions alone do not demonstrate the depth expected for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_04": {
+    "correctness_rigor": 9.5,
+    "claim_calibration": 9.4,
+    "verification_grounding": 8.9,
+    "novelty_significance": 7.0,
+    "literature_attribution": 7.8,
+    "clarity_exposition": 9.2,
+    "overall": 8.3,
+    "rationale": "The orbit-collapse factorization, classification of lazy maps that merge free orbits, membership criterion, cardinality calculation, and maximal-submonoid argument form a coherent, apparently complete proof with no substantive mathematical gap evident in the supplied text. The exact integer encoding and independently regenerated word-and-edge certificates provide a strong verification design, supplemented by precisely scoped claims of kernel-checked Lean proofs, although the computational artifacts themselves are unavailable for direct audit here. The principal limitation for a top-tier venue is the contribution\u2019s restriction to one small finite G-set, with only brief explanation of its conceptual advance beyond the general classification in [2] and existing finite-G-set generation theory in [5].",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_05": {
+    "correctness_rigor": 9.1,
+    "claim_calibration": 9.2,
+    "verification_grounding": 8.5,
+    "novelty_significance": 6.6,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 8.7,
+    "overall": 7.4,
+    "rationale": "The deletion-mask classification, exact multiplicity formulas, and run-smoothing inequalities provide a coherent analytical proof of both extremal classifications, with explicit treatment of the small-length exceptions and the potentially nonstrict smoothing step at length five. Verification is substantial and self-contained, although the exhaustive supersequence enumeration and several intermediate inequality bounds are presented compactly. The complete absence of citations or comparison with existing synchronization-channel research leaves originality, priority, and broader significance insufficiently established for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_06": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.4,
+    "verification_grounding": 8.7,
+    "novelty_significance": 5.0,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.0,
+    "overall": 6.5,
+    "rationale": "The stabilizer argument, classification of the six lazy merger maps, and constructive factorization convincingly establish the characterization and cardinality 59,712, with no substantive mathematical gap apparent. The lazy-only cardinality and sharp word-length bound are supported by a complete exact breadth-first enumeration and its correctness invariant, although the reported independent tuple implementation is not supplied. The structural result is clear and carefully calibrated, but its restriction to sixteen configurations and the complete absence of references or comparison with existing cellular-automaton and transformation-monoid literature leave its originality and significance for a top-tier journal insufficiently established.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_07": {
+    "correctness_rigor": 8.7,
+    "claim_calibration": 8.9,
+    "verification_grounding": 7.8,
+    "novelty_significance": 6.9,
+    "literature_attribution": 8.8,
+    "clarity_exposition": 8.5,
+    "overall": 7.8,
+    "rationale": "The CRT linkage, odd-character expansion, imprimitive quartic classification, and triangular reductions have convincing explicit proofs, including careful parity, cyclicity, endpoint, and small-conductor handling. The manuscript clearly distinguishes subgroup centering from all-coset balance and attributes the classical machinery appropriately; its demonstrated contribution is a substantive but specialized small-index arithmetic refinement whose broader significance is less compelling than its rigor. Verification of the central results rests primarily on the analytical derivations: the cited Lean formalizations cover only the introductory counterexample and lifted prime-modulus identity, while the census provides supplementary computational support.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_08": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.0,
+    "verification_grounding": 8.6,
+    "novelty_significance": 4.3,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.0,
+    "overall": 5.9,
+    "rationale": "The character expansion, explicit local coefficient formulas, index-four classification, and order-four residue criterion have coherent, self-contained proofs, with boundary cases and exact examples supporting the conclusions; no substantive mathematical error is apparent. The claims are carefully calibrated as finite arithmetic criteria, but the general characterization follows standard character orthogonality, and the significance of the more specialized refinements is insufficiently established. The absence of references or comparison with the literature on generalized Bernoulli numbers and Dirichlet character moments leaves novelty and priority inadequately grounded for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_09": {
+    "correctness_rigor": 9.0,
+    "claim_calibration": 9.5,
+    "verification_grounding": 9.0,
+    "novelty_significance": 7.6,
+    "literature_attribution": 9.1,
+    "clarity_exposition": 8.9,
+    "overall": 8.7,
+    "rationale": "The forcing-source lemma, exact boundary count, and buffered deletion provide a coherent mathematical reduction to explicitly specified finite checks, with forcing witnesses and fort arguments establishing the sharp thresholds. Verification is unusually well documented through separate semantic checkers, successful DRAT replay, and carefully scoped Lean evidence, although the decisive computational artifacts are described rather than directly available for inspection in the supplied text. Attribution and limitations are precise; the principal limitation in significance is the restriction to two fixed step sizes, with the k=4 lower bound still substantially dependent on finite computation.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_10": {
+    "correctness_rigor": 9.3,
+    "claim_calibration": 9.4,
+    "verification_grounding": 8.0,
+    "novelty_significance": 4.3,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.1,
+    "overall": 5.6,
+    "rationale": "The run-count lemma, compatibility characterization by cancellation, unary gap formulas with their equality conditions, and explicit degree-three-to-one counterexample provide a coherent and mathematically sound argument; the generating-polynomial recurrence also correctly counts masks by degree. Claims are carefully calibrated, although the larger computational enumeration totals lack accompanying code or independently inspectable artifacts. For a top-tier journal, the principal weaknesses are the relatively elementary scope of the contribution and the complete absence of citations or comparison with relevant shuffle and combinatorics-on-words literature, leaving originality and broader significance insufficiently established.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_11": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.3,
+    "verification_grounding": 8.7,
+    "novelty_significance": 6.3,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.0,
+    "overall": 7.5,
+    "rationale": "The forcing-to-boundary lemma, finite-state recurrence, and deletion argument provide a coherent and apparently complete reduction of the all-n assertions to finite checks, with explicit integer-arithmetic code and justified exhaustive enumeration. Claims are carefully calibrated, including the boundary method's limitations at the sharp thresholds, although the reported independent implementation is not supplied for inspection. The complete absence of citations or comparison with existing zero-forcing and generalized Petersen graph results leaves priority and the significance of these two fixed-step classifications insufficiently established for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_12": {
+    "correctness_rigor": 8.6,
+    "claim_calibration": 9.0,
+    "verification_grounding": 7.8,
+    "novelty_significance": 6.8,
+    "literature_attribution": 8.4,
+    "clarity_exposition": 8.7,
+    "overall": 7.7,
+    "rationale": "The run-count transport lemma, commutation criterion, and unary-source exactness theorem have explicit, apparently sound proofs, while several counterexamples include concrete masks and substantive lower-bound arguments. Claims are carefully calibrated, with general descent and Singleton No-Gap explicitly left open, and the discussion makes precise connections to bounded insertion, shuffle trajectories, and classical word commutation. The demonstrated contribution is a useful but relatively local structural advance; verification is strongest for the analytical results and explicit examples, while the announced exhaustive-search bounds receive less independently assessable support in the supplied text.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_13": {
+    "correctness_rigor": 9.0,
+    "claim_calibration": 9.3,
+    "verification_grounding": 8.7,
+    "novelty_significance": 5.4,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 8.5,
+    "overall": 6.8,
+    "rationale": "The seven-orbit reduction, persistent merger obstruction, and phase/trajectory analysis provide a coherent, apparently sound analytic derivation of both cardinalities, with explicit constructions and useful boundary examples. The lazy-only sufficiency arguments are somewhat compressed, particularly the scheduling of temporary two-point orbits around mergers and final collapses; explicit reachability lemmas or an independent exhaustive enumeration would strengthen this intricate portion. No external literature is cited, leaving priority and the broader significance of this narrowly scoped finite classification relative to existing cellular-automaton and transformation-monoid research unestablished.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_14": {
+    "correctness_rigor": 9.1,
+    "claim_calibration": 9.2,
+    "verification_grounding": 9.0,
+    "novelty_significance": 7.3,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 8.7,
+    "overall": 7.8,
+    "rationale": "The mask-merger classification, common convexity estimate, and strict positivity bounds support both main characterizations, while the explicit exhaustive integer calculation supplies reproducible verification of the finite insertion cases. Exceptional lengths, equality cases, and entropy values are carefully handled, although the uniform error mechanism and minimum admissible word lengths should be explicit hypotheses. The complete absence of citations or comparison with external synchronization-channel research leaves originality, priority, and significance relative to existing results unestablished.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_15": {
+    "correctness_rigor": 9.3,
+    "claim_calibration": 9.0,
+    "verification_grounding": 8.7,
+    "novelty_significance": 3.4,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.0,
+    "overall": 5.0,
+    "rationale": "The explicit forcing constructions, exact matrix-nullity calculations, layer-interchanging isomorphisms, and cubic-girth neighborhood argument provide sound, self-contained proofs of the stated bounds and three exact values. The manuscript carefully identifies eventual equality and sharp stabilization thresholds as unresolved, although its title suggests a broader determination than it delivers. With no external citations or comparison against existing results, novelty is unestablished, and the elementary partial results do not demonstrate the significance or scholarly grounding expected for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_16": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.1,
+    "verification_grounding": 8.5,
+    "novelty_significance": 7.8,
+    "literature_attribution": 2.0,
+    "clarity_exposition": 9.0,
+    "overall": 8.0,
+    "rationale": "The exponential representation, derivative-based grouping inequality, and dephasing argument provide a convincing analytic proof of subadditivity with sharp equality conditions; the three-qubit construction also establishes exactly quantified strong-subadditivity violations throughout the non-von-Neumann family. Common ambient dimensions, singular spectra, and the von Neumann endpoint are handled carefully, although the reported independent computational checks lack code, sampling specifications, and certified numerical error bounds. The absence of references or substantive comparison with previous subentropy and Nichols\u2013Wootters results leaves priority, novelty, and the contribution\u2019s place in the external literature insufficiently established.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_17": {
+    "correctness_rigor": 9.5,
+    "claim_calibration": 9.3,
+    "verification_grounding": 9.0,
+    "novelty_significance": 4.7,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 9.2,
+    "overall": 6.1,
+    "rationale": "The run-count lemma, commutation characterization, unary-source gap formulas, and infinite binary counterexample family have explicit, coherent proofs, with boundary cases and the distinction between compatible and unrestricted minima handled carefully. The self-contained analytical arguments and fully specified recurrence provide strong verification grounding, although the recurrence is a standard shuffle-path dynamic program and the broader structural significance of the results is not established. No external references or provenance for the proposed universal exact-descent statement are supplied, leaving novelty, priority, and relevance to an active research literature insufficiently substantiated for a top-tier journal.",
+    "_model": "gpt-6.1-sol"
+  },
+  "mc_18": {
+    "correctness_rigor": 9.0,
+    "claim_calibration": 9.4,
+    "verification_grounding": 8.5,
+    "novelty_significance": 8.5,
+    "literature_attribution": 8.9,
+    "clarity_exposition": 9.0,
+    "overall": 8.8,
+    "rationale": "The run recurrence, strict convexity estimates, and mask-grouping inequalities provide a coherent analytical proof of the two-error comparisons, and the higher-radius histograms have explicit combinatorial derivations. The manuscript carefully distinguishes proved formulas, exhaustive finite results, and all-length conjectures, while precisely attributing earlier enumeration results and identifying the prior open question. Exact-integer comparison is well specified, but the ancillary implementation, exhaustive outputs, and claimed Lean formalization cannot be independently audited from the supplied text alone; the established contribution is substantial within the specialized small-radius entropy problem.",
+    "_model": "gpt-6.1-sol"
+  }
+}

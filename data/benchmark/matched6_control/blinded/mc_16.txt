@@ -1,0 +1,413 @@
+TITLE: Subadditivity and strong subadditivity for quantum subentropy and the Nichols-Wootters entropy family
+
+Abstract
+
+Quantum subentropy is subadditive in every finite dimension, with equality precisely when at least one marginal is pure. More generally, every Nichols–Wootters entropy, evaluated on the joint state and its marginals in a common ambient dimension, is subadditive. At the von Neumann endpoint, equality holds precisely for product states; at every other member, equality requires a pure marginal. These conclusions also hold for convex mixtures of the family, including its continuous binomial interpolation. Strong subadditivity fails for every non-von-Neumann member. A single three-qubit state, consisting of a maximally entangled pair and an independent maximally mixed qubit, supplies all the counterexamples. Its subentropy violation is exactly \(1/12\). The proof of subadditivity uses an exponential-variable representation of the entropies and a strict grouping inequality obtained from elementary symmetric polynomials. All statements include zero eigenvalues and degenerate spectra.
+
+1. Introduction and Definitions
+
+The questions considered here are whether subentropy and the Nichols–Wootters interpolating entropies satisfy the two fundamental entropy inequalities, and when subadditivity is saturated. Subadditivity holds throughout the family. Its equality structure changes immediately upon leaving von Neumann entropy: a product of two mixed states gives a strict inequality for every other member. This strictness also provides the obstruction to strong subadditivity.
+
+The ambient dimension must be specified. Let \(n\) be a positive integer, and pad every spectrum under consideration with zeros to length \(n\). In a bipartite comparison we require \(n\geq d_A d_B\), and in a tripartite comparison \(n\geq d_A d_B d_C\). The same \(n\) and the same family parameter are used in every term.
+
+For \(x=(x_1,\ldots,x_k)\) with distinct positive entries, define
+\[
+q_k(x)=-
+\sum_{i=1}^{k}
+\frac{x_i^k\log x_i}
+{\prod_{j\ne i}(x_i-x_j)}.
+\tag{1}
+\]
+All logarithms are natural. Continuous extension defines this function on the nonnegative orthant, including \(q_k(0)=0\). The extension and its uniqueness will follow from an integral representation below.
+
+For a probability vector \(p\) of length \(n\), the discrete Nichols–Wootters entropies are
+\[
+R_k^{(n)}(p)=
+\binom{n-1}{k-1}^{-1}
+\sum_{\substack{T\subseteq\{1,\ldots,n\}\\|T|=k}}
+q_k(p_T),
+\qquad 1\leq k\leq n.
+\tag{2}
+\]
+For a density matrix, the notation means evaluation on its padded spectrum. The endpoints are
+\[
+R_1^{(n)}(\rho)=S(\rho)=-\operatorname{Tr}\rho\log\rho,
+\qquad
+R_n^{(n)}(\rho)=Q(\rho).
+\tag{3}
+\]
+The second endpoint is unchanged by zero padding and agrees with the rank-based definition in the question.
+
+We also consider every convex mixture
+\[
+F_w^{(n)}=\sum_{k=1}^{n}w_kR_k^{(n)},
+\qquad w_k\geq0,\quad \sum_kw_k=1.
+\tag{4}
+\]
+This includes the continuous binomial interpolation
+\[
+\mathcal R_\alpha^{(n)}
+=
+\sum_{k=1}^{n}
+\binom{n-1}{k-1}
+\alpha^{k-1}(1-\alpha)^{n-k}R_k^{(n)},
+\quad 0\leq\alpha\leq1,
+\tag{5}
+\]
+whose endpoints are \(\mathcal R_0=S\) and \(\mathcal R_1=Q\).
+
+Thus both the discrete family and its continuous interpolation have an explicit meaning. Keeping a common ambient dimension is essential for the intermediate discrete entropies, which generally change under zero padding.
+
+2. Main Theorems
+
+Theorem 1. For every finite-dimensional bipartite state,
+\[
+F_w^{(n)}(\rho_{AB})
+\leq
+F_w^{(n)}(\rho_A)+F_w^{(n)}(\rho_B).
+\tag{6}
+\]
+The equality conditions are exactly as follows:
+
+(a) If \(w_1=1\), equality holds if and only if
+\[
+\rho_{AB}=\rho_A\otimes\rho_B.
+\tag{7}
+\]
+
+(b) If \(w_1<1\), equality holds if and only if at least one marginal has rank one.
+
+Consequently, subentropy satisfies
+\[
+Q(\rho_{AB})\leq Q(\rho_A)+Q(\rho_B),
+\tag{8}
+\]
+with equality precisely when one marginal is pure. For the continuous interpolation, the equality condition is (7) at \(\alpha=0\), and a pure marginal is necessary and sufficient at every \(\alpha>0\).
+
+Theorem 2. Fix \(n\geq8\). The functional \(F_w^{(n)}\) satisfies strong subadditivity for every allowed tripartite state if and only if \(w_1=1\).
+
+An explicit counterexample for every \(w_1<1\) is
+\[
+\rho_{ABC}
+=
+|\Phi\rangle\langle\Phi|_{AB}\otimes\frac{I_C}{2},
+\qquad
+|\Phi\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}.
+\tag{9}
+\]
+Write
+\[
+a_j=\frac{(k-1)_{\underline j}}{(n-1)_{\underline j}},
+\qquad j=1,2,3,
+\tag{10}
+\]
+where \(z_{\underline j}=z(z-1)\cdots(z-j+1)\). The strong-subadditivity violation for \(R_k^{(n)}\), with the left side minus the right side, is exactly
+\[
+\Delta_{n,k}
+=
+R_k^{(n)}(\rho_{ABC})+R_k^{(n)}(\rho_B)
+-R_k^{(n)}(\rho_{AB})-R_k^{(n)}(\rho_{BC})
+=
+\frac{a_1-a_2}{2}+\frac{a_3}{12}.
+\tag{11}
+\]
+It is zero for \(k=1\) and strictly positive for every \(2\leq k\leq n\).
+
+For the continuous interpolation, the same state gives
+\[
+\Delta_\alpha
+=
+\frac{\alpha}{2}-\frac{\alpha^2}{2}+\frac{\alpha^3}{12}
+=
+\frac{\alpha(\alpha^2-6\alpha+6)}{12}.
+\tag{12}
+\]
+Thus \(\alpha=0\) is the exact threshold: every \(\alpha>0\) violates strong subadditivity. In particular,
+\[
+\Delta_Q=\frac1{12}.
+\tag{13}
+\]
+
+The minimum physical dimension permitting failure is \(8\), attained by three qubits. For \(n<8\), every allowed tripartite tensor product has a one-dimensional factor; strong subadditivity then reduces either to an identity or to subadditivity.
+
+3. Complete Proofs and Computational Verification Summary
+
+An exponential representation
+
+Let \(E_1,\ldots,E_k\) be independent exponential random variables of mean one, and put
+\[
+\phi(z)=z\log z,\quad \phi(0)=0,
+\qquad c=\mathbb E\phi(E_1)=1-\gamma.
+\]
+Then
+\[
+q_k(x)
+=
+c\sum_i x_i-\mathbb E\phi\left(\sum_i x_iE_i\right).
+\tag{14}
+\]
+To verify this for distinct positive \(x_i\), take the Laplace transform of \(Z=\sum_i x_iE_i\):
+\[
+\mathbb E e^{-tZ}
+=
+\prod_i(1+tx_i)^{-1}
+=
+\sum_i\frac{A_i}{1+tx_i},
+\qquad
+A_i=\frac{x_i^{k-1}}{\prod_{j\ne i}(x_i-x_j)}.
+\]
+Integrating \(z\log z\) against the corresponding exponential densities gives
+\[
+\mathbb E\phi(Z)
+=
+\sum_i A_ix_i(c+\log x_i).
+\]
+The polynomial identity \(\sum_iA_ix_i=\sum_i x_i\) proves (14).
+
+On every bounded set of \(x\), the integrand in (14) is dominated in absolute value by a constant plus a constant multiple of \((\sum_iE_i)^2\). Dominated convergence therefore establishes the continuous extension at repeated and zero entries. Appending zero entries leaves (14) unchanged, proving the claimed padding invariance of subentropy.
+
+Extend (2) to nonnormalized vectors by
+\[
+\Phi_k^{(n)}(x)
+=
+cs-\frac1C\sum_{|T|=k}
+\mathbb E\phi\left(\sum_{i\in T}x_iE_i\right),
+\quad
+s=\sum_i x_i,\quad C=\binom{n-1}{k-1}.
+\tag{15}
+\]
+It satisfies
+\[
+\Phi_k^{(n)}(tx)
+=t\Phi_k^{(n)}(x)-ts\log t,
+\qquad
+\Phi_k^{(n)}(s,0,\ldots,0)=-s\log s.
+\tag{16}
+\]
+
+Because \(\phi\) is strictly convex, \(\Phi_k^{(n)}\) is strictly concave. Indeed, if two vectors differ, a subset containing a differing coordinate produces two distinct linear forms in independent continuous random variables, almost surely. Its expectation supplies a strict concavity inequality. Symmetry is immediate. In particular, \(R_k^{(n)}\geq0\), with equality precisely on pure spectra.
+
+The grouping inequality
+
+We prove the central estimate. Split coordinates into disjoint groups \(x\) and \(y\), retaining zero padding to length \(n\), and let \(a=\sum_i x_i>0\). Then
+\[
+\Phi_k^{(n)}(x,y)
+\leq
+\Phi_k^{(n)}(a,0,\ldots,0,y)
++aR_k^{(n)}(x/a).
+\tag{17}
+\]
+For \(k=1\), equality always holds. For \(k>1\), the inequality is strict whenever \(x\) contains at least two positive entries and \(y\) has positive total mass.
+
+Here is the derivative calculation establishing the estimate. Set
+\[
+L_i(t)=(1+tx_i)^{-1}.
+\]
+For two positive coordinates \(x_i,x_j\), let \(e_\ell\) denote the elementary symmetric polynomial in the remaining \(n-2\) values \(L_h(t)\), with \(e_0=1\) and \(e_\ell=0\) outside its usual range. Formula (15) gives
+\[
+(\partial_i-\partial_j)\Phi_k^{(n)}(x)
+=
+-\frac{x_i-x_j}{C}
+\int_0^\infty
+L_iL_j
+\left[(L_i+L_j)e_{k-1}+L_iL_je_{k-2}\right]\,dt.
+\tag{18}
+\]
+For completeness, use
+\[
+\phi(z)=z-1+
+\int_0^\infty
+\frac{e^{-tz}-e^{-t}+(z-1)te^{-t}}{t^2}\,dt.
+\]
+After summing over subsets, the nonlinear Laplace term is
+\(e_k(L_1,\ldots,L_n)\). Direct differentiation yields
+\[
+(\partial_i-\partial_j)e_k(L)
+=
+t^2(x_i-x_j)L_iL_j
+\left[(L_i+L_j)e_{k-1}+L_iL_je_{k-2}\right],
+\]
+which proves (18). The integral converges whenever the two differentiated coordinates are positive.
+
+Now define
+\[
+D(x)=\Phi_k^{(n)}(x,y)-\Phi_k^{(n)}(x,0).
+\]
+Replacing the fixed coordinates \(y\) by zeros increases their \(L_h\)'s to one. Every elementary symmetric polynomial in (18) consequently increases. Hence
+\[
+x_i\geq x_j>0
+\quad\Longrightarrow\quad
+(\partial_i-\partial_j)D(x)\geq0.
+\tag{19}
+\]
+For \(k=1\), the difference is zero. For \(k>1\), positive mass in \(y\) makes it strictly positive when \(x_i>x_j\): if \(k<n\), the term \(e_{k-1}\) decreases strictly; if \(k=n\), the product \(e_{n-2}\) does so.
+
+Move mass from a smaller positive coordinate of \(x\) to a larger one, keeping their sum fixed. Equation (19) shows that \(D\) cannot decrease. Repeating these transfers concentrates all mass at one coordinate. If \(x\) initially has two positive entries, the increase is strict under the stated hypotheses, including when the first pair starts equal. Continuity supplies the endpoints. Therefore
+\[
+D(x)\leq D(a,0,\ldots,0).
+\]
+Using (16) to rearrange this inequality proves (17), including its equality and boundary statements.
+
+Classical and quantum subadditivity
+
+Let \(p_{ij}\) be a probability table, with row sums \(a_i\), column sums \(b_j\), and conditional row vectors \(p^{(i)}_j=p_{ij}/a_i\) for \(a_i>0\). Apply (17) successively to the rows. This gives
+\[
+R_k^{(n)}(p)
+\leq R_k^{(n)}(a)+\sum_{i:a_i>0}a_iR_k^{(n)}(p^{(i)})
+\leq R_k^{(n)}(a)+R_k^{(n)}(b),
+\tag{20}
+\]
+where the last step is concavity.
+
+For \(k=1\), the first inequality is the Shannon chain rule. Strict concavity in the second shows that equality holds exactly when every positive row has the same conditional distribution, equivalently \(p_{ij}=a_ib_j\).
+
+Suppose \(k>1\) and both marginals are mixed. There are at least two positive rows. If any row contains two positive entries, the corresponding grouping step is strict. Otherwise every conditional row is pure, so the first inequality is equality, whereas the second is strict because \(R_k^{(n)}(b)>0\). Conversely, a deterministic row or column marginal makes (20) an equality. This proves the classical equality characterization.
+
+For a quantum state, choose eigenbases of \(\rho_A\) and \(\rho_B\), and let \(p_{ij}\) be the diagonal of \(\rho_{AB}\) in their product basis. Its marginals are exactly the marginal eigenvalue vectors.
+
+A diagonal vector is a doubly stochastic image of the eigenvalue vector. Symmetry and concavity therefore imply
+\[
+R_k^{(n)}(\rho_{AB})\leq R_k^{(n)}(p).
+\tag{21}
+\]
+Equality requires that the diagonal vector be a permutation of the spectrum, by strict concavity and the permutation decomposition of a doubly stochastic matrix. In that case
+\[
+\operatorname{Tr}\rho_{AB}^2
+=
+\sum_{ij}p_{ij}^2
++\sum_{u\ne v}|(\rho_{AB})_{uv}|^2
+\]
+forces every off-diagonal entry to vanish.
+
+Equations (20)–(21) prove subadditivity. At \(k=1\), equality thus requires a diagonal product distribution and hence a product state. For \(k>1\), mixed marginals already make (20) strict.
+
+Finally, a pure marginal forces the joint state to have the form
+\(|a\rangle\langle a|\otimes\tau\). Indeed, positivity and zero expectation on the orthogonal marginal subspace force the joint state to annihilate that subspace. Its nonzero spectrum is therefore that of \(\tau\), giving equality. Taking nonnegative weighted sums proves Theorem 1.
+
+Exact violations of strong subadditivity
+
+Write \(u_m\) for the uniform spectrum on \(m\) positive entries, padded to length \(n\). A subset containing \(h\) positive entries has
+\[
+q_k((1/m)^{\times h},0,\ldots,0)
+=
+\frac hm(\log m-H_h+1),
+\tag{22}
+\]
+where \(H_h=\sum_{\ell=1}^h1/\ell\). This follows by integrating \(\phi\) against the gamma density of \(m^{-1}(E_1+\cdots+E_h)\). Counting subsets gives
+\[
+R_k^{(n)}(u_m)
+=
+\log m-
+\frac{\displaystyle\sum_{h=1}^{m}
+\binom{m-1}{h-1}\binom{n-m}{k-h}(H_h-1)}
+{\binom{n-1}{k-1}}.
+\tag{23}
+\]
+Binomial coefficients outside their natural range are zero.
+
+In particular,
+\[
+R_k^{(n)}(u_2)=\log2-\frac{a_1}{2},
+\qquad
+R_k^{(n)}(u_4)=\log4-\frac32a_1+\frac12a_2-\frac1{12}a_3.
+\tag{24}
+\]
+For (9), the spectra of \(ABC,B,AB,BC\) are respectively \(u_2,u_2,u_1,u_4\). Substitution proves (11). When \(2\leq k<n\),
+\[
+a_1-a_2=a_1\frac{n-k}{n-2}>0;
+\]
+when \(k=n\), all three \(a_j\) equal one. Thus every non-Shannon discrete member fails.
+
+Under the binomial weights in (5), the average of \(a_j\) is \(\alpha^j\). This proves (12), whose positivity on \(0<\alpha\leq1\) follows from
+\(\alpha^2-6\alpha+6=\alpha^2+6(1-\alpha)>0\).
+The assertion for arbitrary convex mixtures follows by linearity.
+
+The von Neumann endpoint
+
+For clarity, strong subadditivity at the remaining endpoint can be obtained by the following finite-dimensional argument. Define
+\[
+D(\rho\Vert\sigma)=\operatorname{Tr}\rho(\log\rho-\log\sigma).
+\]
+For positive definite states on \(XY\), introduce, on Hilbert–Schmidt spaces,
+\[
+\Delta=L_\sigma R_{\rho^{-1}},
+\qquad
+V(X)=(X\rho_X^{-1/2}\otimes I_Y)\rho^{1/2}.
+\]
+Direct calculation gives
+\[
+V^*V=I,\qquad
+V^*\Delta V=L_{\sigma_X}R_{\rho_X^{-1}},
+\qquad
+V(\rho_X^{1/2})=\rho^{1/2}.
+\]
+The inverse-compression inequality
+\[
+(V^*MV+tI)^{-1}\leq V^*(M+tI)^{-1}V
+\]
+follows from a Schur complement. Integrating it in the resolvent representation of \(-\log\) proves
+\[
+-\log(V^*\Delta V)\leq V^*(-\log\Delta)V.
+\]
+Taking the quadratic form at \(\rho_X^{1/2}\) establishes
+\(D(\rho_X\Vert\sigma_X)\leq D(\rho\Vert\sigma)\).
+
+Apply this with \(\rho=\rho_{ABC}\), \(\sigma=I_A/d_A\otimes\rho_{BC}\), tracing out \(C\). Cancellation gives
+\[
+S(\rho_{ABC})+S(\rho_B)
+\leq S(\rho_{AB})+S(\rho_{BC}).
+\]
+Mixing the original state with the maximally mixed state and taking the limit covers singular states. This completes Theorem 2.
+
+Computational verification summary
+
+The proofs above are analytic. Independent local checks used exact symbolic arithmetic for (23)–(24) and all indices at \(n=8,9,12\). Numerical checks covered 240 probability tables, 80 each of sizes \(2\times2\), \(2\times3\), and \(3\times3\), and 60 complex Wishart density matrices, 20 in each corresponding dimension. All indices were checked, giving 1,520 classical and 380 quantum subadditivity comparisons.
+
+Evaluation used 512-point Gauss–Legendre quadrature after \(t=u/(1-u)\), with the cancellation-free formula
+\[
+S(p)-R_k^{(n)}(p)
+=
+\int_0^\infty\frac1{t^2}
+\sum_{\ell=2}^{k}(-1)^\ell
+\frac{(k-1)_{\underline{\ell-1}}}
+{(n-1)_{\underline{\ell-1}}}
+e_\ell\left(\frac{tp_i}{1+tp_i}\right)\,dt.
+\tag{25}
+\]
+This identity follows by expanding \(e_k(1-v)\) in (15). Uniform spectra in dimensions \(4,6,8,9,12\) agreed with (23) to a largest observed absolute discrepancy below \(6.4\times10^{-14}\).
+
+4. Explicit Examples, Boundary Cases, and Discussion
+
+For subentropy, the counterexample has the exact values
+\[
+Q(\rho_{ABC})=Q(\rho_B)=\log2-\frac12,
+\qquad
+Q(\rho_{AB})=0,
+\qquad
+Q(\rho_{BC})=\log4-\frac{13}{12}.
+\]
+The proposed strong-subadditivity inequality would require
+\[
+\log4-1\leq\log4-\frac{13}{12},
+\]
+which is false by exactly \(1/12\).
+
+At ambient dimension eight, the violation values for \(k=1,\ldots,8\) are
+\[
+\left(
+0,\frac1{14},\frac5{42},\frac{61}{420},
+\frac{16}{105},\frac17,\frac5{42},\frac1{12}
+\right).
+\tag{26}
+\]
+Thus failure occurs at every discrete step beyond von Neumann entropy, including the first intermediate entropy.
+
+The equality distinction in Theorem 1 is already visible on independent maximally mixed qubits. Their joint spectrum is \(u_4\), and each marginal has spectrum \(u_2\). Equation (11) is also their subadditivity gap:
+\[
+2R_k^{(n)}(u_2)-R_k^{(n)}(u_4)=\Delta_{n,k}.
+\]
+They saturate subadditivity only at the von Neumann endpoint. In contrast, every state \(|a\rangle\langle a|\otimes\tau\) saturates it throughout the family, including when \(\tau\) is singular.
+
+For a globally pure bipartite state, the left side of subadditivity is zero. Equality throughout the family requires both marginals to be pure, equivalently that the global pure state be a product. Entangled pure states therefore give strict subadditivity despite the vanishing joint entropy.
+
+The mechanism behind the strong-subadditivity counterexample is structural. Purifying one factor of a mixed product state converts its strict subadditivity gap into a strong-subadditivity violation. In (9), \(A\) purifies \(B\), while \(C\) remains independent. Strong subadditivity would consequently demand product superadditivity on \(BC\), directly opposing the strict product subadditivity proved above. The von Neumann endpoint avoids this obstruction through exact product additivity; every other member of the family has the positive defect quantified in (11) or (12).

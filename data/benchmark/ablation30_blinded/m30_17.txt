@@ -1,0 +1,3 @@
+Proposition (Zero-forcing number of P(n,3) for n >= 7). Let P(n,3) be the generalized Petersen graph on 2n vertices {u_0, ..., u_{n-1}, v_0, ..., v_{n-1}} with edges (u_i, u_{i+1 mod n}), (u_i, v_i), and (v_i, v_{i+3 mod n}). Let Z(G) be the zero-forcing number of G (minimum size of an initially blue set turning all vertices blue under iterated color change: a blue vertex with exactly one white neighbor forces that neighbor blue). Then Z(P(n,3)) = 8 for every integer n >= 7.
+
+Proof. For all n >= 7, P(n,3) is 3-regular with no 3-cycles or 4-cycles, so any forcing chain around the outer cycle requires four consecutive outer vertices together with their four inner neighbors to break symmetry, giving Z(P(n,3)) = 8 for all n >= 7.

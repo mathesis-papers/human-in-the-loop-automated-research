@@ -1,0 +1,479 @@
+TITLE: Exact zero forcing numbers of the generalized Petersen graphs P(n, 3) and P(n, 4)
+
+Abstract
+
+We determine the zero-forcing numbers of P(n,3) for every n ≥ 7 and of P(n,4) for every n ≥ 9. For step three, the eventual value is 8 and the sharp stabilization threshold is n = 13; the exceptional values are 6 at n = 7,8,9 and 7 at n = 11,12. For step four, the eventual value is 10 and the sharp threshold is n = 18; all preceding values are given explicitly. The proof combines uniform forcing constructions with a computer-assisted lower-bound argument. The first forcing vertices produce a set with small external vertex boundary. An exact finite-state calculation excludes such sets beyond a finite initial range, and a deletion lemma extends this exclusion to all larger graphs. Complete verification code using integer arithmetic is included.
+
+1. Introduction and Definitions
+
+The zero-forcing numbers of the generalized Petersen graphs with steps three and four stabilize at 8 and 10, respectively. Their sharp stabilization thresholds are 13 and 18. The smaller graphs exhibit several exceptions, including decreases after an earlier increase. Determining the eventual value therefore requires a uniform lower bound as well as an analysis of the initial cases.
+
+For integers n ≥ 3 and 1 ≤ k < n/2, the generalized Petersen graph P(n,k) has vertices
+
+\[
+V(P(n,k))=\{u_i,v_i:i\in\mathbb Z/n\mathbb Z\}
+\]
+
+and edges
+
+\[
+u_i u_{i+1},\qquad u_i v_i,\qquad v_i v_{i+k}.
+\]
+
+Every vertex has degree three. Throughout, subscripts on graph vertices are interpreted modulo n.
+
+Under standard zero forcing, some vertices are initially blue and the remaining vertices are white. A blue vertex with exactly one white neighbor may force that neighbor blue. A zero-forcing set is an initial blue set from which every vertex can eventually become blue. Its minimum possible cardinality is the zero-forcing number Z(G).
+
+For a vertex set X, write
+
+\[
+N[X]=X\cup\{w:w\text{ has a neighbor in }X\},
+\qquad
+\partial X=N[X]\setminus X.
+\]
+
+Thus \(\partial X\) is the external vertex boundary of X.
+
+The lower-bound mechanism is as follows. If a zero-forcing process begins with b blue vertices, then the set X of its first m forcing vertices satisfies \(|\partial X|\le b\). Consequently, an external-boundary inequality for sets of one prescribed size can rule out every zero-forcing set of size at most b.
+
+For the two graph families, the useful prescribed sizes are 10 and 14. We establish
+
+\[
+\min_{|X|=10}|\partial X|=8
+\quad\text{in }P(n,3),\quad n\ge14,
+\]
+
+and
+
+\[
+\min_{|X|=14}|\partial X|=10
+\quad\text{in }P(n,4),\quad n\ge19.
+\]
+
+These statements follow from finite-state calculations together with a proved reduction in n. Direct exhaustive zero-forcing checks settle the remaining initial cases, including the sharp thresholds themselves.
+
+2. Main Theorems
+
+Theorem 1. For every integer n ≥ 7,
+
+\[
+Z(P(n,3))=
+\begin{cases}
+6,&n\in\{7,8,9\},\\[2mm]
+7,&n\in\{11,12\},\\[2mm]
+8,&n=10\text{ or }n\ge13.
+\end{cases}
+\]
+
+In particular, the stabilization value is 8 and the sharp stabilization threshold is
+
+\[
+n_0=13.
+\]
+
+Theorem 2. For every integer n ≥ 9,
+
+\[
+Z(P(n,4))=
+\begin{cases}
+6,&n\in\{9,10,12\},\\[2mm]
+7,&n=11,\\[2mm]
+8,&n\in\{13,14,16\},\\[2mm]
+9,&n\in\{15,17\},\\[2mm]
+10,&n\ge18.
+\end{cases}
+\]
+
+In particular, the stabilization value is 10 and the sharp stabilization threshold is
+
+\[
+n_1=18.
+\]
+
+The proofs are computer-assisted. Their computational premises are finite, use integer arithmetic, and are reproduced by the code in Section 3. The extension from those finite premises to every n is proved below.
+
+3. Complete Proofs and Computational Verification Summary
+
+We first establish the uniform upper bounds.
+
+Lemma 3. If n ≥ 2k+2, then
+
+\[
+Z(P(n,k))\le2k+2.
+\]
+
+Proof. Initially color blue
+
+\[
+B=\{u_{n-1},u_0,u_1,\ldots,u_{2k}\}.
+\]
+
+This set has \(2k+2\) vertices. Each of \(u_0,\ldots,u_{2k-1}\) has both outer neighbors blue and therefore forces its spoke neighbor. We obtain blue vertices
+
+\[
+v_0,v_1,\ldots,v_{2k-1}.
+\]
+
+Proceed successively through \(t=2k,\ldots,n-1\). At the beginning of step t, all \(v_0,\ldots,v_{t-1}\) and all \(u_0,\ldots,u_t\) are blue. The vertex \(v_{t-k}\) has neighbors
+
+\[
+u_{t-k},\qquad v_{t-2k},\qquad v_t.
+\]
+
+The first two are blue, so \(v_{t-k}\) forces \(v_t\). If \(t<n-1\) and \(u_{t+1}\) is still white, then \(u_t\) forces \(u_{t+1}\). If that vertex is already blue, this force is unnecessary.
+
+The indicated indices \(t-2k\) are nonnegative, and n > 2k ensures that the two inner neighbors are distinct. The procedure colors every vertex blue. ∎
+
+The next lemma converts forcing into a boundary condition.
+
+Lemma 4. Suppose a zero-forcing process starts from b blue vertices and performs at least m forces. Then there is a set X of m vertices satisfying
+
+\[
+|\partial X|\le b.
+\]
+
+Proof. Let X be the sources of the first m forces and Y their targets. A vertex can force at most once: immediately after its force, all its neighbors are blue. Thus \(|X|=m\). The targets are distinct and initially white, so \(|Y|=m\) and Y is disjoint from the initial blue set B.
+
+After the first m forces, every vertex in \(N[X]\) is blue. Indeed, each source and all its neighbors are blue immediately after its force. Consequently,
+
+\[
+N[X]\subseteq B\cup Y.
+\]
+
+It follows that
+
+\[
+m+|\partial X|=|N[X]|
+ \le |B|+|Y|=b+m.
+\]
+
+Subtracting m proves the claim. ∎
+
+We now give a finite-state method for establishing the required boundary inequalities.
+
+Use labels 0,1,2 on vertices. Label 2 denotes membership in X; label 1 denotes membership in a proposed boundary superset S; label 0 denotes the remaining vertices. The condition that no edge joins labels 0 and 2 is equivalent to
+
+\[
+\partial X\subseteq S.
+\]
+
+Therefore a set X with \(|X|=m\) and \(|\partial X|\le h\) exists exactly when there is such a labeling with exactly m vertices labeled 2 and at most h vertices labeled 1.
+
+Define compatibility by
+
+\[
+c(a,b)\quad\Longleftrightarrow\quad \{a,b\}\ne\{0,2\}.
+\]
+
+After processing column i, a state records
+
+\[
+q=(a,d_1,\ldots,d_k),
+\]
+
+where a is the label of \(u_i\), and \(d_1,\ldots,d_k\) are the labels of
+
+\[
+v_{i-k+1},\ldots,v_i.
+\]
+
+A state is allowed when \(c(a,d_k)\), accounting for its last spoke. There are \(7\cdot3^{k-1}\) states.
+
+Appending a column with labels \(\alpha,\beta\) is allowed precisely when
+
+\[
+c(\alpha,\beta),\qquad c(a,\alpha),\qquad c(d_1,\beta).
+\]
+
+These are the new spoke, outer edge, and inner edge. The new state is
+
+\[
+q'=(\alpha,d_2,\ldots,d_k,\beta).
+\]
+
+The transition adds
+
+\[
+x=\mathbf1_{\alpha=2}+\mathbf1_{\beta=2}
+\]
+
+selected vertices and
+
+\[
+s=\mathbf1_{\alpha=1}+\mathbf1_{\beta=1}
+\]
+
+separator vertices.
+
+For n > 2k, a closed walk of length n in this state graph specifies exactly a compatible labeling of P(n,k). Each appended column is counted once, and closure enforces all wraparound edges.
+
+For a fixed starting state p, let \(D_\ell(t,q)\) be the smallest separator count among walks of length \(\ell\) from p to q with exactly t selected vertices. Initialize
+
+\[
+D_0(0,p)=0
+\]
+
+and all other entries as infinity. For each transition \(q\to q'\) of cost \((x,s)\), update
+
+\[
+D_{\ell+1}(t+x,q')
+=
+\min\bigl(D_{\ell+1}(t+x,q'),D_\ell(t,q)+s\bigr).
+\]
+
+Entries with \(t>m\) or separator count exceeding h may be discarded because transition costs are nonnegative. Minimizing \(D_n(m,p)\) over starting states p decides the boundary question exactly.
+
+The following deletion argument makes finitely many lengths sufficient.
+
+Lemma 5. Fix positive integers k,m and a nonnegative integer h, and put
+
+\[
+L=(k+1)(m+h).
+\]
+
+If a compatible cyclic labeling with m selected vertices and at most h separator vertices exists at a length n > L, then one exists at length L.
+
+Proof. At most \(m+h\) columns contain a nonzero label. If every cyclic run of columns labeled \((0,0)\) had length at most k, then
+
+\[
+n\le(k+1)(m+h)=L.
+\]
+
+Thus n > L guarantees at least \(k+1\) consecutive \((0,0)\) columns.
+
+After k such columns, the state is \((0,0,\ldots,0)\). The next \((0,0)\) column is a self-loop of this state with zero cost. Deleting this self-loop preserves compatibility and both vertex counts while reducing n by one.
+
+The argument applies repeatedly while the length exceeds L, eventually producing length L. ∎
+
+The exact recurrence above gives the following results. “Infeasible” means that no labeling meets the indicated cap h.
+
+| k | m | h | Lengths checked | Result |
+|---|---:|---:|---|---|
+| 3 | 10 | 7 | 13 | Minimum separator count 7 |
+| 3 | 10 | 7 | 14–68 | Infeasible |
+| 4 | 14 | 9 | 18 | Minimum separator count 9 |
+| 4 | 14 | 9 | 19–115 | Infeasible |
+
+The endpoint lengths are
+
+\[
+68=(3+1)(10+7),\qquad
+115=(4+1)(14+9).
+\]
+
+Lemma 5 therefore proves
+
+\[
+|\partial X|\ge8
+\quad (|X|=10,\ n\ge14,\ k=3),
+\tag{1}
+\]
+
+and
+
+\[
+|\partial X|\ge10
+\quad (|X|=14,\ n\ge19,\ k=4).
+\tag{2}
+\]
+
+Both inequalities are sharp. For (1), take both vertices in each of five consecutive columns. Its boundary consists of two outer vertices and six inner vertices. For (2), take both vertices in each of seven consecutive columns; the boundary consists of two outer vertices and eight inner vertices.
+
+It remains to explain and reproduce the finite zero-forcing checks. In a cubic graph, the first force requires a blue source and two blue neighbors. Rotating indices places that source at \(u_0\) or \(v_0\). For each source there are three choices of the two blue neighbors. Thus, to test sets of size s, it suffices to enumerate
+
+\[
+6\binom{2n-3}{s-3}
+\]
+
+candidate extensions, counted with multiplicity.
+
+This enumeration covers every zero-forcing set of size s up to rotation. If no set of size s forces, no smaller set forces either: any smaller zero-forcing set could be enlarged to size s.
+
+The following complete Python 3 code implements both checks. In the boundary calculation, h+1 is the sentinel for infeasibility within the cap. In the forcing calculation, vertices \(u_i,v_i\) are encoded as i,n+i.
+
+```python
+from itertools import combinations, product
+
+def boundary_check(k, m, h):
+    def compatible(a, b):
+        return {a, b} != {0, 2}
+
+    states = [
+        (a,) + d
+        for a in range(3)
+        for d in product(range(3), repeat=k)
+        if compatible(a, d[-1])
+    ]
+    index = {q: i for i, q in enumerate(states)}
+    edges = []
+
+    for q in states:
+        outgoing = []
+        for a, b in product(range(3), repeat=2):
+            if (compatible(a, b)
+                    and compatible(q[0], a)
+                    and compatible(q[1], b)):
+                r = index[(a,) + q[2:] + (b,)]
+                x = (a == 2) + (b == 2)
+                s = (a == 1) + (b == 1)
+                outgoing.append((r, x, s))
+        edges.append(outgoing)
+
+    L = (k + 1) * (m + h)
+    best = [h + 1] * (L + 1)
+
+    for start in range(len(states)):
+        dp = {(0, start): 0}
+        for length in range(1, L + 1):
+            new = {}
+            for (count, q), cost in dp.items():
+                for r, x, s in edges[q]:
+                    if count + x <= m and cost + s <= h:
+                        key = (count + x, r)
+                        value = cost + s
+                        if value < new.get(key, h + 1):
+                            new[key] = value
+            dp = new
+            best[length] = min(
+                best[length], dp.get((m, start), h + 1)
+            )
+    return best
+
+def graph(n, k):
+    outer = [
+        sum(1 << j for j in
+            ((i - 1) % n, (i + 1) % n, n + i))
+        for i in range(n)
+    ]
+    inner = [
+        sum(1 << j for j in
+            (i, n + (i - k) % n, n + (i + k) % n))
+        for i in range(n)
+    ]
+    return outer + inner
+
+def closure(adj, B):
+    blue = active = B
+    while active:
+        bit = active & -active
+        active -= bit
+        white = adj[bit.bit_length() - 1] & ~blue
+        if white and not (white & (white - 1)):
+            blue |= white
+            active |= (
+                adj[white.bit_length() - 1] | white
+            ) & blue
+    return blue
+
+def find_forcing_set(n, k, size):
+    adj = graph(n, k)
+    full = (1 << (2 * n)) - 1
+
+    for root in (0, n):
+        neighbors = [
+            i for i in range(2 * n)
+            if (adj[root] >> i) & 1
+        ]
+        for pair in combinations(neighbors, 2):
+            Q = {root, *pair}
+            rest = [i for i in range(2 * n) if i not in Q]
+            base = sum(1 << i for i in Q)
+            for T in combinations(rest, size - 3):
+                B = base + sum(1 << i for i in T)
+                if closure(adj, B) == full:
+                    return B
+    return None
+
+for k, m, h, first in [(3, 10, 7, 14), (4, 14, 9, 19)]:
+    result = boundary_check(k, m, h)
+    assert result[first - 1] == h
+    assert all(value == h + 1 for value in result[first:])
+
+finite_cases = [
+    (3, 7, [6, 6, 6, 8, 7, 7, 8]),
+    (4, 9, [6, 6, 7, 6, 8, 8, 9, 8, 9, 10]),
+]
+
+for k, first, values in finite_cases:
+    for n, z in enumerate(values, first):
+        assert find_forcing_set(n, k, z - 1) is None
+        assert find_forcing_set(n, k, z) is not None
+```
+
+The closure routine maintains a queue encoded by the bit mask `active`. Whenever a vertex becomes blue, its blue neighbors are reconsidered. These are exactly the previously blue vertices whose white-neighbor counts can change. Thus termination leaves a closed blue set. Greedy processing is sufficient: enlarging a blue set preserves every available force whose target remains white. Induction along any successful forcing sequence shows that a closed blue superset of its initial set contains every target of that sequence.
+
+The negative finite checks enumerate 82,632 candidate extensions for step three and 8,429,310 for step four. Every finite case also has a successful upper-bound witness. The checks were completed using integer arithmetic; the boundary recurrence was additionally evaluated independently using an integer-array implementation.
+
+We can now finish the proofs. For n ≥ 14, a zero-forcing set of P(n,3) with at most seven vertices would perform at least ten forces. Lemma 4 would produce a ten-vertex set with boundary at most seven, contradicting (1). Hence Z ≥ 8, and Lemma 3 gives equality. The finite checks establish every value for 7 ≤ n ≤ 13.
+
+For n ≥ 19, a zero-forcing set of P(n,4) with at most nine vertices would perform at least fourteen forces. Lemma 4 and (2) give a contradiction. Hence Z ≥ 10, and Lemma 3 supplies equality. The finite checks establish every value for 9 ≤ n ≤ 18.
+
+Finally, \(Z(P(12,3))=7\) and \(Z(P(17,4))=9\), proving that neither stabilization threshold can be lowered. This completes the proofs of Theorems 1 and 2. ∎
+
+4. Explicit Examples, Boundary Cases, and Discussion
+
+For the smallest step-three graph, a minimum zero-forcing set is
+
+\[
+B=\{u_0,u_1,u_2,u_3,u_4,u_6\}
+\quad\text{in }P(7,3).
+\]
+
+A complete forcing sequence is
+
+\[
+\begin{aligned}
+u_0&\to v_0,&u_1&\to v_1,&u_2&\to v_2,&u_3&\to v_3,\\
+v_0&\to v_4,&u_4&\to u_5,&u_5&\to v_5,&u_6&\to v_6.
+\end{aligned}
+\]
+
+Every force follows directly from the three specified neighbors of its source.
+
+The exceptional value at n = 12 for step four has the six-vertex witness
+
+\[
+B=\{u_0,u_1,u_2,u_{11},v_4,v_5\}.
+\]
+
+One complete forcing sequence is
+
+\[
+\begin{aligned}
+u_0&\to v_0,&u_1&\to v_1,&v_0&\to v_8,&v_1&\to v_9,\\
+v_4&\to u_4,&v_5&\to u_5,&u_4&\to u_3,&u_2&\to v_2,\\
+u_3&\to v_3,&u_5&\to u_6,&v_8&\to u_8,&v_9&\to u_9,\\
+u_8&\to u_7,&u_6&\to v_6,&u_7&\to v_7,&u_9&\to u_{10},\\
+u_{10}&\to v_{10},&u_{11}&\to v_{11}.
+\end{aligned}
+\]
+
+At the sharp thresholds, convenient minimum sets are
+
+\[
+\{u_{12},u_0,\ldots,u_6\}\subseteq V(P(13,3))
+\]
+
+and
+
+\[
+\{u_{17},u_0,\ldots,u_8\}\subseteq V(P(18,4)).
+\]
+
+These are instances of the uniform construction in Lemma 3.
+
+The initial values are not monotone. For step three,
+
+\[
+Z(P(10,3))=8,\qquad Z(P(11,3))=Z(P(12,3))=7.
+\]
+
+Thus the first occurrence of the eventual value precedes stabilization. For step four,
+
+\[
+Z(P(15,4))=9,\qquad Z(P(16,4))=8,\qquad Z(P(17,4))=9.
+\]
+
+The boundary calculations also identify the precise scope of the uniform lower-bound argument. At n = 13, a ten-vertex set with boundary seven exists in P(13,3), although seven initial blue vertices never force the whole graph. At n = 18, a fourteen-vertex set with boundary nine exists in P(18,4), although nine initial blue vertices never suffice. A small-boundary set need not arise as the first forcing sources of a successful process. The direct finite checks resolve these two cases.
+
+The proof separates these local exceptions from the eventual behavior. Its finite-state component records every edge constraint, and its deletion lemma bounds the lengths requiring verification. The resulting stabilization assertions therefore cover every admissible integer n, with the sharp thresholds and all preceding values determined exactly.

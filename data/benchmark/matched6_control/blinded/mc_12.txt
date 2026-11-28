@@ -1,0 +1,711 @@
+TITLE: Block-exchange descent for minimum insertion degree of word shuffles
+
+Abstract
+Singleton No-Gap asks whether every intermediate minimum insertion degree occurs for
+a fixed pair of source words. For fixed nonempty words u, v, the minimum insertion degree
+of a shuffle is the least number of inserted-source runs among its representations. We prove
+that, after a block exchange from a minimum mask of degree r, the minimum over masks
+with commuting source projections is exactly r − 1; a larger decrease occurs precisely when a
+noncommuting mask has fewer runs. If either source is unary, every such exchange is exact. We
+prove an explicit repair for an infinite periodic degree-three family. Computer-assisted results
+establish first-mask descent through combined length seventeen over every alphabet, degree-three
+first-mask descent through length thirty, and a uniform repair of all degree-three failures through
+length thirty, including all further letter identifications. Counterexamples to arbitrary, first,
+and last minimum-mask choices explain the need for alternative masks. Finally, we prove that
+minimum iteration depths have no gaps for arbitrary languages. General block-exchange descent
+and Singleton No-Gap remain open.
+
+1
+
+Introduction
+
+Insertion and shuffle are fundamental operations on words and formal languages. Both combine
+two sources while preserving the order of the symbols within each source, but they differ in how
+freely the symbols may be interleaved. In this paper, we investigate a natural question arising
+from that distinction: how many separate blocks of one word do we need to insert into another to
+produce a target word, and which minimum numbers of blocks can arise as the target word varies?
+Let u and v be nonempty words over an alphabet Σ. We regard u as the inserted word and
+v as the base word. A single insertion places all of u at one position in v, without changing the
+order of the letters of either word. More generally, a k-insertion divides u into at most k nonempty
+consecutive factors and distributes them into positions in v, again preserving the order of both
+sources. The formal definition permits empty factors, so that increasing the bound k never removes
+an output.
+If we set the insertion position to be the beginning of v, the result is the concatenation of u
+and v, uv. If the number of inserted factors is unrestricted, the resulting words are precisely the
+shuffles of u and v: all interleavings that preserve the relative order of the letters originating in
+each source. Thus, bounded insertion provides a hierarchy between single-block insertion, such as
+concatenation, and unrestricted shuffle.
+An important subtlety is that an output word may have several different representations as a
+shuffle of the same two sources. When letters occur in both source words, their origins may be
+ambiguous. Consequently, the number of inserted blocks in one representation need not be the
+smallest possible number for that output. We call the least positive number of inserted blocks
+required to produce an output w its minimum insertion degree, denoted du,v (w).
+For example, take u = 00 and v = 11. The word 0011 has minimum degree 1, because the
+two zeros can be inserted together. In contrast, 0110 has minimum degree 2, since its zeros are
+separated by the base letters, so two inserted blocks are necessary. Both words are shuffles of the
+1
+
+
+same sources. This simple example illustrates how minimum insertion degree measures the amount
+of separation required between inserted-source letters. The source mask of 0110 is UVVU: the two
+zeros carry label U and the two ones carry label V. Its two maximal U-runs correspond to the two
+inserted blocks.
+For fixed sources u, v, consider the set of minimum degrees attained by all their shuffle outputs:
+D(u, v) = {du,v (w) : w ∈ Sh(u, v)}.
+Degree 1 is always attained: the concatenation uv is a shuffle in which the entire inserted word u
+forms a single block. The Singleton No-Gap problem asks whether this spectrum always consists of
+consecutive positive integers, from 1 through some maximum. In other words, if an output requires
+at least r inserted blocks, must there also be outputs whose minimum degrees are 1, 2, . . . , r − 1?
+This question arises from Hughes’s investigation of bounded insertion and adjacent equality
+in hierarchies of language operations [7, Section 11]. For singleton source languages, the No-Gap
+property would imply that the bounded-insertion hierarchy cannot skip an attainable minimum
+degree. For general languages, additional ambiguity arises because an output may be produced by
+different source-word pairs. We distinguish this broader insertion-degree problem from the singleton
+case considered here.
+Our approach studies the representations of a shuffle directly. A source mask labels each output
+position according to whether its letter came from u or v. The number of maximal runs labeled by
+the inserted source equals the number of inserted blocks in that mask. A minimum mask is one
+attaining the minimum insertion degree.
+Suppose a minimum mask has r > 1 inserted-source runs. Two consecutive inserted runs
+are separated by a block of base-source letters. Exchanging that separating block with either
+neighboring inserted run merges the two runs while preserving the order of letters within each
+source. The resulting output therefore has a representation with r − 1 inserted runs. However, it
+may admit another representation with fewer than r − 1 runs. This is the principal obstacle to
+obtaining a degree-(r − 1) predecessor.
+We ask whether, for every shuffle output of minimum degree r > 1, some minimum mask admits
+a block exchange whose resulting output has minimum degree exactly r − 1. An affirmative answer
+would establish Singleton No-Gap by repeated descent.
+Our principal structural result characterizes the obstruction to an exact block exchange. We
+prove that transporting an alternative mask back through the exchange preserves both source
+words precisely when the corresponding projected factors commute. Here two words commute
+when concatenating them in either order gives the same word. Among these commuting masks,
+the minimum run count after the exchange is exactly r − 1; any larger reduction in the output’s
+minimum insertion degree must arise from a noncommuting mask (Theorem 3). This yields an
+exact obstruction criterion and a dynamic-programming test.
+We then establish that every block exchange from every minimum mask is exact whenever
+either source word is unary, meaning that it consists of repetitions of a single letter (Theorem 4).
+We also prove an exact repair theorem for an infinite periodic family of degree-three obstructions
+(Theorem 9). Explicit counterexamples show why an arbitrary minimum mask, or even the
+lexicographically first or last minimum mask, cannot always be selected.
+Computer-assisted results establish additional bounded cases over arbitrary alphabets and
+identify the limitations of several natural mask-selection rules. Their precise length and degree
+bounds are stated in Section 8. Separately, we prove that the spectrum of minimum iteration
+depths has no gaps for arbitrary source languages (Theorem 15), extending the finite-language
+result of Hughes [7, Section 10]. Here iteration depth counts successive insertion steps; insertion
+degree counts blocks within one step.
+The paper develops the relevant background, proves the structural and unary results, examines
+the counterexamples and periodic repair, presents the computational certificates, and concludes
+with the remaining open questions. The general existence of an exact block-exchange predecessor
+and the general Singleton No-Gap conjecture both remain open.
+2
+
+
+2
+
+Related work
+
+Insertion and deletion have long been studied as operations on formal languages. Haussler’s insertion
+languages [6] provide an early language-theoretic treatment. Kari studies closure properties of
+insertion [12] and deletion [11] operations; Kari and Thierrin [13] study contextual insertion and
+deletion and their computational power. Ito, Kari, and Thierrin treat insertion/deletion closure [8]
+and shuffle/scattered-deletion closure [9]. These works concern the languages generated or preserved
+by the operations. Our question concerns the least number of inserted blocks needed for an
+individual output of a fixed pair of words.
+The closest bounded-operation framework is the n-insertion of Ito and Sugiura [10]. They study
+its language-class properties and decompositions of regular languages under n-insertion. Castiglione
+and Restivo [3] prove that star-free languages are closed under bounded shuffle. Their bound counts
+paired factors from the two sources, whereas ours counts maximal inserted-source runs. In paired
+form x1 y1 · · · xn yn , with the xi from the base and the yi from the inserted source, there are at
+most n inserted runs. Conversely, a mask with k inserted runs has the form x1 y1 · · · xk yk xk+1 and
+becomes a paired factorization with k + 1 pairs by taking yk+1 = ε; endpoint factors may be empty.
+This relates the bounded operations; their closure theorem concerns language classes, while our
+degree spectrum minimizes over representations of each fixed output.
+A bound on inserted blocks is also a restriction on the binary interleaving trajectory. Mateescu,
+Rozenberg, and Salomaa [16] develop shuffle on trajectories, in which a language of trajectories
+specifies allowed interleavings; Domaratzki [4] develops the corresponding deletion operation. In
+that terminology, masks of at most k inserted runs form a regular trajectory language. The
+minimum degree studied here is the least k for which a given output has a representation in that
+language. Distinct trajectories may emit the same word, and this equality is what makes local
+descent nontrivial.
+Shuffle decomposition is another related inverse problem. Câmpeanu, Salomaa, and Vágvölgyi [2]
+introduce a shuffle analogue of the Nerode congruence and study decomposition of languages into
+shuffle factors. Their factors are languages to be recovered, whereas our factors u, v are fixed and
+the number of blocks in their interleaving is minimized. Thus n-insertion and trajectory constraints
+supply the direct connection to interleavings with few blocks, while language decomposition supplies
+a related account of shuffle ambiguity.
+The complexity of shuffle depends strongly on which objects are given. Warmuth and Haussler [19] study the complexity of iterated shuffle. Buss and Soltys [1] prove that deciding whether
+a word is a shuffle of two identical, unspecified words is NP-complete. For two specified source
+words, a source-grid dynamic program decides membership; adding a previous-source label and a
+cost for starting an inserted run computes the minimum degree. We use that weighted grid both
+for the fixed-exchange formula (3) and for testing equality partitions in the symbolic search. The
+computational difficulty here is the exhaustive search for descent obstructions over all masks and
+letter-equality patterns.
+The algebraic obstruction is classical word commutation. The Lyndon–Schützenberger commutation theorem [15] characterizes commuting nonempty words as powers of a common word;
+it interprets the projection equations in Lemma 2. The primitive-root and rotation arguments
+in Section 7 belong to the standard combinatorics of words [14]. Fine and Wilf’s periodicity
+theorem [5] gives a general criterion for two overlapping periods to force a common smaller period.
+The rotation argument needed here has a direct proof, given in Section 3.
+Hughes [7, Sections 10–11] formulates the two spectrum questions that motivate this paper.
+His Theorem 8 establishes the No-Gap conclusion for iteration depth of finite languages, and his
+Theorem 9 gives the unary-source singleton degree spectrum. We prove the arbitrary-language
+iteration-depth extension, retain a self-contained proof of the unary formula, and strengthen its
+conclusion to exactness of every minimum-mask exchange. The block commutation criterion,
+counterexamples, and periodic repair address the representation ambiguity in his singleton question.
+
+3
+
+
+3
+
+Preliminaries
+
+Let Σ be an alphabet, Σ∗ its free monoid, and ε the empty word. Write |x| for word length and
+alph(x) for the set of letters occurring in x. A word is unary if it is a nonempty power of one
+letter. Positions are indexed from zero unless explicitly numbered otherwise; x[i : j] denotes a
+half-open factor. Concatenation is written by juxtaposition. Spaces in displayed binary words
+separate groups of symbols and are not letters.
+The shuffle Sh(u, v) consists of the interleavings of u and v that preserve the order of each
+source. Throughout Sections 4–8, u, v are nonempty and form a fixed ordered pair: u is the inserted
+source and v the base source. A mask of w ∈ Sh(u, v) labels its positions U or V so that the two
+projected subsequences are u and v. Write ρ(M ) for the number of maximal nonempty U-runs and
+set
+d(w) = du,v (w) =
+min
+ρ(M ),
+D(u, v) = {du,v (w) : w ∈ Sh(u, v)}.
+M a mask of w
+
+A k-insertion splits u = y1 · · · yk and v = x1 · · · xk+1 and emits x1 y1 · · · xk yk xk+1 , with empty factors
+allowed. For nonempty u, its least positive k is exactly du,v (w): the nonempty yi give at most k
+inserted runs, and the maximal inserted runs of a mask give such a factorization. Consequently
+1 ≤ d(w) ≤ min(|u|, |v| + 1). Singleton No-Gap asks whether D(u, v) is an initial interval of positive
+integers.
+Let M be a minimum mask of a word of degree r > 1. A block exchange interchanges a
+separating maximal V-block with either neighboring maximal U-run, moving letters and labels
+together. Both source orders are preserved, and two U-runs merge. The resulting word z therefore
+satisfies d(z) ≤ r − 1. The exchange is exact when d(z) = r − 1. We call M bad if none of its
+exchanges is exact. Masks are compared lexicographically with U < V. Number the separating
+V-blocks from left to right; sL and sR exchange separator s with its preceding and following U-runs,
+respectively. Successor-degree vectors use the order 1L, 1R, 2L, 2R, . . ..
+A nonempty word is primitive if it is not a proper power of a shorter word. Formally, a nonempty
+word T is primitive if, for every nonempty word S and every positive integer j, the equality T = S j
+implies j = 1. In such an equality, |T | = j|S|; thus a proper-power witness necessarily satisfies
+2 ≤ j ≤ |T | and 1 ≤ |S| ≤ ⌊|T |/2⌋. Every nonempty word has a unique primitive root. A primitive
+word of length p is fixed by a cyclic rotation through q positions only if p | q: rotation invariance
+makes its letters constant on the residue classes modulo gcd(p, q), so it would otherwise be a proper
+power of its prefix of that length. This elementary consequence of primitivity will be used in the
+periodic repair argument.
+
+4
+
+The exchange and its exact obstruction
+
+Lemma 1. Let w = XABY and z = XBAY , with A, B nonempty. Transport any binary labeling
+of z with the letters to w. Its number of U-runs changes by at most one.
+Proof. Encode U by 1 and V by 0. Let ℓ be the last label of X, or 0 if X = ε; let a, α be the
+first and last labels of A, and b, β those of B; let t be the first label of Y , or 0 if Y = ε. Internal
+transitions within the four words are unchanged. If Y = ε, its end contributes no transition, which
+is exactly the convention t = 0. The run count for XABY minus that for XBAY is
+(1 − ℓ)(a − b) + (1 − α)(b − t) + (1 − β)(t − a).
+If a = b = t, this is zero. Otherwise the three differences are a permutation of 1, −1, 0. The
+expression is therefore a difference of two elements of {0, 1}, and belongs to {−1, 0, 1}.
+For a mask N of z = XBAY , write Aq , Bq for the letter subsequences in the indicated blocks
+carrying source label q ∈ {U, V}. Call N commuting for this exchange if
+AU BU = BU AU ,
+
+AV BV = BV AV .
+4
+
+(1)
+
+
+Empty words commute with every word. This definition refers to the projections of N , which may
+differ from the pure blocks in the selected minimum mask.
+Lemma 2. Transporting N back to w gives a mask for the same sources u, v if and only if N is
+commuting.
+Proof. For source q, its projection in z has the form Xq Bq Aq Yq , whereas its transported projection
+in w is Xq Aq Bq Yq . Equality of these two words is equivalent, by left and right cancellation in the
+free monoid, to Aq Bq = Bq Aq . Apply this to both sources.
+Theorem 3. Fix a block exchange E = (X, A, B, Y ) from a minimum mask of w = XABY , where
+d(w) = r > 1 and z = XBAY . Put
+cE (z) =
+
+min
+
+N commuting for E
+
+ρ(N ),
+
+bE (z) =
+
+min
+
+N noncommuting for E
+
+ρ(N ),
+
+where N ranges over masks of z, and an empty minimum is +∞. Then
+cE (z) = r − 1,
+
+d(z) = min{r − 1, bE (z)}.
+
+(2)
+
+In particular, the exchange is exact if and only if bE (z) ≥ r − 1.
+Proof. If a commuting mask had at most r − 2 runs, Lemmas 1 and 2 would give a mask of w with
+at most r − 1 runs, contradicting d(w) = r. Thus cE (z) ≥ r − 1. The mask obtained from the
+chosen minimum mask has exactly r − 1 runs and is commuting: each of the exchanged blocks is
+pure in one source, so one of its two projections is empty for each source. Hence cE (z) = r − 1.
+Partitioning all masks of z into the two classes gives the second identity.
+The equations in Lemma 2 have the usual Lyndon–Schützenberger interpretation: when both
+projected factors are nonempty, they commute precisely when they are powers of a common primitive
+word [15]. For an exchange of adjacent unequal letters, the commuting masks are exactly those
+assigning the two positions to different sources. Different labels give an empty projection in each
+source, while identical labels require the two unequal letters to commute, which is impossible. Thus
+Theorem 3 specializes to the different-source and same-source minimum formula for adjacent-letter
+pull-back.
+
+4.1
+
+A source-grid formula
+
+The commutation predicate can be read from three source-grid states. In z = XBAY , let t0 = |X|,
+t1 = |XB|, t2 = |XBA|. At these boundaries let a mask have consumed ih letters of u and
+jh = th − ih letters of v. Its two U-projections are the consecutive factors
+BU = u[i0 : i1 ],
+
+AU = u[i1 : i2 ],
+
+and similarly BV = v[j0 : j1 ], AV = v[j1 : j2 ]. Here slices have zero-based, half-open indices.
+Put m = |u| and n = |v|. A state is s = (i, j, p), where 0 ≤ i ≤ m, 0 ≤ j ≤ n, and p ∈ {U, V} is
+the previous label. At output position t require i + j = t. On an output letter x the only allowed
+transitions, with their costs, are
+(i, j, p) −→ (i + 1, j, U) if i < m and u[i] = x, cost 1p=V ,
+(i, j, p) −→ (i, j + 1, V) if j < n and v[j] = x, cost 0.
+For any segment C, define TC (s, s′ ) to be the least total cost of a path reading exactly C from s to
+s′ . Compute it by initializing cost zero at s, infinity at every other state, and applying the two
+transitions successively to each letter of C, retaining the least cost at each state. A missing path
+has cost +∞; for an empty segment, Tε (s, s′ ) = 0 if s = s′ and +∞ otherwise. Set
+FX (s0 ) = TX ((0, 0, V), s0 ),
+
+GY (s2 ) = min TY (s2 , (m, n, p)).
+p∈{U,V}
+
+5
+
+
+Thus the initial previous label is V, both sources must be consumed completely at termination,
+and an empty prefix or suffix needs no special convention. With sh = (ih , jh , ph ) at ih + jh = th ,
+the fixed-exchange obstruction minimum is
+bE (z) =
+
+min
+s ,s ,s
+0
+
+1
+
+
+
+FX (s0 ) + TB (s0 , s1 ) + TA (s1 , s2 ) + GY (s2 ) . (3)
+
+2
+
+at least one source-factor pair does not commute
+
+Splitting a mask at the three boundaries proves one inequality; concatenating realizing paths
+with the same boundary states proves the other. This gives an exact test that accounts for every
+alternative mask, including masks with different source consumptions at the block boundaries.
+
+4.2
+
+Prefix lower bounds
+
+Let Fz (i, q) be the least run count of a mask of the prefix z consuming i letters of u and |z| − i
+letters of v, with last source q. Infeasible states have value +∞, and the initial state has previous
+source V. Let Gx (i, q) be the minimum additional run cost of completing the suffix x from that
+state. Then
+
+du,v (zx) = min Fz (i, q) + Gx (i, q) .
+i,q
+
+Splitting a mask at the prefix boundary and concatenating compatible minimum-cost paths prove the
+identity. Constraining the labels at two specified positions gives the corresponding different-source
+and same-source minima.
+If two words w, w′ differ by a swap at positions i, i + 1, and for some i + 2 ≤ t < |w| one has
+Fw′ [:t] (a, q) ≥ Fw[:t] (a, q) − 1
+
+for every source state (a, q),
+
+(4)
+
+their common suffix has the same completion cost in both words. The identity therefore gives
+d(w′ ) ≥ d(w) − 1. We call such a swap profile-certified. The comparison in Proposition 14 shows
+the limits of this sufficient test.
+
+5
+
+Cases in which every exchange is exact
+
+Theorem 4. If either u or v is unary, every block exchange of every minimum mask of a word of
+degree r > 1 gives an output of degree exactly r − 1.
+Proof. First suppose u = am , m > 0. Write
+v = ah0 c1 ah1 · · · cs ahs ,
+
+ci ̸= a.
+
+Every output has a unique gap description ah0 +e0 c1 ah1 +e1 · · · cs ahs +es , where ei ≥ 0 and ei = m.
+Each occupied gap, with ei > 0, requires a U-run; non-a letters are forced to source V. Putting all
+inserted a’s of each gap together attains the bound, so
+P
+
+d(w) = #{i : 0 ≤ i ≤ s, ei > 0}.
+Every minimum mask therefore has one U-run in each occupied gap and no others. An exchange
+moves the entire inserted mass of one occupied gap across the intervening V-block into the adjacent
+occupied gap. It empties exactly one occupied gap and hence lowers d by one.
+Now suppose v = an . If u has no non-a letters, d(w) = 1 and the assertion is vacuous. Otherwise
+write
+u = ah0 c1 ah1 · · · cs ahs ,
+s ≥ 1, ci ̸= a.
+The same output-gap description, now with
+
+P
+
+ei = n, gives
+
+d(w) = 1 + #{i : 1 ≤ i < s, ei > 0}.
+
+6
+
+(5)
+
+
+Indeed, every non-a letter is forced to U, and every positive internal gap has a V between its
+two bounding non-a letters. Putting all source-U copies together in each gap, and putting outer
+source-V copies outside u, attains the bound.
+Let k be the number of positive internal gaps. These gaps partition the forced non-a source-U
+letters into k + 1 groups, already requiring the k + 1 runs in (5). Equality permits neither an
+additional all-a U-run nor two V-blocks in one internal gap: the intervening U-letters would split a
+forced group or create an extra run. Thus every U-run contains non-a letters, and each occupied
+internal gap contains a single separating V-block carrying its entire base mass. Exchanging that
+block with a neighboring U-run moves the mass into the neighboring V-block, if present, or into an
+outer gap. The donor internal gap becomes empty; the recipient is already an occupied internal
+gap or is outer. Exactly one counted gap disappears.
+The first pointwise formula is the gap argument in Hughes’s unary-source spectrum theorem [7,
+Section 11, Theorem 9]. The second formula and both exact-exchange conclusions follow from the
+minimum-mask structure proved above.
+For completeness, if s(x) denotes the number of non-a letters in x, the formulas give the two
+spectra
+D(am , v) = {1, . . . , min(m, s(v) + 1)},
+
+D(u, an ) = {1, . . . , 1 + min(n, max(0, s(u) − 1))}.
+
+In the first case distribute the m inserted letters among any chosen number of gaps; in the second
+occupy any chosen number of internal gaps and put the remaining base letters at an outer end.
+These constructions attain every integer up to the stated bounds.
+If the source alphabets are disjoint, every mask is uniquely determined by its letters, so the
+intended exchanged mask is the only mask and the exchange is exact. Also, for arbitrary sources
+and r = 2, every exchange is exact: it has a one-run mask, and nonempty u forces d ≥ 1.
+
+6
+
+Why the minimum mask and separator matter
+
+The following example rules out choosing an arbitrary minimum mask.
+Proposition 5. For
+u = 01010,
+
+v = 01010101,
+
+w = 0010 1100 1101 0,
+
+d(w) = 4, and the minimum mask M = UVVVVUVUUVVVU has all six block exchanges of degree 2.
+Proof. Use one-based positions throughout this proof. Both sources alternate. Each of the equalletter pairs at positions 1, 2; 5, 6; 7, 8; and 9, 10 must therefore split between the two sources. The
+final 0 must be U, since v ends in 1. These choices use all five U positions, so every other position
+is V. Conversely, every choice of one U in each of those four pairs, followed by the final U, gives
+the correct two sources. This gives exactly the sixteen masks in Appendix A, Table 8.
+The first and last U positions are isolated. Among the other three, at most one adjacent pair
+can merge: the middle one is at position 7 or 8, and cannot join both its neighbors. Thus every
+mask has at least four runs, and M attains four. Its six exchanges have the four distinct outputs in
+Table 1, with multiplicities 2, 1, 2, 1. The displayed masks prove degree at most two. A degree-one
+mask would select a contiguous occurrence of u whose deletion leaves v. The last column lists the
+remainders for all such occurrences; none is 01010101. Thus all four outputs have degree two.
+This example has eight minimum masks. Its first minimum mask, UVVVUVVUUVVVU with U < V,
+has an exchange to 0100 1100 1101 0 of degree 3. Thus Proposition 5 does not refute existence
+over all minimum masks.
+
+7
+
+
+Table 1: The four successor words, two-run witnesses, and all remainders after deleting a contiguous
+copy of u.
+Output
+
+Two-run mask
+
+Remainders
+
+0101 0100 1101 0
+0010 1010 1101 0
+0010 1101 0101 0
+0010 1100 1010 1
+
+VVVVVVUVVUUUU
+UVVVVVVVVUUUU
+VUUUUVVVVVVVU
+VUUUUVUVVVVVV
+
+10011010, 01011010
+01011010, 00111010
+00101110, 00101101
+00101101
+
+Proposition 6. Let A ̸= B be letters, T = ABA, and k, ℓ ≥ 2. Put
+u = ABABA,
+
+v = T k+ℓ ,
+
+w = AB T k A T ℓ BA.
+
+The word w has exactly twelve masks, each with three U-runs. The mask
+M = U2 V3k UV3ℓ U2
+has both exchanges at its first separator equal to vu, and both at its second separator equal to uv,
+all of degree one. Its first minimum mask has an exact degree-two exchange.
+Proof. Write N = k + ℓ and number the N + 2 occurrences of B in w from 0 to N + 1. The numbers
+of A’s in the initial, internal, and final gaps are
+(1, 1, 2, . . . , 2, 3, 2, . . . , 2, 1, 1).
+| {z }
+
+| {z }
+
+k−1
+
+ℓ−1
+
+The source v = T N requires two A’s between consecutive B’s. Hence at least one of B0 , B1 must
+be U, and at least one of BN , BN +1 must be U: retaining both members of either pair would leave
+at most one intervening A. The source u has exactly two B’s, so it selects one from each pair and
+no other B.
+Since k, ℓ ≥ 2, both B’s bounding the central gap of three A’s are V. Exactly one of those
+three A’s must therefore be U. It is the middle A of the source u. If the first U-labeled B is B0 , its
+preceding U-labeled A is the initial A; if it is B1 , that A is the single A between B0 and B1 , since
+the initial A must remain in v. The analogous statement at the right end selects the following A
+next to the last U-labeled B. Thus there are exactly 2 · 3 · 2 = 12 masks. Each has a first AB run,
+an isolated central A run, and a last BA run, and all choices give the two specified sources.
+For M , the first pair of rotations gives T N +1 BA = T N (ABABA) = vu, since AB A = A BA = T .
+The second pair gives ABT N +1 = (ABABA)T N = uv.
+With U < V, the first minimum mask is
+M0 = U2 V3k−1 UV3ℓ−1 U2 V2 .
+Exchange its first U-run AB with its first separating block T k−1 AB. The resulting word is
+z = T k−1 ABABAA T ℓ BA,
+and the transported mask has two runs. A degree-one mask would delete a contiguous ABABA
+from z. Its two B’s would have to be separated by a single A. There are exactly two such internal
+gaps in z. Deleting the occurrence at the first merges A-gaps of lengths 2, 1, 3 and removes three
+A’s, leaving an internal gap of length 3. Deleting the occurrence at the last leaves the central
+gap of length 3 untouched. Neither remainder is T N , whose internal gaps all have length 2. Thus
+d(z) = 2.
+For k = ℓ = 2, this gives u = ABABA, v = ABAABAABAABA and w = ABABAABAAABAABABA, of total
+length seventeen. Proposition 12 proves that this is the first possible length for an arbitrary-mask
+8
+
+
+failure at degree three, over every alphabet. Appending B q to its base and output forces a final
+Vq , since u ends in A. Thus an arbitrary minimum mask with no exact exchange exists at every
+binary length at least seventeen, already at degree three. Proposition 5 similarly gives degree-four
+examples at every binary length at least thirteen after the same forced-V suffix padding.
+Simple separator rules also fail, even after choosing a first minimum mask. Table 2 gives
+counterexamples. In each row the original degree is three, both directions at every selected
+separator give degree one, and another separator gives an exact degree-two predecessor. “Shortest”
+and “longest” refer to the separating V-block, with all ties allowed. In Table 2, a complete position
+check gives the first minimum masks and the selected degrees (dL , dR ). Each displayed exact
+successor has the indicated two-run mask and contains no contiguous copy of u, proving degree two.
+Table 2: Failed separator choices in the first minimum mask. Source identity is fixed in each row;
+U < V.
+Rule
+
+Sources and output
+
+First mask; selected degrees
+
+Exact move; output and mask
+
+First
+
+u = 011001
+v = 1001
+w = 0101011001
+
+2L, degree 2
+0100111001
+UVVVVUUUUU
+
+Last
+
+u = 01201
+v = 012
+w = 01201021
+
+Shortest
+
+u = 0011001
+v = 0011
+w = 00110010101
+
+Longest
+
+u = 0101010
+v = 010
+w = 0100110010
+
+UVVUVVUUUU
+s = 1, length 2
+(dL , dR ) = (1, 1)
+UUUVVUVU
+s = 2, length 1
+(dL , dR ) = (1, 1)
+UUUUVVVUVUU
+s = 2, length 1
+(dL , dR ) = (1, 1)
+UUUVUVVUUU
+s = 2, length 2
+(dL , dR ) = (1, 1)
+
+1L, degree 2
+01012021
+VVUUUUVU
+1L, degree 2
+00100110101
+VVVUUUUUVUU
+1L, degree 2
+0010110010
+VUUUUVVUUU
+
+Proposition 7. For
+u = ABAABAABAAB,
+
+v = ABABAAB,
+
+w = ABABAAABABABAAABAB,
+
+the first minimum mask, with U < V, is M0 = UUVVVUUUUVUUUUVUVV. It is a minimum mask for a
+word of degree four, but all six block exchanges give degree two. Another minimum mask has an
+exact degree-three exchange.
+Proof. Number the seven B’s of w from 0 to 6. The A-gap lengths are (1, 1, 3, 1, 1, 3, 1, 0). Consecutive B’s in u require two intervening A’s. Therefore u can take at most one of B0 , B1 , at most
+two of B2 , B3 , B4 , and at most one of B5 , B6 . It needs four B’s, so it takes one from each outer
+pair and two in the middle. The pairs B2 , B3 and B3 , B4 have only one intervening A, whereas
+consecutive B’s in u need two. The middle pair is therefore exactly B2 , B4 . The remaining three
+B’s belong to v.
+The first source-V gap between B’s needs one A, and the second needs two. Assigning the A’s
+accordingly gives exactly the following six prefix masks of the first ten positions, and six suffix
+masks of the last eight positions:
+prefix UUVVUUVUUV, UUVVUVUUUV, UUVVVUUUUV,
+VVUUUUVUUV, VVUUUVUUUV, VVUUVUUUUV;
+suffix UUUUVUVV, UUUVUUVV, UUUVVVUU,
+UUVUUUVV, UUVUVVUU, UUVVUVUU.
+Every prefix projects to (ABAABA, ABAB), every suffix to (ABAAB, AAB), and every combination is
+valid. Each prefix ends in V, so the run counts add. Four prefixes and four suffixes have two runs;
+the other two in each list have three. Thus there are exactly 36 masks, with 16, 16, 4 masks having
+4, 5, 6 runs, respectively. The first two-run prefix and first two-run suffix give M0 .
+
+9
+
+
+The six exchanges of M0 have five distinct outputs, listed in Table 3; the first occurs twice. The
+displayed two-run masks give degree at most two. None of these words contains a contiguous copy
+of u, so none has degree one. Finally, UUVVVUUUUVUUUVUUVV is another minimum mask; exchanging
+its second separator with the following U-run (the 2R exchange) gives ABABAAABAABABAABAB. The
+transported mask UUVVVUUUUUUUVVUUVV has three runs. This word’s internal A-gaps between
+successive B’s have lengths (1, 3, 2, 1, 2, 1). Selecting the four B’s of u in at most two runs would
+require at least two pairs of successive B’s within a run, each separated by exactly two A’s. The
+two gaps of length two would therefore both have to be selected. But their four bounding B’s have
+only one A between the middle pair, whereas u requires two. Thus two runs are impossible and the
+degree is exactly three.
+The first-mask failure occurs at every binary length at least eighteen. Append Aq to v and w
+in Proposition 7. Every appended position is forced to V: if any were U, the last U-letter would
+be A, whereas u ends in B. Thus all masks, their run counts, and their lexicographic order are
+unchanged apart from the final Vq . The same applies to every exchanged word.
+Table 3: The five degree-two outputs from the first minimum mask in Proposition 7.
+Output
+
+Two-run mask
+
+ABAABAABABABAAABAB
+ABABABAABAABAAABAB
+ABABAAABAABAABABAB
+ABABAAABABAABAABAB
+ABABAAABABABAABAAB
+
+UUUUUUUUVVVVVUUUVV
+VVVVUUUUUUUUUUVUVV
+VVVVVVUUUUUUUUUVUU
+VVUUUUVVVUUUUUUUVV
+VVVVVVUUUVUUUUUUUU
+
+Proposition 8. For
+u = ABABABBABAB,
+
+v = ABABABBAB,
+
+w = ABABABBABAABBABABABB,
+
+d(w) = 4. The last minimum mask, UUUUUUUVVVUUVVVUVVVU, has all six block exchanges of degree
+two. The first minimum mask, UUUUUUUVVVUUVVVUVVUV, has successor-degree vector (2, 2, 2, 2, 3, 2),
+so its 3L exchange is exact.
+Proof. The exhaustive position test gives exactly the eight masks in Appendix A, Table 9: six have
+five runs and two have four. To check completeness of this finite list, test each choice of |u| positions
+in w against u, and test the complementary positions against v, retaining precisely the matches. The
+last minimum mask is UUUUUUUVVVUUVVVUVVVU; all six of its successor degrees are (2, 2, 2, 2, 2, 2).
+Their five distinct outputs and two-run masks appear in Table 4. Four outputs contain no contiguous
+u; the remaining output has the sole contiguous-u deletion remainder ABABABABB, different from v.
+Thus the displayed upper bounds are exact. The first minimum mask, UUUUUUUVVVUUVVVUVVUV,
+has successor degrees (2, 2, 2, 2, 3, 2). Its sole exact move is 3L, to z∗ = ABABABBABAABBABBAABB.
+The same appendix table also lists all sixteen masks of z∗ , obtained by the same finite position test.
+None has fewer than three runs, and UUUUUUUVVVUUVVVVVUUV has three. This proves d(z∗ ) = 3.
+Proposition 12 establishes length twenty as the smallest degree-four last-mask failure over every
+alphabet. Neither extremal minimum mask alone is a universal choice.
+Even allowing both end separators of the first minimum mask is insufficient. Take
+u = 01201Y34534,
+
+v = 201XZ345,
+
+w = 02101201XYZ34534354.
+
+Its first minimum mask is UVUVVUUUVUVUUUVVUVU, a minimum mask for a word of degree seven. The
+four moves at the first and last separators have degree five. To see the end failures, split the word at
+the fresh markers XY Z, whose labels are forced VUV. The left gadget (01201, 201, 02101201) has
+degree three and both first-separator moves give degree one. The right gadget (34534, 345, 34534354)
+has degree three and both last-separator moves give degree one. Their alphabets are disjoint, and
+the markers isolate one extra U-run. The global degree is therefore the sum of the two local degrees
+plus one, both before and after these end moves.
+10
+
+
+Table 4: Degree-two exchanges of the last minimum mask in the length-twenty example. The
+second output occurs twice.
+
+6.1
+
+Output
+
+Two-run mask
+
+ABAABABABBABBABABABB
+ABABABBABABABABABABB
+ABABABBABAABABABBABB
+ABABABBABAABBABBABAB
+ABABABBABAABBABABBAB
+
+VVVUUUUUUVVVVVUUUUUV
+VVVVVVVUUUUUUVUUUUUV
+UUUUUUUUUUVVVVVVVVUV
+VVVVVVVUUUVVUUUUUUUU
+UUUUUUUUUUVUVVVVVVVV
+
+Label shifts and a further counterexample
+
+The first minimum mask satisfies useful necessary conditions. Suppose one of its separating V-blocks
+is P and its following U-run is B. If P = P0 B with P0 ̸= ε, the two adjacent copies of B can
+exchange source labels: Ua V(P0 B) UB becomes Ua VP0 UB VB. If B = P B0 with B0 ̸= ε, the
+two copies of P can exchange labels, changing Ua VP U(P B0 ) to U(aP ) VP UB0 . Both change
+
+[TRUNCATED AT 36,000 CHARS FOR MATCHED BLIND EVALUATION WINDOW]

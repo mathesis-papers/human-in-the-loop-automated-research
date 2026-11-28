@@ -1,0 +1,3 @@
+Proposition (Parity of Class 152 partial central-binomial sums). For every integer n >= 1, define a_n = 1 + sum_{j=1}^{n-1} binomial(2j, j). Then a_n is odd for every integer n >= 1.
+
+Proof. By Kummer's theorem, the 2-adic valuation of binomial(2j, j) equals the number of binary carries when adding j + j in base 2. For every integer j >= 1, adding j + j in binary produces at least two carries, so 4 divides binomial(2j, j) for all j >= 1. Summing from j = 1 to n - 1 gives a_n = 1 (mod 4), and hence a_n is odd for every n >= 1.

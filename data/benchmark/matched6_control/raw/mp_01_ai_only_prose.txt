@@ -1,0 +1,428 @@
+A complete solution of both requested problems is not established below. Strong subadditivity can be disproved explicitly for every non-von-Neumann member of the Nichols–Wootters hierarchy, including subentropy, with exact violation formulas. General subadditivity and its full equality classification remain unresolved by these arguments. The manuscript therefore distinguishes the proved results from that remaining question.
+
+# Strong-Subadditivity Counterexamples for Subentropy and the Nichols–Wootters Hierarchy
+
+## Abstract
+
+Quantum subentropy and the Nichols–Wootters hierarchy interpolate between von Neumann entropy and a bounded spectral measure of uncertainty. We construct a three-qubit state that violates strong subadditivity for every member of the finite-dimensional hierarchy other than von Neumann entropy. For subentropy, the violation is exactly \(1/12\) in natural logarithmic units. For the dimension-independent interpolation with parameter \(\alpha\in[0,1]\), the violation is
+\[
+\frac{\alpha}{2}-\frac{\alpha^2}{2}+\frac{\alpha^3}{12},
+\]
+which is strictly positive precisely when \(\alpha>0\). Explicit positive formulas also hold for every nontrivial member of the hierarchy evaluated in a common ambient dimension. Separately, an integral representation proves concavity and yields an equivalence between universal quantum subadditivity and the corresponding inequality for classical joint distributions. Equality in subadditivity holds whenever either marginal is pure; for pure bipartite states, this condition is also necessary. These results settle the strong-subadditivity question negatively throughout the hierarchy beyond its von Neumann endpoint, but do not establish universal subadditivity or its complete equality conditions.
+
+## 1. Introduction and Definitions
+
+The von Neumann entropy
+\[
+S(\rho)=-\operatorname{Tr}(\rho\ln\rho)
+\]
+satisfies subadditivity and strong subadditivity. Whether another spectral uncertainty functional satisfies analogous inequalities is a separate mathematical question: concavity alone does not supply either inequality.
+
+For a probability vector \(p=(p_1,\ldots,p_d)\), define the unnormalized subentropy functional
+\[
+q(p)=
+-\sum_{j=1}^{d}
+\frac{p_j^{\,d}\ln p_j}
+{\prod_{k\ne j}(p_j-p_k)}
+\tag{1}
+\]
+initially for distinct positive entries, and subsequently by continuous extension. We set \(q(0,\ldots,0)=0\). When \(\sum_jp_j=1\), this is the subentropy \(Q(p)\). Applied to the eigenvalues of a density matrix, it gives \(Q(\rho)\).
+
+Zero entries can be omitted without changing \(q\). For \(c>0\), its scaling law is
+\[
+q(cp)=c\,q(p)-c\left(\sum_jp_j\right)\ln c.
+\tag{2}
+\]
+Both properties will follow from the integral representation proved below.
+
+To specify the Nichols–Wootters family precisely, fix a common ambient dimension \(n\), and pad every spectrum under consideration with zeros to length \(n\). For \(1\le r\le n\), define
+\[
+R_r^{(n)}(p)=
+\binom{n-1}{r-1}^{-1}
+\sum_{\substack{I\subseteq\{1,\ldots,n\}\\ |I|=r}}
+q(p_I),
+\tag{3}
+\]
+where \(p_I\) is the subvector indexed by \(I\). Thus
+\[
+R_1^{(n)}=S,\qquad R_n^{(n)}=Q.
+\tag{4}
+\]
+Intermediate members depend on the chosen ambient dimension.
+
+We also consider the binomial interpolation
+\[
+\mathcal R_\alpha(p)=
+\sum_{r=1}^{n}
+\binom{n-1}{r-1}
+\alpha^{r-1}(1-\alpha)^{n-r}R_r^{(n)}(p),
+\qquad 0\le\alpha\le1.
+\tag{5}
+\]
+Unlike the individual intermediate quantities in (3), this interpolation is unchanged by adjoining zero eigenvalues. Its endpoints are
+\[
+\mathcal R_0=S,\qquad \mathcal R_1=Q.
+\]
+
+For any one of these functionals \(F\), define the strong-subadditivity defect by
+\[
+\Delta_F(\rho_{ABC})
+=
+F(\rho_{ABC})+F(\rho_B)
+-F(\rho_{AB})-F(\rho_{BC}).
+\tag{6}
+\]
+Strong subadditivity would require \(\Delta_F\le0\).
+
+All logarithms are natural.
+
+## 2. Main Theorems
+
+**Theorem 1 — Exact subentropy counterexample.**  
+Let \(A,B,C\) be qubits and put
+\[
+\rho_{ABC}
+=
+|\Phi^+\rangle\langle\Phi^+|_{AB}
+\otimes\frac{I_C}{2},
+\qquad
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}.
+\tag{7}
+\]
+Then
+\[
+\Delta_Q(\rho_{ABC})=\frac1{12}>0.
+\tag{8}
+\]
+Consequently, quantum subentropy does not satisfy strong subadditivity.
+
+**Theorem 2 — Failure throughout the finite hierarchy.**  
+Evaluate all four spectra in (6) in one common ambient dimension \(n\ge8\). Define
+\[
+u_1=\frac{r-1}{n-1},\qquad
+u_2=\frac{(r-1)(r-2)}{(n-1)(n-2)},\qquad
+u_3=\frac{(r-1)(r-2)(r-3)}
+{(n-1)(n-2)(n-3)}.
+\tag{9}
+\]
+For the state (7),
+\[
+\Delta_{R_r^{(n)}}
+=
+\frac12u_1-\frac12u_2+\frac1{12}u_3.
+\tag{10}
+\]
+This is zero for \(r=1\) and strictly positive for every \(2\le r\le n\).
+
+In particular, every convex combination
+\[
+F=\sum_{r=1}^{n}c_rR_r^{(n)},
+\qquad c_r\ge0,\quad \sum_rc_r=1,
+\tag{11}
+\]
+violates strong subadditivity on (7) whenever some \(c_r>0\) with \(r\ge2\).
+
+**Theorem 3 — Exact interpolation threshold.**  
+For the same state,
+\[
+\Delta_{\mathcal R_\alpha}
+=
+\frac{\alpha}{2}-\frac{\alpha^2}{2}
++\frac{\alpha^3}{12}
+=
+\frac{\alpha}{12}(\alpha^2-6\alpha+6).
+\tag{12}
+\]
+On \(0\le\alpha\le1\), this defect vanishes exactly at \(\alpha=0\) and is strictly positive for every \(\alpha>0\).
+
+**Theorem 4 — Classical reduction and proved equality cases.**  
+Let \(F\) be \(Q\), \(\mathcal R_\alpha\), \(R_r^{(n)}\), or a convex combination as in (11), with a common ambient dimension whenever required.
+
+Universal quantum subadditivity
+\[
+F(\rho_{AB})\le F(\rho_A)+F(\rho_B)
+\tag{13}
+\]
+is equivalent to its restriction to states diagonal in a product basis.
+
+Equality in (13) holds whenever either marginal is pure. If \(\rho_{AB}\) itself is pure, equality holds if and only if \(\rho_{AB}\) is a product state.
+
+Theorem 4 is a reduction and a partial equality classification. It does not assert (13) for arbitrary mixed states.
+
+## 3. Complete Proofs
+
+### 3.1. Integral representation and concavity
+
+We first establish
+\[
+q(p)=
+\int_0^\infty
+\left[
+1-\prod_{j=1}^{d}\frac{t}{t+p_j}
+-\frac{s}{t+1}
+\right]dt,
+\qquad s=\sum_jp_j.
+\tag{14}
+\]
+
+For distinct positive entries, write
+\[
+a_j=\frac{p_j^{\,d}}{\prod_{k\ne j}(p_j-p_k)}.
+\]
+Partial fractions give
+\[
+\prod_j\frac{t}{t+p_j}
+=
+1-\sum_j\frac{a_j}{t+p_j}.
+\tag{15}
+\]
+Comparing coefficients of \(t^{-1}\) at infinity yields
+\[
+\sum_ja_j=s.
+\]
+Integrating (15), with the subtraction in (14), therefore gives
+\[
+q(p)=-\sum_ja_j\ln p_j,
+\]
+which is (1).
+
+The integral converges: its integrand is bounded near zero and is \(O(t^{-2})\) at infinity. These bounds can be chosen uniformly when \(p\) ranges over a bounded subset of the nonnegative orthant. Thus (14) also supplies the continuous extension to repeated and zero entries. A zero entry contributes a factor \(1\) to the product, proving invariance under zero padding.
+
+The scaling law (2) follows directly from (1) for distinct positive entries, using \(\sum_ja_j=s\), and then by continuity.
+
+To prove concavity, fix \(t>0\) and set
+\[
+P_t(p)=\prod_j\frac{t}{t+p_j}.
+\]
+For any real vector \(v\),
+\[
+D^2P_t(p)[v,v]
+=
+P_t(p)\left[
+\left(\sum_j\frac{v_j}{t+p_j}\right)^2
++\sum_j\frac{v_j^2}{(t+p_j)^2}
+\right]\ge0.
+\tag{16}
+\]
+Hence \(P_t\) is convex. The integrand in (14), being a constant minus \(P_t\) minus a linear function, is concave. Integration proves that \(q\) is concave.
+
+Formula (3) now proves that every \(R_r^{(n)}\) is concave. It is also symmetric, because permuting the coordinates permutes the subsets in the sum. These properties pass to the convex combinations under consideration.
+
+For completeness, symmetry and concavity on eigenvalue vectors imply concavity of the corresponding matrix functional. Here is a direct argument. Let
+\[
+X=\theta\rho+(1-\theta)\sigma,
+\qquad 0\le\theta\le1,
+\]
+and choose an eigenbasis of \(X\). In this basis, the diagonal vectors \(x,y\) of \(\rho,\sigma\) are doubly stochastic images of their respective eigenvalue vectors. A doubly stochastic matrix is a convex combination of permutation matrices, so symmetry and concavity imply
+\[
+F(x)\ge F(\rho),\qquad F(y)\ge F(\sigma).
+\]
+Since the eigenvalue vector of \(X\), in the chosen basis, is \(\theta x+(1-\theta)y\), concavity gives
+\[
+F(X)\ge\theta F(\rho)+(1-\theta)F(\sigma).
+\tag{17}
+\]
+The doubly stochastic decomposition used here follows by repeatedly selecting a permutation supported on positive entries and subtracting the largest admissible positive multiple of its permutation matrix; each step eliminates an entry, and induction completes the decomposition.
+
+### 3.2. Uniform spectra
+
+Write
+\[
+H_k=\sum_{j=1}^{k}\frac1j.
+\]
+For the uniform distribution on \(k\) points,
+\[
+Q(I_k/k)=\ln k-H_k+1.
+\tag{18}
+\]
+
+Indeed, at coincident positive entries, the divided difference in (1) becomes a derivative divided by \((k-1)!\). For
+\[
+f(x)=x^k\ln x,
+\]
+direct differentiation gives
+\[
+f^{(k-1)}(x)=k!\,x(\ln x+H_k-1).
+\]
+Evaluating at \(x=1/k\) proves (18).
+
+More generally, a subvector containing \(j\) entries equal to \(1/k\) has
+\[
+q(\underbrace{1/k,\ldots,1/k}_{j})
+=
+\frac{j}{k}\bigl(\ln k-H_j+1\bigr).
+\tag{19}
+\]
+This follows from (18) and the scaling law.
+
+Consider now the rank-\(k\) uniform spectrum padded to length \(n\). Count the subsets in (3) by first marking one of their positive coordinates. Formula (19) yields
+\[
+R_r^{(n)}(I_k/k)
+=
+\ln k-\mathbb E[H_{K+1}-1],
+\tag{20}
+\]
+where \(K\) counts how many of the other \(k-1\) positive coordinates are selected when \(r-1\) positions are sampled uniformly from the remaining \(n-1\) positions.
+
+Its binomial moments are
+\[
+\mathbb E\binom Kj
+=
+\binom{k-1}{j}
+\frac{(r-1)(r-2)\cdots(r-j)}
+{(n-1)(n-2)\cdots(n-j)}.
+\tag{21}
+\]
+To verify this, count the \(j\)-element subsets of the other positive coordinates that are entirely selected.
+
+For \(k=2\), equations (20)–(21) give
+\[
+R_r^{(n)}(I_2/2)=\ln2-\frac12u_1.
+\tag{22}
+\]
+For \(k=4\), use the identity
+\[
+H_{K+1}-1
+=
+\frac12\binom K1-\frac16\binom K2
++\frac1{12}\binom K3,
+\qquad K=0,1,2,3.
+\tag{23}
+\]
+It follows that
+\[
+R_r^{(n)}(I_4/4)
+=
+\ln4-\frac32u_1+\frac12u_2-\frac1{12}u_3.
+\tag{24}
+\]
+
+### 3.3. Strong-subadditivity counterexamples
+
+For (7), the relevant spectra are
+\[
+\rho_{ABC}:\ (1/2,1/2),\qquad
+\rho_B:\ (1/2,1/2),
+\]
+\[
+\rho_{AB}:\ (1),\qquad
+\rho_{BC}:\ (1/4,1/4,1/4,1/4),
+\tag{25}
+\]
+with zeros omitted.
+
+Every functional in (3) vanishes on a pure state. Substituting (22) and (24) into (6) proves (10).
+
+For \(2\le r<n\),
+\[
+u_1-u_2
+=
+\frac{r-1}{n-1}\frac{n-r}{n-2}>0,
+\]
+while \(u_3\ge0\). Thus the defect is positive. For \(r=n\), all three \(u_j\) equal \(1\), giving the defect \(1/12\). For \(r=1\), all vanish. Linearity proves the assertion about convex combinations.
+
+In particular,
+\[
+Q(I_2/2)=\ln2-\frac12,
+\qquad
+Q(I_4/4)=\ln4-\frac{13}{12},
+\]
+so
+\[
+2Q(I_2/2)-Q(I_4/4)=\frac1{12}.
+\]
+This proves Theorems 1 and 2.
+
+To prove Theorem 3, first verify the dimension independence asserted after (5). Splitting subsets according to whether they contain an appended zero gives
+\[
+R_r^{(n+1)}(p,0)
+=
+\frac{n-r+1}{n}R_r^{(n)}(p)
++\frac{r-1}{n}R_{r-1}^{(n)}(p),
+\tag{26}
+\]
+with absent endpoint terms omitted. Substitution into (5) and the binomial identity show that \(\mathcal R_\alpha(p,0)=\mathcal R_\alpha(p)\).
+
+Under the weights in (5), \(L=r-1\) has the binomial distribution with parameters \(n-1,\alpha\). Its factorial moments satisfy
+\[
+\mathbb E\left[
+\frac{L(L-1)\cdots(L-j+1)}
+{(n-1)(n-2)\cdots(n-j)}
+\right]=\alpha^j.
+\tag{27}
+\]
+This follows by writing the numerator as the number of ordered selections of \(j\) successful Bernoulli trials. Averaging (10) therefore proves (12).
+
+Finally,
+\[
+\alpha^2-6\alpha+6\ge1
+\qquad(0\le\alpha\le1),
+\]
+so the defect is strictly positive exactly when \(\alpha>0\).
+
+### 3.4. Classical reduction and equality cases
+
+Let \(\mathcal D_A,\mathcal D_B\) dephase in eigenbases of \(\rho_A,\rho_B\), and put
+\[
+\sigma_{AB}=(\mathcal D_A\otimes\mathcal D_B)(\rho_{AB}).
+\]
+The marginals are unchanged. Dephasing is an average of unitary conjugations: averaging all diagonal sign unitaries removes every off-diagonal entry. Matrix concavity and unitary invariance consequently give
+\[
+F(\rho_{AB})\le F(\sigma_{AB}).
+\tag{28}
+\]
+The state \(\sigma_{AB}\) is diagonal in a product basis. Therefore classical subadditivity, if valid universally, implies quantum subadditivity. The converse holds because classical diagonal states are quantum states.
+
+Suppose next that \(\rho_A=|a\rangle\langle a|\). Let
+\[
+P=(I_A-|a\rangle\langle a|)\otimes I_B.
+\]
+Since \(\operatorname{Tr}(P\rho_{AB})=0\) and \(\rho_{AB}\ge0\), positivity implies \(P\rho_{AB}=\rho_{AB}P=0\). Thus
+\[
+\rho_{AB}=|a\rangle\langle a|\otimes\rho_B.
+\]
+Its nonzero spectrum equals that of \(\rho_B\), proving equality in (13).
+
+Finally, subentropy is strictly positive on every mixed state. For a normalized spectrum with at least two positive entries,
+\[
+\prod_j(1+p_j/t)>1+1/t,
+\]
+so the integrand in (14) is strictly positive for every \(t>0\).
+
+Every \(R_r^{(n)}\) is likewise positive on a mixed spectrum. Each nonzero subvector has mass at most \(1\), and (2) expresses its \(q\)-value as a sum of nonnegative terms. If \(r=1\), positivity follows from \(-p_j\ln p_j>0\) for a positive eigenvalue below \(1\). If \(r\ge2\), some subset contains two positive eigenvalues and contributes strictly positively. The same conclusion holds for convex combinations.
+
+When \(\rho_{AB}\) is pure, its entropy is zero. Equality in (13) therefore requires both marginals to be pure, equivalently that the bipartite pure state be a product state. This completes Theorem 4.
+
+## 4. Explicit Examples, Boundary Cases, and Discussion
+
+The three-qubit counterexample has a transparent structure: \(AB\) is pure and maximally entangled, while \(C\) is independently maximally mixed. Strong subadditivity would require
+\[
+2F(I_2/2)\le F(I_4/4).
+\]
+For subentropy the reverse difference is exactly \(1/12\). For every other non-von-Neumann member considered here, formulas (10) and (12) give an explicitly positive reverse difference.
+
+The same computation also proves strict subadditivity on the particular product state
+\[
+\frac{I_2}{2}\otimes\frac{I_2}{2}.
+\]
+Thus strict subadditivity on this product state and failure of strong subadditivity are two expressions of the same spectral calculation. This observation does not establish subadditivity for arbitrary products or arbitrary correlated states.
+
+There are simple equality boundaries. If \(C\) is pure and independent of \(AB\), then
+\[
+F(\rho_{ABC})=F(\rho_{AB}),\qquad
+F(\rho_{BC})=F(\rho_B),
+\]
+so the strong-subadditivity defect is zero. The same holds when \(A\) is pure and independent. In the family (7), the interpolation defect vanishes exactly at \(\alpha=0\); this is an equality statement for that example, not a global classification of strong-subadditivity equality.
+
+For ordinary subadditivity, Theorem 4 isolates the remaining issue precisely. It suffices to decide whether
+\[
+F((p_{ij}))
+\le
+F\!\left(\left(\sum_jp_{ij}\right)_i\right)
++
+F\!\left(\left(\sum_ip_{ij}\right)_j\right)
+\tag{29}
+\]
+holds for every finite nonnegative probability table. Concavity permits the reduction to (29), but does not prove (29). Likewise, the pure-marginal equality cases proved above do not exclude additional equality cases among mixed classical tables.
+
+Accordingly, the negative answer to strong subadditivity is complete across the hierarchy beyond the von Neumann endpoint. Universal subadditivity and its exact necessary and sufficient equality conditions require an additional argument or a counterexample to (29); neither is supplied here.

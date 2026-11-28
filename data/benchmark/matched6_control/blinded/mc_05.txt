@@ -1,0 +1,379 @@
+TITLE: Maximal conditional input entropy for binary two-deletion and two-insertion channels
+
+## Abstract
+
+We determine all received words maximizing the conditional Shannon entropy of a uniform binary input under exactly two deletions or exactly two insertions. For the two-deletion channel, the maximizers at every received length are precisely the two alternating words. For the two-insertion channel, the maximizers are precisely the alternating words at every received length \(L\geq5\). The small-length exceptions are complete: at length three every nonconstant word maximizes entropy, while at length four the maximizers are \(0110\) and \(1001\). Thus five is the exact threshold beyond which alternation characterizes the maximizing words. We give exact entropy values and self-contained proofs. The argument classifies collisions between two-deletion masks, derives an exact run-based formula for supersequence multiplicities, and proves that replacing a nonsingleton run by singleton runs decreases the relevant multiplicity functional.
+
+## 1. Introduction and Definitions
+
+Synchronization errors create uncertainty both about transmitted symbols and about their alignment. Under a uniform input distribution, this uncertainty is governed by subsequence multiplicities. The question considered here is which received words make the posterior distribution of the input most uncertain when exactly two synchronization errors occur.
+
+All logarithms are to base two. Put
+\[
+f(t)=t\log t\quad(t>0),\qquad f(0)=0.
+\]
+A run is a maximal constant substring. Write the run lengths of a nonempty binary word as
+\[
+(r_1,\ldots,r_R).
+\]
+A word is alternating if all its runs have length one.
+
+For words \(u,v\) with \(|u|=|v|+2\), let
+\[
+m(u,v)=\#\{D\subseteq\{1,\ldots,|u|\}:|D|=2,\ u\setminus D=v\}.
+\]
+Thus \(m(u,v)\) counts subsequence embeddings, including their alignment multiplicities.
+
+For a received word \(y\) of length \(L\), define
+\[
+S_+(y)=\sum_{x\in\{0,1\}^{L+2}}f(m(x,y)),
+\]
+and, when \(L\geq3\),
+\[
+S_-(y)=\sum_{x\in\{0,1\}^{L-2}}f(m(y,x)).
+\]
+
+The normalization constants are
+\[
+Z_+(L)=4\binom{L+2}{2},\qquad Z_-(L)=\binom L2.
+\]
+Indeed, for \(Z_+\), choose the two deleted positions and their two bits; for \(Z_-\), count the deletion masks of \(y\). Consequently,
+\[
+H_{\rm del}(y)=\log Z_+(L)-\frac{S_+(y)}{Z_+(L)},                 \tag{1}
+\]
+\[
+H_{\rm ins}(y)=\log Z_-(L)-\frac{S_-(y)}{Z_-(L)}.                 \tag{2}
+\]
+The required maximizations are therefore minimizations of \(S_+\) and \(S_-\).
+
+## 2. Main Theorems
+
+**Theorem 1 (two deletions).**  
+For every \(L\geq1\), the received words maximizing \(H_{\rm del}(y)\) are exactly
+\[
+0101\cdots,\qquad 1010\cdots
+\]
+of length \(L\). The maximum equals
+\[
+\boxed{
+\log\!\left(4\binom{L+2}{2}\right)
+-
+\frac{4L^2+3L\log3+(L+1)\log(L+1)}
+     {4\binom{L+2}{2}}
+}.                                                               \tag{3}
+\]
+
+**Theorem 2 (two insertions).**  
+The complete maximizing sets are as follows.
+
+* For \(L=3\), every nonconstant word is a maximizer.
+* For \(L=4\), the maximizers are exactly \(0110\) and \(1001\).
+* For every \(L\geq5\), the maximizers are exactly the two alternating words.
+
+The corresponding maximum entropies are
+\[
+\boxed{
+\begin{cases}
+\log3-\dfrac23,&L=3,\\[4pt]
+\log6-\dfrac23,&L=4,\\[4pt]
+\displaystyle
+\log\binom L2-\frac{(L-1)\log(L-1)}{\binom L2},&L\geq5.
+\end{cases}}                                                     \tag{4}
+\]
+Thus \(L=5\) is the exact threshold for uniqueness of the alternating maximizing type. Complementation always produces a second maximizing word.
+
+## 3. Complete Proofs
+
+### 3.1. Classification of deletion-mask collisions
+
+We first establish the combinatorial fact used throughout.
+
+**Lemma 3.**  
+Let \(w\) have run lengths \(r_1,\ldots,r_R\). The multiplicities of its distinct two-deletion outputs are obtained as follows:
+
+1. Each run contributes one multiplicity \(\binom{r_i}{2}\), when this is nonzero.
+2. Each pair of nonadjacent runs \(i<j-1\) contributes one multiplicity \(r_i r_j\).
+3. Give the boundary between runs \(i,i+1\) weight \(r_i r_{i+1}\). Join consecutive boundaries whenever their intervening run has length one. Each resulting boundary cluster contributes one multiplicity equal to the sum of its weights.
+
+These entries correspond to distinct outputs.
+
+**Proof.**  
+Two elementary moves preserve a deletion output. A deleted position can move within a constant run. Also,
+\[
+\{i,i+1\}\longleftrightarrow\{i+1,i+2\}
+\quad\text{if }w_i=w_{i+2}.                                      \tag{5}
+\]
+
+These moves connect every pair of masks producing the same output. To see this, represent a mask by its retained subsequence embedding and move its retained positions successively to the greedy leftmost embedding. Moving one retained position earlier crosses only deleted positions, hence at most two positions. Crossing one position is a move within a run; crossing two is (5).
+
+Masks deleting twice within one run form the first class. Masks deleting from two nonadjacent runs form the second. For adjacent runs, (5) connects their boundary to the next boundary exactly when the intervening run is a singleton. No elementary move connects different listed classes. Their sizes give the asserted multiplicities. ∎
+
+In particular,
+\[
+S_-(w)=
+\sum_i f\!\left(\binom{r_i}{2}\right)
++\sum_{i<j-1}f(r_i r_j)
++\sum_{\mathcal C}f\!\left(\sum_{i\in\mathcal C}r_i r_{i+1}\right).
+                                                                    \tag{6}
+\]
+Equivalently, using \(f(ab)=b f(a)+a f(b)\),
+\[
+S_-(w)=
+\sum_i\left[f\!\left(\binom{r_i}{2}\right)+(n-r_i)f(r_i)\right]
++\sum_{\mathcal C}
+\left[f(s_{\mathcal C})-\sum_{i\in\mathcal C}f(r_i r_{i+1})\right],
+                                                                    \tag{7}
+\]
+where \(n=|w|\) and \(s_{\mathcal C}\) is the cluster weight.
+
+### 3.2. Supersequence multiplicities and the two-deletion channel
+
+Call a run long if its length is at least two. Suppose \(y\) has \(q\geq1\) long runs, of lengths \(a_1,\ldots,a_q\), and respectively
+\[
+k_0,k_1,\ldots,k_q
+\]
+singleton runs before, between, and after them. Define
+\[
+s_0=a_1+k_0+1,\qquad s_q=a_q+k_q+1,
+\]
+and
+\[
+s_j=a_j+a_{j+1}+k_j+1\quad(1\leq j<q).
+\]
+If \(q=0\), use the single value \(s_0=L+1\).
+
+We claim that
+\[
+S_+(y)=\sum_{i=1}^R g_L(r_i)+\sum_{j=0}^q f(s_j),                 \tag{8}
+\]
+where
+\[
+g_L(1)=f(3)+4L,
+\qquad
+g_L(r)=f\!\left(\binom{r+2}{2}\right)+(2L-r)f(r+1)\quad(r\geq2).
+                                                                    \tag{9}
+\]
+
+Here is a direct enumeration proving (8). Put \(t=L-R\), and let
+\(\delta_i=\mathbf1_{i=1}+\mathbf1_{i=R}\). Lemma 3 gives the following exhaustive list of supersequences with multiplicity greater than one:
+\[
+\begin{array}{c|c|c}
+\text{construction}&\text{number}&\text{multiplicity}\\ \hline
+\text{extend run }i\text{ by two}&1&\binom{r_i+2}{2}\\
+\text{extend distinct runs }i,j&1&(r_i+1)(r_j+1)\\
+\text{one vanished singleton, nonadjacent to extended run }i
+&t-r_i+3-\delta_i&r_i+1\\
+\text{split run }i\text{ around a singleton, both parts }\geq2
+&(r_i-2)_+&r_i+1\\
+\text{add an exterior singleton and extend the end run}
+&\text{one at each end}&r_{\rm end}+1\\
+\text{lengthen a singleton chain by two}&1\text{ for each chain}&s_j
+\end{array}
+\]
+
+For the third row, the vanished singleton is either exterior or splits another run. There are \(2-\delta_i\) allowable exterior positions and
+\(\sum_{h\ne i}(r_h-1)=t-r_i+1\) allowable splits. In the fourth row the split parts sum to \(r_i+1\). In the last row, the chains include the two exterior chains, even when empty.
+
+Exhaustiveness follows from Lemma 3: a mask either deletes within one run, deletes in two nonadjacent runs, or belongs to an adjacent-boundary cluster. The remaining possibilities have multiplicity one. Summing the table and collecting the coefficient of \(f(r_i+1)\) gives \(2L\) for \(r_i=1\) and \(2L-r_i\) otherwise, proving (8).
+
+For an alternating word, (8) immediately gives
+\[
+S_+^{\rm alt}=4L^2+Lf(3)+f(L+1).                                \tag{10}
+\]
+
+We prove that every other word has strictly larger value. For \(1\leq r\leq L\), introduce the continuous function
+\[
+D_L(r)=f\!\left(\frac{(r+1)(r+2)}2\right)
+ +(2L-r)f(r+1)-r\bigl(f(3)+4L\bigr).
+\]
+It satisfies \(D_L(1)=-2\), and
+\[
+D_L(2)=cL+b,\qquad c=6\log3-8,\quad b=6-6\log3.
+\]
+Direct differentiation gives
+\[
+D_L''(r)=
+\frac1{\ln2}
+\left(\frac{2L+1-r/2}{r+1}+\frac{r+1}{2(r+2)}\right)
++\log\frac{r+2}{r+1}-1>0.
+\]
+Moreover \(D_L(2)-D_L(1)>0\) for \(L\geq2\). Hence
+\[
+D_L(r)\geq cL+b\qquad(r\geq2).                                  \tag{11}
+\]
+
+Set \(N=L+1\), \(K=q+1\). The chain parameters satisfy
+\[
+T:=\sum_j s_j=N+\sum_{i:\,r_i\geq2}(r_i+1)\geq N+3q.
+\]
+By convexity,
+\[
+\sum_j f(s_j)\geq f(T)-T\log K.
+\]
+The expression on the right increases for \(T\geq N+3q\). Combining this fact with (8), (10), (11), and the tangent inequality for \(f\), we obtain
+\[
+\begin{aligned}
+S_+(y)-S_+^{\rm alt}
+&\geq q(cL+b)+3q(\log N+\log e)-(N+3q)\log K\\
+&\geq q\left[(c-1)L+b-1+3\log e+3\log(N/K)\right],
+\end{aligned}
+\]
+where \(\log(q+1)\leq q\) was used.
+
+Since \(q\leq L/2\), we have \(N/K\geq1\). Also \(c-1>0\), and for \(L\geq2\) the last bracket is at least
+\[
+6\log3+3\log e-13>0.
+\]
+The final inequality follows, for example, from \(e>5/2\). Thus every word with a long run is strictly worse than an alternating word. At \(L=1\) both words are alternating. Equations (1) and (10) prove Theorem 1.
+
+### 3.3. Run smoothing for the two-insertion channel
+
+Fix \(n\geq5\). We prove that replacing any long run of length \(r\) by \(r\) singleton runs never increases \(S_-\), and that repeated replacement strictly decreases it unless the original word was alternating.
+
+Write
+\[
+F_r=f\!\left(\binom r2\right).
+\]
+Let \(\Delta\) be the old value minus the value after replacement. Formula (7) gives the following exact expressions. Here “long” and “single” describe the immediate neighboring runs; \(u,v\) denote long-neighbor lengths. The quantities \(A,B\) are the boundary-cluster weights on sides whose immediate neighbor is a singleton.
+\[
+\begin{array}{c|l}
+\text{location and neighbors}&\Delta\\ \hline
+\text{interior, long--long}
+&F_r+(n-r)f(r)+f(u)+f(v)-f(u+v+r-1)\\
+\text{interior, long--single}
+&F_r+(n-r-1)f(r)+f(u)+f(B)-f(u+B)\\
+\text{interior, single--single}
+&F_r+(n-r-2)f(r)+f(A)+f(B)-f(A+B-r+1)\\
+\text{end, long}
+&F_r+(n-r)f(r)+f(u)-f(u+r-1)\\
+\text{end, single}
+&F_r+(n-r-1)f(r).
+\end{array}                                                       \tag{12}
+\]
+
+For completeness, replacing the run changes its contribution in (7) by
+\(F_r+(n-r)f(r)\). An adjacent boundary of weight \(ru\) becomes one of weight \(u\), and the replacement creates \(r-1\) boundaries of weight one. Combining the affected clusters gives exactly (12).
+
+The cluster definitions also give
+\[
+u+B\leq n-1                                                     \tag{13}
+\]
+in the long--single case, and
+\[
+A,B\geq r,\qquad A+B\leq n+r-2                                  \tag{14}
+\]
+in the single--single case.
+
+We use the elementary inequalities
+\[
+f(a+b)-(a+b)\leq f(a)+f(b)\leq f(a+b),                            \tag{15}
+\]
+which follow from the binary entropy bound \(0\leq h(p)\leq1\).
+
+First suppose \(r\geq3\). Then
+\[
+F_r\geq f(r-1)+(r-1),\qquad F_r>r,\qquad f(r)>2.                 \tag{16}
+\]
+For \(r=3\), the first inequality is \(3\log3\geq4\); for \(r\geq4\), it follows from \(\binom r2\geq2(r-1)\).
+
+For long--long neighbors, (15) bounds the first expression in (12) below by
+\[
+F_r+(n-r)(f(r)-2)-f(r-1)-(r-1)>0.
+\]
+For an end run with a long neighbor, the analogous bound is
+\[
+F_r+(n-r)(f(r)-1)-f(r-1)-(r-1)>0.
+\]
+The end--single expression is positive directly.
+
+For long--single neighbors, (13) and (15) give
+\[
+\Delta\geq F_r+(n-r-1)f(r)-(n-1)>0,
+\]
+because, with \(s=n-r-1\geq2\), this is
+\(F_r-r+s(f(r)-1)\).
+
+For single--single neighbors, put \(t=A+B\). The function
+\[
+f(t)-t-f(t-r+1)
+\]
+decreases for \(t\geq2r\). Using (14), (15), and convexity of \(f\), and writing \(s=n-r-2\geq0\), gives
+\[
+\Delta\geq
+F_r-2r+s(f(r)-1)+(r-1)\log(r+1)>0.
+\]
+Indeed, \(F_r>r\) and
+\((r-1)\log(r+1)\geq2(r-1)\geq r\).
+Thus smoothing every run of length at least three strictly improves the objective.
+
+Now let \(r=2\). The five rows of (12), respectively, have the lower bounds
+\[
+\begin{array}{c|l}
+\text{interior, long--long}
+&n-2-\bigl[f(n-1)-f(n-2)\bigr]\\
+\text{interior, long--single}&n-5\\
+\text{interior, single--single}&n-8+f(n)-f(n-1)\\
+\text{end, long}&2n-4-\bigl[f(n-1)-f(n-2)\bigr]\\
+\text{end, single}&2(n-3).
+\end{array}                                                       \tag{17}
+\]
+These follow from (13)–(15). For the third row, use that
+\(f(t)-t-f(t-1)\) decreases for \(t\geq4\).
+
+The first bound is positive for \(n\geq6\), its smallest possible length: at six it equals \(12-5\log5>0\), and it increases thereafter. The third is positive for \(n\geq5\): at five it equals \(5\log5-11>0\), and it increases. The two end bounds are positive for \(n\geq5\).
+
+The second bound can vanish only at \(n=5\). Equality requires \(u=B=2\), giving run lengths \((2,2,1)\) or \((1,2,2)\). Smoothing the interior double run then leaves an end double run, whose subsequent smoothing is strict.
+
+If the word consists of a single run, smoothing changes \(S_-\) from
+\(f(\binom n2)\) to \(f(n-1)\), a strict decrease. Every smoothing reduces the number of long runs. Repetition therefore proves that every nonalternating word of length \(n\geq5\) has strictly larger \(S_-\) than an alternating word.
+
+For an alternating word, Lemma 3 gives one multiplicity \(n-1\); all remaining multiplicities are one. Hence
+\[
+S_-^{\rm alt}=f(n-1).                                           \tag{18}
+\]
+
+It remains to check lengths three and four. At length three, the constant words have \(S_-=f(3)\), while every nonconstant word has \(S_-=2\). At length four, the exhaustive run-composition calculation is
+\[
+\begin{array}{c|c}
+\text{run lengths, up to reversal}&S_-\\ \hline
+(4)&f(6)\\
+(3,1)&2f(3)\\
+(2,2)&f(4)\\
+(2,1,1)&f(3)+2\\
+(1,2,1)&4\\
+(1,1,1,1)&f(3).
+\end{array}
+\]
+The unique minimizing composition is \((1,2,1)\). Equations (2) and (18) now prove Theorem 2. ∎
+
+## 4. Explicit Examples, Boundary Cases, and Discussion
+
+At received length three in the two-insertion channel, the six maximizing words are
+\[
+001,\ 010,\ 011,\ 100,\ 101,\ 110.
+\]
+Their posterior distributions are \((2/3,1/3)\), up to exchanging the two possible input bits. The constant received words have zero conditional entropy.
+
+At length four, \(0110\) has deletion-output multiplicities
+\[
+m(0110,01)=m(0110,10)=2,\qquad
+m(0110,00)=m(0110,11)=1.
+\]
+Its entropy is therefore \(\log6-2/3\). By comparison, \(0101\) has multiplicities \(3,1,1,1\), yielding the strictly smaller entropy
+\[
+\log6-\frac12\log3.
+\]
+This is the sole length at which the alternating words fail to maximize entropy.
+
+At length five, alternation becomes strictly optimal. For \(01010\), one shortened word has multiplicity four and six have multiplicity one, giving
+\[
+H_{\rm ins}(01010)=\log10-\frac45.
+\]
+
+For the two-deletion channel, even the shortest received length fits the general formula. Receiving either \(0\) or \(1\) gives maximum entropy
+\[
+\frac32+\frac34\log3.
+\]
+At every subsequent length, introducing any nonsingleton run strictly lowers entropy.
+
+The two optimization problems have different multiplicity structures. In the insertion channel, alternation concentrates all nontrivial collisions into one class of size \(L-1\); a double run improves this balance only at length four. In the deletion channel, long runs also increase the multiplicities of many distinct supersequences. Formula (8) measures both effects, and its strict inequality shows that the additional supersequence collisions outweigh every possible reduction obtained by splitting the alternating chains.

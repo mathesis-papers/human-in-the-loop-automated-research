@@ -1,0 +1,766 @@
+TITLE: Exact zero forcing numbers of the generalized Petersen graphs P(n, 3) and P(n, 4)
+
+Abstract. We prove that Z(P (n, 3)) = 8 for every n ≥ 13 and
+Z(P (n, 4)) = 10 for every n ≥ 18, with both stabilization thresholds
+sharp, and give the exact values for all smaller admissible n. The first
+equality proves Krishnan’s Conjecture 5; his Proposition 4 supplies its
+upper bound. The lower bounds use the external boundary of the first
+forcing sources: ten vertices have boundary at least eight in P (n, 3)
+for n ≥ 14, and sixteen vertices have boundary at least ten in P (n, 4)
+for n ≥ 20. Deletion within an empty column interval reduces these
+assertions to finite checks, and forts settle the remaining cases. The
+k = 3 stabilization theorem has a Lean 4 formalization; the k = 4 proof
+uses 89 boundary formulas and 11 fort formulas with separately checked
+DRAT certificates, together with explicit forcing sequences.
+
+1. Introduction
+For a finite simple graph G, start with a set S of black vertices and color
+the remaining vertices white. A black vertex with exactly one white neighbor
+may force that neighbor black. The set S is a zero forcing set if this rule
+colors the whole graph, and the zero forcing number Z(G) is the smallest
+cardinality of such a set. Write cl(S) for its closure under the rule.
+For n > 2k, the generalized Petersen graph P (n, k) has vertices ui , vi ,
+indexed by i ∈ Z/nZ, and edges
+ui ui+1 ,
+
+ui vi ,
+
+vi vi+k .
+
+Thus P (n, k) is simple and cubic. We call {ui , vi } column i. Alameda et
+al. [1, Theorem 2.2] proved the general upper bound Z(P (n, k)) ≤ 2k + 2
+in 2018. Rashidi, Shajareh Poursalavati, and Tavakkoli [6, Theorem 2.2
+and Remark 2.4] gave another proof in 2020 and acknowledged the earlier
+result. Their asserted equality Z(P (n, 3)) = 8 for n ≥ 12 was corrected
+by Krishnan [5], who proved Z(P (12, 3)) = 7, identified the gap in the
+lower-bound argument, and computed the values through n = 20. Krishnan’s
+Proposition 4 gives an explicit eight-vertex forcing set for all n ≥ 9; his
+Conjecture 5 asserts equality for every n ≥ 13.
+Date: October 14, 2026.
+2020 Mathematics Subject Classification. 05C50, 05C57, 05C76.
+Key words and phrases. Zero forcing number, generalized Petersen graph, vertex boundary, fort, computer-assisted proof, Lean formalization.
+1
+
+
+2
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+We prove that conjecture and determine the corresponding sharp threshold
+for k = 4.
+Theorem 1.1. For every n ≥ 13, Z(P (n, 3)) = 8. For every n ≥ 18,
+Z(P (n, 4)) = 10. The smaller admissible values are
+7 8 9 10 11 12
+n
+Z(P (n, 3)) 6 6 6 8 7 7
+and
+n
+9 10 11 12 13 14 15 16 17
+Z(P (n, 4)) 6 6 7 6 8 8 9 8 9.
+In particular, 13 and 18 are the least eventual stabilization thresholds.
+For 7 ≤ n ≤ 11, the small k = 3 values were reported by Bjorkman et al.
+[2, Proposition 4.5 and Table 1, ℓ = 0]. Krishnan [5, Table 1] reports these
+values together with his correction Z(P (12, 3)) = 7. The new lower-bound
+argument is uniform in n: it converts a forcing set into a vertex set with
+small external boundary, then reduces the possible column configurations to
+finitely many cases. For k = 3 these are gap words and layer assignments;
+for k = 4 they are propositional satisfiability instances over a bounded range
+of circumferences. We give the reductions and the finite predicates explicitly.
+Section 7 describes their verification and the scope of the Lean formalization.
+Krishnan’s discussion of k ≥ 4 in [5, Section 5] asks for stabilization thresholds
+and uniform lower bounds; it does not state a separate k = 4 conjecture.
+2. Forcing sources, forts, and empty columns
+For X ⊆ V (G), let
+∂X = {w ∈
+/ X : w has a neighbor in X},
+
+N [X] = X ∪ ∂X.
+
+All boundaries below are external vertex boundaries.
+Lemma 2.1. If a zero forcing set S in a finite graph performs at least p
+forces, then the sources X of the first p forces satisfy |X| = p and |∂X| ≤ |S|.
+Proof. A vertex cannot force twice: after its first force, all its neighbors are
+black. After p forces the black set B has cardinality |S| + p, contains X, and
+contains every neighbor of X. Hence ∂X ⊆ B \ X and |∂X| ≤ |B| − |X| =
+|S|.
+□
+We use the fort terminology credited to Fast and Hicks [4] by Brimkov, Fast,
+and Hicks [3, Section 2], and the latter paper’s fort-cover characterization
+[3, Theorem 8]. A nonempty set F ⊆ V (G) is a fort if every vertex outside
+F has either zero or at least two neighbors in F . Every zero forcing set
+meets every fort. Indeed, the first force into a fort disjoint from the initial
+black set would have a source outside F with exactly one neighbor in F , a
+contradiction. Conversely, the nonempty white remainder of a stalled forcing
+process is a fort.
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+3
+
+Lemma 2.2. Let k ≥ 1 and n ≥ 2k + 3. Suppose that columns 0, . . . , 2k
+of P (n, k) contain no vertex of X. Delete column k, reindex the surviving
+columns in their cyclic order, and let X ′ be the image of X in P (n − 1, k).
+Then |X ′ | = |X| and |∂X ′ | = |∂X|.
+Proof. On surviving column indices define
+(
+
+f (i) =
+
+i,
+i − 1,
+
+0 ≤ i < k,
+k < i ≤ n − 1,
+
+and preserve the layer. This is a bijection onto the vertices of P (n − 1, k). An
+occupied index i lies between 2k + 1 and n − 1. For each d ∈ {−k, −1, 1, k}
+put q = i+d; then k +1 ≤ q ≤ n+k −1. If q < n, its image is q −1 = f (i)+d.
+If q ≥ n, its old residue q − n lies in {0, . . . , k − 1} and is unchanged by f ,
+while
+(f (i) + d) mod (n − 1) = q − n.
+Thus none of these neighbors is deleted, and each maps to the corresponding
+neighbor after deletion. Conversely, an image index j = f (i) satisfies 2k ≤
+j ≤ n − 2. A nonwrapping neighbor index j + d ≥ k lifts to j + d + 1 = i + d,
+while a wrapping index has residue in {0, . . . , k − 1} and lifts to that same
+residue. Spokes are preserved as well. It follows that f (N [X]) = N [X ′ ]
+and f (X) = X ′ . Injectivity gives f (∂X) = ∂X ′ and both cardinality
+equalities.
+□
+3. The upper bounds
+For k = 3 we recall Krishnan’s construction [5, Proposition 4]. If n ≥ 9,
+the set S = {u0 , . . . , u7 } permits the forces
+ui −→ vi (1 ≤ i ≤ 6),
+
+v4 −→ v7 ,
+
+u7 −→ u8 .
+
+Every source has its other two neighbors black. If ρ is rotation by one column,
+then ρ(S) ⊆ cl(S). Closure is monotone, idempotent, and equivariant under
+automorphisms, so
+ρ(cl(S)) = cl(ρ(S)) ⊆ cl(S).
+The two sides have equal cardinality; hence cl(S) is rotation invariant. It
+contains every outer vertex and therefore every inner vertex by the spoke
+rule. This proves Z(P (n, 3)) ≤ 8.
+For k = 4, an explicit instance of the construction in [6, Theorem 2.2]
+starts from S = {u0 , . . . , u9 } when n ≥ 11. First perform
+ui −→ vi (1 ≤ i ≤ 8),
+
+v4 −→ v0 ,
+
+v5 −→ v9 .
+
+Both vertices of columns zero through nine are now black. For j = 10, . . . , n−
+1, perform
+(1)
+
+uj−1 −→ uj ,
+
+vj−4 −→ vj .
+
+Before stage j, all vertices in columns below j are black and all vertices in
+columns at least j are white. The other neighbors of the first source are
+uj−2 , vj−1 ; those of the second are uj−4 , vj−8 . All lie in earlier columns. The
+
+
+4
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+first force leaves vj white, so both forces are legal and preserve the invariant.
+For n = 9, 10, all outer vertices form a forcing set. Thus Z(P (n, 4)) ≤ 10 for
+every admissible n.
+4. Ten-vertex boundaries in P (n, 3)
+Proposition 4.1. If n ≥ 14 and X ⊆ V (P (n, 3)) has ten vertices, then
+|∂X| ≥ 8.
+The proof occupies the next two subsections.
+4.1. An exact boundary count. Let C be the set of occupied columns,
+put c = |C|, and set O = {ui , vi : i ∈ C}. The same-layer shifts ui 7→ ui±1
+and vi 7→ vi±3 carry X to sets R± of size ten. Define
+I = |R+ ∩ O| + |R− ∩ O|,
+
+K = |(R+ \ O) ∩ (R− \ O)|.
+
+The set O \X lies in the boundary by the spokes, and outside O the boundary
+is the union of R+ \ O and R− \ O. Inclusion–exclusion therefore gives
+|∂X| + I + K = 2c + 10.
+
+(2)
+
+Necessarily 5 ≤ c ≤ 10. If c ≥ 9, the 2c − 10 spoke boundary vertices already
+give the desired bound. It remains to consider 5 ≤ c ≤ 8.
+For a vertex slot in column a ∈ C, with layer step d = 1 or 3, assign each
+direction a score: two if a ± d ∈ C; otherwise one if a ± 2d ∈ C; otherwise
+zero. A selected vertex’s total slot score is the sum over its two directions.
+Each directional image landing in O contributes two to this score. A collision
+outside O comes from two selected vertices at distance 2d in the same layer
+and contributes one at each endpoint. Hence the sum of the ten selected slot
+scores is at least 2(I + K).
+Write h = (h0 , . . . , hc−1
+) for the positive cyclic gaps between successive
+P
+occupied columns; thus hi = n. With ϕ(1) = 2, ϕ(2) = 1, and ϕ(t) = 0 for
+t ≥ 3, the outer slot in the ith occupied column has score Ai = ϕ(hi−1 )+ϕ(hi ).
+Each inner direction scores two if a nonempty gap prefix in that direction
+sums to three, otherwise one if such a prefix sums to six, otherwise zero. Let
+Bi be the inner slot score and T (h) the sum of the ten largest entries among
+the 2c scores Ai , Bi . We have 2(I + K) ≤ T (h). Consequently,
+(3)
+
+T (h) ≤ 4c + 5
+
+=⇒
+
+I + K ≤ 2c + 2
+
+=⇒
+
+|∂X| ≥ 8,
+
+where the first implication uses integrality.
+4.2. Finite gap checks and deletion. For 5 ≤ c ≤ 8, enumerate all words
+in {1, . . . , 7}c whose sum is at least fourteen. Table 1 gives their counts and
+the exceptions to the score bound in (3). Every exceptional word is a cyclic
+rotation of one of
+(6, 2, 1, 2, 1, 2),
+(4)
+
+(3, 2, 1, 2, 1, 2, 3),
+
+(3, 3, 2, 1, 2, 1, 2),
+
+(3, 2, 1, 1, 1, 1, 2, 3),
+
+(6, 2, 1, 1, 1, 1, 2),
+
+(3, 3, 2, 1, 1, 1, 1, 2).
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+5
+
+Table 1. Finite gap checks for ten selected vertices. The
+last column counts positive compositions of 14 with h0 ≥ 8.
+c Bounded gap words T (h) > 4c + 5 Long-gap base words
+5
+6
+7
+8
+
+15,550
+115,939
+821,827
+5,763,514
+
+0
+6
+14
+8
+
+15
+6
+1
+0
+
+Table 2. Exceptional supports in P (14, 3).
+Ten-vertex assignments Minimum |∂X|
+
+Occupied columns
+{0, 6, 8, 9, 11, 12}
+{0, 3, 6, 8, 9, 11, 12}
+{0, 6, 8, 9, 10, 11, 12}
+{0, 3, 6, 8, 9, 10, 11, 12}
+
+60
+560
+560
+1,792
+
+8
+8
+8
+8
+
+All have sum fourteen; the list includes cyclically equivalent roots. Their
+cumulative sums, up to column rotation and reflection, give the four supports
+in Table 2. Label each occupied column outer only, inner only, or both,
+retaining the assignments with exactly ten selected vertices. Direct boundary
+calculation gives the table. Explicitly, for the outer and inner index sets
+U, V , the calculation is
+(5)
+
+|∂X| = |((U − 1) ∪ (U + 1) ∪ V ) \ U |
++ |((V − 3) ∪ (V + 3) ∪ U ) \ V |,
+
+with shifts modulo n. The finite predicates are thus completely specified by
+the following procedure:
+P
+For each c = 5, 6, 7, 8, enumerate h ∈ {1, . . . , 7}c with
+hi ≥ 14;
+check T (h) ≤ 4c+5 or that a rotation of h occurs in (4). Enumerate
+also the positive compositions of 14 into c parts with h0 ≥ 8, and
+check T (h) ≤ 4c + 5. For each of the four exceptional supports,
+enumerate all three-way layer assignments of total size ten and
+check (5) is at least eight.
+
+These checks pass. They comprise 6,716,830 bounded gap words, 22 longgap base words, and 2,972 exceptional layer assignments. Their executable
+reproduction and formal counterparts are described in Section 7.
+To complete the proof of Proposition 4.1, suppose n ≥ 15 and some gap is
+at least eight. There are seven consecutive empty columns. Lemma 2.2, with
+k = 3, deletes their middle column without changing |X| or |∂X|. Repeat
+until all gaps are at most seven or n = 14. The bounded-gap check applies in
+the first case. In the second, a remaining long gap can be rotated to h0 ≥ 8
+
+
+6
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+and is covered by the long-gap base check. The exceptional bounded-gap
+supports are covered by Table 2. This proves the proposition.
+4.3. The case n = 13 and the equality. Rotate the source of a possible
+initial force to column zero. The six possible directed forces are
+u0 → v0 ,
+
+u0 → u1 ,
+
+u0 → u12 ,
+
+v0 → u0 ,
+
+v0 → v3 ,
+
+v0 → v10 .
+
+For a seven-vertex seed set, each case requires the source and its two neighbors
+other than the target, excludes the target,
+and chooses four more seeds from
+
+the other 22 vertices. There are 22
+=
+7,
+315
+candidates in each case. The
+4
+six finite certificate families provide a disjoint nonempty fort for each of the
+43,890 case–candidate pairs. Validity is the vertex-by-vertex condition
+S ∩ F = ∅,
+
+F ̸= ∅,
+
+|N (w) ∩ F | ̸= 1
+
+(w ∈
+/ F ).
+
+The formal check proves both this condition and complete candidate
+coverage.
+
+Independently, exhaustive closure computation on all 26
+=
+657,
+800
+seven7
+vertex sets finds no zero forcing set; the white remainder of each closure
+gives such a fort. Thus no seven-vertex set forces P (13, 3). No smaller set
+forces either, since enlarging a zero forcing set preserves zero forcing.
+For n ≥ 14, a forcing set of at most seven vertices would perform at least
+2n − 7 ≥ 21 forces. Lemma 2.1 with p = 10 contradicts Proposition 4.1.
+Combining this lower bound, the n = 13 case, and Krishnan’s upper bound
+proves Z(P (n, 3)) = 8 for every n ≥ 13.
+5. Sixteen-vertex boundaries in P (n, 4)
+Proposition 5.1. If n ≥ 20 and X ⊆ V (P (n, 4)) has sixteen vertices, then
+|∂X| ≥ 10.
+Proof. Suppose |∂X| ≤ 9 and let c be the number of occupied columns. The
+spokes supply 2c − 16 boundary vertices, so
+2c − 16 ≤ 9,
+
+c ≤ 12.
+
+If n > 108, some cyclic gap contains at least nine empty columns: otherwise
+n ≤ c + 8c ≤ 108. Apply Lemma 2.2 with k = 4 to reduce n by one and
+preserve the putative counterexample. Repeating this operation stops at
+n = 108 and cannot introduce a smaller exceptional circumference. Thus it
+suffices to rule out counterexamples for 20 ≤ n ≤ 108. The 89 finite formulas
+described below are unsatisfiable, as certified by their checked DRAT proofs.
+Hence there is no counterexample.
+□
+If n ≥ 20, a forcing set of at most nine vertices performs at least 2n−9 ≥ 31
+forces. Applying Lemma 2.1 with p = 16 contradicts Proposition 5.1. This
+proves the required lower bound for n ≥ 20.
+The boundary inequality itself fails at n = 19. For example,
+X = {u0 , . . . , u9 , v3 , v4 , v5 , v6 , v10 , v18 }
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+7
+
+has sixteen vertices and boundary
+∂X = {u10 , u18 , v0 , v1 , v2 , v7 , v8 , v9 , v14 },
+of size nine. We therefore use forts for n = 18, 19.
+5.1. The 89 boundary formulas. For each 20 ≤ n ≤ 108, let xw record
+membership in X. For 20 ≤ n ≤ 31, use variables zw with
+zw ←→ xw ∨
+
+_
+
+xt ,
+
+X
+
+xw = 16,
+
+w
+
+t∼w
+
+X
+
+zw ≤ 25.
+
+w
+
+Here zw records N [X]. For 32 ≤ n ≤ 108, use instead
+_
+
+zw ←→ ¬xw ∧
+
+xt ,
+
+X
+
+xw = 16,
+
+w
+
+t∼w
+
+X
+
+zw ≤ 9,
+
+w
+
+so that zw records ∂X. Since N [X] = X ⊔ ∂X, the two encodings express
+the same mathematical condition. The clause xu0 ∨ xv0 normalizes a rotation
+of a nonempty set. The neighborhood equivalences expand directly into
+conjunctive normal form (CNF), and cardinalities use sequential counters [7].
+Every boundary counterexample yields a satisfying assignment after rotation
+and extension to the counter variables; conversely the vertex variables of any
+satisfying assignment give a counterexample.
+For completeness, the optimized counter grid used by the package has
+cells S(r, t), meaning “at least r of ℓ0 , . . . , ℓt hold”, on
+1 ≤ r ≤ b,
+
+r−1≤t≤m−b+r−2
+
+for an at-most-b constraint on m literals. The clauses start the first row from
+a true literal, propagate counts horizontally and diagonally, and prohibit
+overflow from row b. If at most b literals hold, assigning the prefix-count
+meanings satisfies every clause. If b + 1 hold at positions p1 < · · · < pb+1 ,
+then pr ≤ m − b + r − 2 for r ≤ b. The clauses successively force S(r, pr ) and
+propagate row b to pb+1 −1, where the last true literal contradicts the overflow
+clause. Exactly sixteen is encoded by at-most-sixteen on the positive literals
+and at-most-(2n − 16) on their negatives, with distinct auxiliary variables.
+5.2. The 11 fort formulas. The general fort-cover formulation and its
+strengthening by a necessary initial-force neighborhood condition are due
+to Brimkov, Fast, and Hicks [3, Theorem 8 and Section 4.3]. Here we
+specialize this method to P (n, 4), using explicit stored forts, four symmetry
+representatives, and independently checked unsatisfiability certificates. For
+9 ≤ n ≤ 19, let b be one less than the
+asserted zero forcing number. A Boolean
+P
+variable sw records
+a
+seed;
+impose
+w sw ≤ b. Each stored nonempty fort F
+W
+adds the clause w∈F sw . Simultaneous rotations i 7→ i + a and reflections
+i 7→ a − i in both layers preserve adjacency. Their four directed-edge orbits
+have representatives
+u0 → v0 ,
+
+u0 → u1 ,
+
+v0 → u0 ,
+
+v0 → v4 .
+
+For each representative a selector implies that the source and its other
+two neighbors are seeds and the target is not; at least one selector must
+
+
+8
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+hold. Every putative forcing set of size at most b is a proper subset of the
+vertices and must admit an initial force. Normalizing that edge gives a
+satisfying assignment to one of the four cases and to every fort clause. All 11
+formulas are unsatisfiable. Thus they exclude the proposed smaller forcing
+sets, including all sets of size at most nine for n = 18, 19.
+6. Small values and sharpness
+The k = 3 values for 7 ≤ n ≤ 11 in Theorem 1.1 occur in Bjorkman et al.
+[2, Proposition 4.5 and Table 1]; the value at n = 12 is Krishnan’s correction
+[5, Table 1]. They can be reproduced by enumerating all sets of one less than
+the stated size and computing their closures; none forces. Witnesses of the
+stated size are
+n
+zero forcing set in P (n, 3)
+7, 8 u0 , u1 , u2 , u3 , u4 , u5
+u1 , u2 , u3 , u4 , u5 , v0
+9
+10
+u0 , . . . , u7
+11, 12 u0 , . . . , u6 .
+The numbers of candidates at one less than these sizes, in order of n =
+7, . . . , 12, are 2, 002, 4, 368, 8, 568, 77, 520, 74, 613, and 134, 596. These exhaustive checks and the witnesses have been rerun for the present manuscript.
+Monotonicity excludes smaller seed sets as well.
+For k = 4 the fort formulas provide the lower bounds for 9 ≤ n ≤ 17.
+The following witnesses attain them; Appendix A gives complete forcing
+sequences.
+
+(6)
+
+n
+9
+10
+11
+12
+13
+14
+15
+16
+17
+
+zero forcing set in P (n, 4)
+u0 , u1 , u2 , u3 , u8 , v4
+u0 , u1 , u2 , u3 , u9 , v4
+u0 , . . . , u5 , u10
+u0 , u1 , u2 , u11 , v4 , v5
+u0 , u1 , u2 , u3 , u5 , u6 , u7 , u12
+u0 , . . . , u5 , u8 , u13
+u0 , . . . , u7 , u14
+u0 , . . . , u6 , u15
+u0 , . . . , u7 , u16 .
+
+Combining the upper bounds, both uniform lower bounds, and the finite cases
+proves Theorem 1.1. Since Z(P (12, 3)) = 7 and Z(P (17, 4)) = 9, neither
+stabilization threshold can be lowered.
+7. Verification and availability
+7.1. Finite computation. The k = 3 finite checks enumerate precisely
+the objects in Tables 1 and 2, verify the exceptional root-to-support reductions, and compute the small closures. A standalone C99 checker
+is included as anc/check_k3.c in the arXiv source archive. It is byteidentical to arxiv/checks/check_k3.c at repository revision 1185c86;
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+9
+
+anc/checker-provenance.json records the full revision and SHA-256
+digest. From the extracted archive, run
+cc -O2 -std=c99 -Wall -Wextra \
+anc/check_k3.c -o check_k3
+./check_k3
+
+The output, also archived as anc/k3-check.log, reports 6,716,830 bounded
+gap words, 22 long-gap base words, 2,972 exceptional layer assignments, and
+the small-value checks for 7 ≤ n ≤ 13, ending with PASS ALL k3 finite
+predicates and small values. These calculations use no SAT solver and
+were rerun for this manuscript.
+For k = 4, the proof package [9] supplies all 100 CNFs, 33,396 nonempty
+forts, 22 complete forcing witnesses for 9 ≤ n ≤ 30, and the 100 binary DRAT
+certificates. Its deterministic generator reconstructs every CNF. A separate
+semantic checker reconstructs the graph from direct neighbor formulas and
+checks all neighborhood clauses, sequential-counter grids, normalization
+conditions, first-force selectors, and fort clauses. It checks every fort vertex
+by vertex and every forcing step against the current black set. It imports
+neither the generator nor the SAT encoding library.
+The original certificates were generated using CaDiCaL 1.9.5 through
+python-sat 1.9.dev15 and checked separately with the bundled, versionpinned DRAT-trim [8]. The full package records a complete successful
+check of all 100 certificates. Preparing this manuscript included fresh CNF
+regeneration and byte comparison, all semantic and forcing checks, 86,112
+deletion-offset checks, and 21,844 exhaustive layer assignments for the deletion
+map. The infinite deletion statement is proved in Lemma 2.2. The initial
+manuscript reused the archived DRAT run. For this revision, we extracted
+the released archive afresh and ran verify_all; all 100 certificates passed,
+each with the exact checker output s VERIFIED. This replay required no new
+SAT search.
+7.2. Lean formalization. The k = 3 development in [REDACTED] [10]
+formalizes P (n, 3) as a simple graph on Bool × Fin(n), with the Boolean
+coordinate specifying the layer. Its inductive predicate Black is the least
+set containing the seeds and closed under the color-change rule. The formal
+zero forcing number is the least cardinality of a finite set whose closure is
+the whole graph. These definitions agree with those of Section 1.
+The development proves the first-forcing-sources lemma, the boundary
+identity, slot domination, finite gap and layer checks, buffered deletion,
+fort validity and complete coverage at n = 13, and the upper-bound
+process. Finite certificates are inputs to proved checkers. The theorem
+ZeroForcingThree.result states
+∀n ∈ N,
+
+13 ≤ n =⇒ zeroForcingNumber (gp n 3) = 8.
+
+The source revision in [10] pins Lean 4.33.0 and Mathlib revision db584cd6
+(full revision in its lake-manifest.json). The archived CI record is run
+
+
+10
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+36224198057, job 108355461972 (push / current). It records make current
+SEED_EXPORT=deferred, including the Lean-report stage, completing with
+exit zero on 26 September 2026. The job checked merge revision 5c702271,
+whose proof head was d0e27e95. A recursive import audit gives identical Git
+blob IDs for all 42 project modules in the final theorem’s import closure, and
+for lean-toolchain, lake-manifest.json, and lakefile.toml, at those
+two revisions and the cited revision 7ee4c64c. The full revisions, per-file
+identities, external imports, and relevant log excerpt accompany the source
+archive.
+No new Lean build or transitive axiom audit was performed for this
+manuscript. The available archived log contains no output of #print axioms
+for the final theorem; accordingly we do not claim an audited axiom list. The
+exact query to obtain that record is provided in anc/lean-provenance.md.
+The supplied formalization covers the k = 3 stabilization statement for n ≥ 13.
+The k = 3 small-value table for n < 13 is verified by the separate finite
+computations above. The k = 4 theorem is established by the mathematical
+reduction and DRAT-certified finite checks; its Lean formalization remains
+to be completed.
+7.3. Data and code availability. The finite data, generators, checking
+code, and verification documentation are available from
+[URL]
+
+The full k = 4 certificate archive is the repository’s v2-full release, asset
+krishnan-k4-v2-full.zip. Extract that archive and run
+cd krishnan-k4-v2-full/package
+./verify_all --log-dir ../verification-logs
+with Python 3.11 or later and a C compiler. This offline command checks
+the manifest, regenerates the formulas, audits their semantics and forcing
+witnesses, builds DRAT-trim, and requires s VERIFIED from each of the 100
+proof checks. The Git checkout omits the large DRAT files; the complete
+command is intended for the released package. The standalone k = 3
+checker and its expected output are included in the ancillary directory of this
+paper’s source archive, with the revision and digest specified in Section 7.1.
+The Lean source and its dependencies are linked directly in [10]; its source
+correspondence and archived CI evidence are included in the same ancillary
+directory. The source archive supplies the revision-identified checker without
+requiring a separate repository checkout.
+Remark 7.1 (Structural lower bound). A structural proof of the k = 4 lower
+bound that replaces or substantially reduces the 89 boundary cases is a
+natural next step and remains future work. The proof here uses the finite
+verification described above.
+AI-use statement. AI assistance was used for mathematical exploration,
+computational code, Lean proof development, and drafting and revising the
+manuscript. The mathematical claims are supported by the arguments and
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+11
+
+verification artifacts specified above. The authors are responsible for the
+mathematical claims and the presentation.
+Author contributions. A.K. corrected the value Z(P (12, 3)), proved the
+upper bound Z(P (n, 3)) ≤ 8 for n ≥ 9, and posed Conjecture 5 in [5]. H.M.
+and W.Z. developed the lower-bound arguments, the finite verification and
+certificates, and the Lean formalization of the k = 3 stabilization theorem
+for the present paper.
+Appendix A. Explicit small-case forcing sequences
+For each row below, start from the seed set in (6) and perform the arrows
+in the printed order, reading left to right and then top to bottom. Every
+source is black and has exactly the indicated single white neighbor. The
+package stores the same sequences with vertex codes ui = i, vi = n + i.
+n = 9.
+u0 → v0 u1 → v1 u2 → v2 v0 → v5
+v2 → v7 v5 → u5 v6 → u6 u5 → u4
+u8 → v8 v7 → v3
+
+v1 → v6
+u6 → u7
+
+n = 10.
+u0 → v0 u1 → v1 u2 → v2 v0 → v6 v2 → v8
+v4 → u4 v6 → u6 v8 → u8 u3 → v3 u4 → u5
+u5 → v5 u6 → u7 u7 → v7 u9 → v9
+n = 11.
+u0 → v0 u1 → v1 u2 → v2 u3 → v3 u4 → v4
+v0 → v7 v3 → v10 v4 → v8 v7 → u7 v8 → u8
+v10 → v6 u7 → u6 u8 → u9 u9 → v9 v1 → v5
+n = 12.
+u0 → v0 u1 → v1 v0 → v8 v1 → v9 v4 → u4
+v5 → u5 v8 → u8 v9 → u9 u4 → u3 u5 → u6
+u8 → u7 u9 → u10 u10 → v10 u11 → v11 u2 → v2
+u3 → v3 u6 → v6 u7 → v7
+n = 13.
+u0 → v0 u1 → v1 u2 → v2 u6 → v6 v2 → v11
+v6 → v10 v10 → u10 v1 → v5 v5 → v9 v9 → u9
+u5 → u4 u9 → u8 u10 → u11 u12 → v12 v0 → v4
+v4 → v8 v11 → v7 v12 → v3
+
+
+12
+
+ARNAV KRISHNAN, [AUTHOR], AND [AUTHOR]
+
+n = 14.
+u0 → v0 u1 → v1 u2 → v2 u3 → v3 u4 → v4
+v0 → v10 v4 → v8 v8 → v12 v12 → u12 u12 → u11
+u13 → v13 v2 → v6 v3 → v7 v6 → u6 v10 → u10
+v13 → v9 u5 → v5 u6 → u7 u8 → u9 u11 → v11
+n = 15.
+u0 → v0 u1 → v1 u2 → v2 u3 → v3 u4 → v4
+u5 → v5 u6 → v6 v0 → v11 v1 → v12 v2 → v13
+v4 → v8 v5 → v9 v6 → v10 v8 → u8 v9 → u9
+v12 → u12 v13 → u13 u7 → v7 u9 → u10 u10 → u11
+u14 → v14
+n = 16.
+u0 → v0 u1 → v1 u2 → v2 u3 → v3 u4 → v4
+u5 → v5 v0 → v12 v1 → v13 v4 → v8 v5 → v9
+v8 → u8 v9 → u9 v12 → u12 v13 → u13 u8 → u7
+u9 → u10 u12 → u11 u13 → u14 u14 → v14 u15 → v15
+v2 → v6 v3 → v7 v6 → v10 v7 → v11
+n = 17.
+u0 → v0 u1 → v1 u2 → v2 u3 → v3 u4 → v4
+u5 → v5 u6 → v6 v0 → v13 v1 → v14 v2 → v15
+v4 → v8 v5 → v9 v6 → v10 v9 → u9 v10 → u10
+v13 → u13 v14 → u14 u9 → u8 u10 → u11 u13 → u12
+u14 → u15 u16 → v16 v3 → v7 v7 → v11 v8 → v12
+
+
+ZERO FORCING IN P (n, 3) AND P (n, 4)
+
+13
+
+References
+[1] J. S. Alameda, E. Curl, A. Grez, L. Hogben, O. Kingston, A. Schulte, D. Young, and
+M. Young, Families of graphs with maximum nullity equal to zero forcing number,
+Special Matrices 6 (2018), 56–67. [URL]
+[2] B. Bjorkman, L. Cao, F. Kenter, R. Moruzzi Jr., C. Reinhart, and V. Vasilevska, Leaky
+forcing: Extending zero forcing results to a fault-tolerant setting, [ARCHIVE-ID]
+(2025). [URL]
+[3] B. Brimkov, C. C. Fast, and I. V. Hicks, Computational approaches for zero forcing
+and related problems, European J. Oper. Res. 273 (2019), 889–903. [URL]
+10.1016/j.ejor.2018.09.030. Preprint: [URL]
+[4] C. C. Fast and I. V. Hicks, Effects of vertex degrees on the zero-forcing number
+and propagation time of a graph, Discrete Appl. Math. 250 (2018), 215–226. https:
+//doi.org/10.1016/j.dam.2018.05.002.
+[5] A. Krishnan, A correction to the Zero Forcing Number of the Generalized Petersen
+Graphs P (n, 3), [ARCHIVE-ID] (2026). [URL]
+[6] S. Rashidi, N. Shajareh Poursalavati, and M. Tavakkoli, Computing the zero forcing
+number for generalized Petersen graphs, J. Algebra Comb. Discrete Struct. Appl. 7
+(2020), no. 2, 183–193. [URL]
+[7] C. Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints, Principles and Practice of Constraint Programming—CP 2005, Lecture Notes in Comput. Sci.,
+vol. 3709, Springer, 2005, pp. 827–831. [URL]
+[8] M. Heule and contributors, DRAT-trim, source revision 2e3b2dc, with full revision and
+source hash in VERSIONS.json of [9]. [URL]
+[9] W. Zhang and H. Ma, Zero forcing in P (n, 4): complete finite proof package, version
+2026-10-08-v2, release v2-full (2026). [URL]
+petersen-zero-forcing/releases/tag/v2-full.
+[10] The [REDACTED], ZeroForcingThree, Lean 4 development in [REDACTED] (2026),
+revision 7ee4c64c. ZeroForcingThree.lean (revision-pinned source and imports).
+Arnav Krishnan

@@ -1,0 +1,1391 @@
+TITLE: Subadditivity and strong subadditivity for quantum subentropy and the Nichols-Wootters entropy family
+
+Abstract
+We prove subadditivity for the Nichols–Wootters family of entropies interpolating between
+the von Neumann entropy and the subentropy, with all spectra evaluated in one common ambient dimension. Beyond the von Neumann entropy, equality holds exactly when at least
+one marginal is pure. This settles the subadditivity conjecture concerning subentropy. Every
+member except the von Neumann entropy fails strong subadditivity, already on a maximally
+entangled two-qubit state tensored with a mixed qubit. Its strong-subadditivity defect takes
+both signs on quantum Markov states. For a pure bipartite state tensored with an ancillary state, we identify the defect with a separately concave product gap and determine its
+exact maximum under rank constraints. For arbitrary bipartite states, we obtain an explicit
+lower bound in the marginal purities. For two-qubit states, we determine the optimal coefficient multiplying the product of the smaller marginal eigenvalues in every common ambient
+dimension, including the subentropy coefficient 1/3. A positive representation by Haar averages of compressed matrix entropies gives the pinching inequality underlying these results
+and also yields entropy-gain bounds for unital quantum channels. As an application, each
+entropy equals the classical communication capacity retained after a specified isotropic partial projective measurement, at a prescribed average input state, even when entangled block
+encodings are allowed.
+Keywords: Quantum channels; von Neumann entropy; Subentropy; Subadditivity; Strong
+subadditivity; Classical capacity
+
+* E-mail: [EMAIL]
+† E-mail: [EMAIL]
+‡ E-mail: [EMAIL]
+
+1
+
+
+Contents
+1
+
+Introduction
+
+5
+
+2
+
+Preliminaries
+
+7
+
+2.1
+
+Notation and the entropy family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+2.2
+
+Structural identities and properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+2.3
+
+The common ambient dimension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+8
+
+2.4
+
+Compressions and the adapted divergence . . . . . . . . . . . . . . . . . . . . . . . .
+
+8
+
+3
+
+Main results
+
+12
+
+3.1
+
+Subadditivity and equality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+3.2
+
+The k-product gap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+3.3
+
+Failure of strong subadditivity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+3.4
+
+Quantitative bounds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+3.5
+
+Pinching and entropy gains of unital channels . . . . . . . . . . . . . . . . . . . . . . 17
+
+4
+
+Application
+
+19
+
+5
+
+Proofs of main results
+
+22
+
+5.1
+
+5.2
+
+5.3
+
+5.4
+
+Positive compressions and the pinching inequality . . . . . . . . . . . . . . . . . . . 22
+5.1.1
+
+A positive compression representation . . . . . . . . . . . . . . . . . . . . . . 22
+
+5.1.2
+
+Relative entropy and convexity of the gain . . . . . . . . . . . . . . . . . . . . 25
+
+5.1.3
+
+Proof of Lemma 3.17 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+
+Subadditivity and its equality cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+5.2.1
+
+A block inequality at arbitrary trace . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+5.2.2
+
+Proof of Theorem 3.1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+
+5.2.3
+
+Compressed entropies that vanish on pure states . . . . . . . . . . . . . . . . 30
+
+5.2.4
+
+Proof of Theorem 3.2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+
+5.2.5
+
+Proof of Corollary 3.3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+5.2.6
+
+Proof of Corollary 3.4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+5.2.7
+
+Proof of Corollary 3.5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+Proofs for the k-product gap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+5.3.1
+
+Proof of Theorem 3.6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+
+5.3.2
+
+Proof of Theorem 3.7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+
+Proofs for failure of strong subadditivity . . . . . . . . . . . . . . . . . . . . . . . . . 39
+5.4.1
+
+Proof of Proposition 3.9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+
+5.4.2
+
+Proof of Theorem 3.10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+2
+
+
+5.4.3
+5.5
+
+5.6
+
+5.7
+6
+
+Proof of Corollary 3.11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+
+Quantitative bounds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+5.5.1
+
+Proof of Theorem 3.12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+
+5.5.2
+
+Proof of Corollary 3.13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+
+5.5.3
+
+Proof of Corollary 3.14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+
+5.5.4
+
+The exact subentropy kernel comparison . . . . . . . . . . . . . . . . . . . . . 45
+
+5.5.5
+
+Sharp kernels for the two intermediate indices . . . . . . . . . . . . . . . . . . 46
+
+5.5.6
+
+Proof of Theorem 3.15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+
+5.5.7
+
+Proof of Corollary 3.16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+
+Entropy gains of unital channels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+5.6.1
+
+The adapted divergence and its Bregman identity . . . . . . . . . . . . . . . . 61
+
+5.6.2
+
+Recovery bounds for mixed-unitary and general unital channels . . . . . . . 62
+
+5.6.3
+
+Resolvent comparison and the optimal coefficient . . . . . . . . . . . . . . . . 63
+
+5.6.4
+
+Unpinched recovery at the endpoint indices . . . . . . . . . . . . . . . . . . . 66
+
+5.6.5
+
+Singular states and the lower-bound limits . . . . . . . . . . . . . . . . . . . . 68
+
+5.6.6
+
+Entropy exchange for mixed-unitary channels and for subentropy . . . . . . 68
+
+5.6.7
+
+Why the divergence and the common environment dimension matter . . . . 69
+
+Proof of the operational application . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+
+Concluding remarks
+
+74
+
+Appendices
+
+76
+
+A Structural identities and their proofs
+
+76
+
+A.1 Eigenvalue and divided-difference formula . . . . . . . . . . . . . . . . . . . . . . . . 76
+A.2 Simplex representation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+A.3 The normalized spectral restriction formula . . . . . . . . . . . . . . . . . . . . . . . 81
+A.4 Scaling and connection with lower-dimensional subentropy . . . . . . . . . . . . . . 83
+A.5 Concavity, Schur concavity, and mixing . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+A.6 Minimum, maximum, and the hierarchy . . . . . . . . . . . . . . . . . . . . . . . . . 87
+A.7 Dependence on ambient dimension and zero padding . . . . . . . . . . . . . . . . . 92
+A.8 The rank-dependent augmentation formula . . . . . . . . . . . . . . . . . . . . . . . . 93
+A.9 Confluent evaluation at repeated zero nodes . . . . . . . . . . . . . . . . . . . . . . . 95
+B Haar integral over the complex Stiefel manifold
+
+95
+
+B.1 The complex Stiefel manifold and its Haar measure . . . . . . . . . . . . . . . . . . . 96
+B.2 The Schur-Weyl averaging formula . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+B.3 The Pure-state expectation and the functional Gℓ . . . . . . . . . . . . . . . . . . . . . 97
+3
+
+
+B.4 Bibliographical remarks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98
+C Bregman divergence of the negative k-entropy
+
+98
+
+C.1 Proof of Proposition 2.3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+C.2 The generalized relative entropy and the trace correction . . . . . . . . . . . . . . . . 103
+C.3 Proof of Proposition 2.4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+D Exact polynomial certificates
+
+107
+
+4
+
+
+1
+
+Introduction
+
+Does subadditivity extend from the von Neumann entropy to the subentropy and to the entropies between them? We answer this question for the Nichols-Wootters family of entropies:
+subadditivity holds throughout the family when the spectra are evaluated in one common ambient dimension. We also characterize equality and prove that strong subadditivity fails for every
+member except the von Neumann entropy. The subentropy endpoint therefore has a definite
+position: it is subadditive on arbitrary bipartite states, with equality exactly when a marginal is
+pure, and it is not strongly subadditive.
+The two endpoints arise from different information-theoretic questions. The von Neumann
+entropy S(ρ) = − Tr (ρ log ρ) supplies the familiar entropy inequalities of quantum information
+theory. Subentropy Q(ρ) was introduced by Jozsa, Robb and Wootters [14] as a lower bound
+on the accessible information of a pure-state ensemble that depends only on its average state.
+Nichols and Wootters [17] placed these quantities in a family S1 ⩾ S2 ⩾ · · · ⩾ Sd , with S1 = S and
+Sd = Q. Their construction uses the elementary symmetric polynomials of the resolvent; Jozsa
+and Mitchison [13] developed the related symmetric-polynomial description of the endpoints.
+Datta, Dorlas, Jozsa and Benatti proved concavity and product-state subadditivity of subentropy and conjectured subadditivity for arbitrary bipartite states [7, Conjecture 1 and Proposition
+3]. Zhang, Singh and Pati [26, Appendix 7.1] subsequently asked both the bipartite and the
+strong tripartite subadditivity questions. The familiar von Neumann inequalities [1, 15] do not
+settle these questions: the intermediate entropies are not additive on product states, and a fixed
+intermediate index changes under the addition of zero eigenvalues. The ambient dimension must
+therefore be specified before formulating an entropy inequality.
+Our first result is subadditivity for every finite-dimensional bipartite state and every member
+of the family. At k = 1, equality has the usual characterization by product states. For k ⩾ 2,
+equality requires a pure marginal. The same argument gives multipartite subadditivity and a
+triangle inequality, with a complete equality characterization for the latter. At the subentropy
+endpoint, zero-padding invariance makes these statements inequalities for the original physical
+states.
+The second result identifies the obstruction to strong subadditivity. For ρ ABC = |ψ⟩⟨ψ| AB ⊗ τC ,
+the defect is exactly the product gap of the Schmidt spectrum of |ψ⟩ and the spectrum of τ. As
+we show in Section 3, it is positive for every k ⩾ 2 precisely when |ψ⟩ is entangled and τ is
+mixed. In particular, |Ω2 ⟩⟨Ω2 | AB ⊗ ( 12 12 )C has subentropy defect 1/12, although its von Neumann
+conditional mutual information is zero. A three-factor product state with the same two mixed
+spectra has the opposite defect. Thus the defect has both signs even on quantum Markov states.
+Separate strict concavity determines the largest defect on the pure-bipartite-factor family under
+
+5
+
+
+Schmidt-rank and ancilla-rank bounds. The same positive product gap thus measures strict
+bipartite subadditivity and produces a violation of the tripartite inequality.
+We also quantify the strictness of bipartite subadditivity. For two-qubit states with a =
+λmin (ρ A ) and b = λmin (ρ B ), the subentropy gap is at least ab/3, with optimal coefficient 1/3. In
+common dimension four, the optimal coefficients for S2 and S3 are both 2/3. The augmentation
+formula then determines the optimal coefficient in every common dimension D ⩾ 4. In arbitrary
+local dimensions, a Gaussian representation of the subentropy gap of the locally pinched state
+as an averaged classical mutual information gives an explicit positive lower bound in the two
+marginal purity deficits. A trace-distance consequence shows that near equality forces the state
+to be close to a product state with a pure marginal.
+The common mechanism is a positive representation of Sk by Haar averages of compressed
+matrix entropies. Joint convexity of relative entropy makes the pinching gain convex, which gives
+an upper bound in terms of the block-mass distribution. A Gram-matrix construction then proves
+subadditivity. The rank-one compression component transfers strict positivity from subentropy
+to every k ⩾ 2. The representation also gives an adapted divergence and a sharp comparison of
+entropy gains for unital quantum channels.
+The same representation provides an operational application of the entropy inequalities. We
+construct a hierarchy of randomly oriented partial projective measurements, with uniformly chosen cuts of an ordered basis. When the receiver retains the setting, the measurement outcome
+and the surviving quantum state, its classical communication capacity at prescribed average in(d)
+
+put ρ is exactly Sk (ρ). The proof includes arbitrary entangled block encodings. Adding a
+uniformly chosen cut is a receiver-side degradation, so the interpolation describes the loss of reliable communication under progressively finer measurement. In a common ambient dimension,
+our subadditivity and stability results therefore compare the capacities of this same detector at
+different input means.
+Section 2 reviews the Nichols–Wootters (NW) family of entropies and introduces the commondimension convention. The ordering, spectral concavity, uniform-spectrum maximum and general augmentation formula belong to the established structure of the family [17]; Appendix A
+supplies derivations and boundary extensions in the notation used here. The positive compression representation and pinching argument in Section 5.1.1 provide the mechanism for our
+main inequalities. Section 3 collects the main results, and Section 4 presents their operational
+application. Section 5 explains the proof mechanisms of these results and their dependencies,
+and provides complete proofs motivated by the method given in the appendices. Section 6 discusses the resulting distinction between the von Neumann entropy and the remaining family and
+presents open questions.
+
+6
+
+
+2
+
+Preliminaries
+
+2.1
+
+Notation and the entropy family
+
+All Hilbert spaces carrying quantum inputs or residual systems are finite-dimensional, and all
+logarithms are natural. We write Herm(Cd ) for the Hermitian operators and D(Cd ) for the
+density operators on Cd , respectively, λ(ρ) = (λ1 , . . . , λd ) for the spectrum in nonincreasing order,
+and Hk = ∑kj=1 1/j, with H0 = 0 throughout this paper. Set η ( x ) = − x log x for x > 0 and
+η (0) = 0. For a complex d × d matrix M, the elementary symmetric polynomials ek ( M ) are
+defined by
+d
+
+det(t1d − M ) = ∑ (−1)k ek ( M )td−k .
+k =0
+
+In particular, e0 ( M ) = 1, e1 ( M ) = Tr ( M ) and ed ( M ) = det( M ).
+For z ̸= 0 that is not an eigenvalue of ρ, put Rρ (z) = (1d − z−1 ρ)−1 .
+Definition 2.1 (k-entropy). For ρ ∈ D(Cd ) and 1 ⩽ k ⩽ d, define
+(d)
+
+
+
+Sk ( ρ ) : =
+
+d−1
+k−1
+
+ −1
+
+(d)
+
+Entk (ρ),
+
+(d)
+
+Entk (ρ) := −
+
+1
+2πi
+
+˛
+ek [ Rρ (z)](log z)dz.
+
+(2.1)
+
+The positively oriented contour encloses all nonzero eigenvalues and avoids zero and the principal logarithm’s cut along the negative real axis. Repeated and zero eigenvalues are included by
+continuous extension.
+(d)
+
+(d)
+
+This is the normalized Nichols–Wootters family [17]. Its endpoints are S1 = S and Sd = Q.
+The binomial factor is part of the definition throughout this paper.
+
+2.2
+
+Structural identities and properties
+
+The following representations will be used in the results and proofs; the properties listed below them are consequences of these representations and are proved in Appendix A. For x =
+
+( x1 , . . . , xk ) ∈ Rk>0 , put
+(d)
+Sk ( ρ ) =
+
+Φk ( x) := −[ x1 , . . . , xk ]( x ln x ),
+k
+
+
+
+d−1
+k−1
+
+ −1
+
+∑ Φ k ( λ I ).
+
+|I|=k
+
+Here the divided difference is interpreted confluently at coincident arguments. If T is uniform
+on the (k − 1)-dimensional probability simplex ∆k−1 and I is an independent uniform k-subset
+of [d] := {1, . . . , d}, then
+(d)
+
+Sk (ρ) = d · EI ,T [η (⟨ T, λI ⟩)] − ( Hk − 1).
+
+7
+
+
+From these representations, the family is continuous, unitarily invariant, strictly concave and
+Schur concave. Its range and hierarchy are
+(d)
+
+(d)
+
+0 ⩽ Sk (ρ) ⩽ ln d − Hk + 1,
+
+(d)
+
+S ( ρ ) = S1 ( ρ ) ⩾ · · · ⩾ S d ( ρ ) = Q ( ρ ) .
+
+The minimum occurs exactly at pure states and the maximum exactly at 1d /d. Every adjacent
+inequality is strict for a mixed state.
+
+2.3
+
+The common ambient dimension
+(D)
+
+For a state σ ∈ D(Cℓ ) and D ⩾ ℓ, write σ[ D] = σ ⊕ 0D−ℓ . We occasionally write Sk (σ ) with this
+padding understood. That is,
+(D)
+
+(D)
+
+Sk ( σ ) ≡ Sk ( σ [ D ] ).
+For a probability vector, the same notation refers to the diagonal state with that spectrum. Appending a zero eigenvalue gives, for 1 ⩽ k ⩽ d,
+( d +1)
+
+Sk
+
+( ρ ⊕ 0) =
+
+k − 1 (d)
+d − k + 1 (d)
+Sk ( ρ ) +
+Sk −1 ( ρ ),
+d
+d
+
+with the second term omitted at k = 1. The general augmentation formula is (A.33). Thus S
+and Q are invariant under zero padding, with their respective endpoint indices, whereas a fixed
+(d)
+
+intermediate Sk
+
+generally is not.
+
+For a bipartite state on Cm ⊗ Cn , fix D ⩾ mn and define
+e ( D) (ρ AB ) := S( D) (ρ A ) + S( D) (ρ B ) − S( D) (ρ AB ),
+∆
+k
+k
+k
+k
+
+1 ⩽ k ⩽ D.
+
+(2.2)
+
+At k = 1, this is the mutual information; at k = D, it is ∆Q := Q(ρ A ) + Q(ρ B ) − Q(ρ AB ). The
+convention is essential. For 2 ⩽ k ⩽ min(m, n),
+ 
+ 
+
+
+( m ) 1m
+( n ) 1n
+(mn) 1mn
+Sk
++ Sk
+− Sk
+= 1 − Hk < 0.
+m
+n
+mn
+
+(2.3)
+
+Thus a common ambient dimension is required for the deficit to be nonnegative, and all multipartite deficits below therefore use one common dimension.
+
+2.4
+
+Compressions and the adapted divergence
+
+Sections 3 and 5 use two tools that are not needed for the previous statements but are used
+repeatedly in the proofs: Haar averages of compressed matrix entropies over the complex Stiefel
+(d)
+
+manifold [6], and a Bregman divergence [3, 18, 19] adapted to Sk . We collect their definitions
+and the properties used later here, so that Section 5 can cite them rather than introduce them.
+The positive compression representation is proved in Section 5.1.1; the underlying Stiefel-integral
+facts and the Bregman-divergence identities are proved in Appendices B and C, respectively.
+8
+
+
+Compressions and the positive compression representation.
+
+For 1 ⩽ ℓ ⩽ d, the complex Stiefel
+
+manifold is
+n
+o
+St(d, ℓ) := V ∈ Md,ℓ (C) : V † V = 1ℓ ,
+equipped with its normalized Haar probability measure µℓ . For X ⩾ 0 acting on Cd , define the
+compressed entropy functional
+ˆ
+
+
+
+Tr η (V † XV ) dµℓ (V ),
+
+Gℓ ( X ) : =
+
+1 ⩽ ℓ ⩽ d,
+
+(2.4)
+
+St(d,ℓ)
+
+where η ( x ) = − x log x is applied by functional calculus and the compressed matrix V † XV is not
+divided by its trace. The dimension d is fixed in the notation Gℓ . Indeed, 0 ⩽ V † XV ⩽ ∥ X ∥ 1ℓ
+for every V ∈ St(d, ℓ). Continuity of η on [0, ∥ X ∥], including at zero, gives
+
+
+Tr η (V † XV ) ⩽ ℓ max |η ( x )|.
+0⩽x⩽∥ X ∥
+
+The integrand is continuous on the compact Stiefel manifold and is thus integrable also when
+(d)
+
+X or a compression is singular. If X = 0, it vanishes identically. Extend Sk
+
+to the positive
+
+semidefinite cone by the same normalized spectral formula as in Proposition A.1; throughout
+this positive-cone extension, no renormalization by Tr ( X ) is performed. On trace-one matrices
+it agrees with Definition 2.1.
+Proposition 2.2 (Positive compression representation). For 2 ⩽ k ⩽ d and every X ⩾ 0 on Cd ,
+d − k +1
+
+(d)
+
+Sk ( X ) =
+
+∑ Cd,k,ℓ Gℓ (X ) − ( Hk − 1) Tr (X ) ,
+
+(2.5)
+
+ℓ=1
+
+with positive coefficients
+
+d−ℓ−1
+Cd,k,ℓ = d−1
+,
+k−2
+( k −1 )
+
+
+k
+
+1 ⩽ ℓ ⩽ d − k + 1.
+
+(2.6)
+
+(d)
+
+For k = 1, the corresponding identity is S1 ( X ) = Gd ( X ) = Tr (η ( X )).
+The representation (2.5) is the common mechanism behind subadditivity, the pinching inequality, and the quantitative bounds. Its proof rests on the continuous-function identity
+
+∑ ET [ f (⟨T, λI ⟩)] =
+
+|I|=k
+
+d − k +1 
+
+∑
+
+ℓ=1
+
+d−ℓ−1
+k−2
+
+ˆ
+
+
+
+Tr f (V † XV ) dµℓ (V ),
+
+(2.7)
+
+St(d,ℓ)
+
+valid for 2 ⩽ k ⩽ d and every continuous f on [0, ∥ X ∥], where T is uniform on ∆k−1 and I is a
+uniform k-subset of [d]. The Haar integral in (2.7) is evaluated by the Schur-Weyl formula
+ˆ
+sν (V † XV )dµℓ (V ) =
+St(d,ℓ)
+
+9
+
+s ν (1ℓ )
+s ν ( X ),
+s ν (1d )
+
+(2.8)
+
+
+for every partition ν with at most d rows; both sides vanish when ν has more than ℓ rows.
+Formula (2.8) extends to singular X by polynomial representation theory. The derivation of
+Eqs. (2.5)–(2.8), including the coefficient identity that produces (2.6), is given in Section 5.1.1; the
+Stiefel-integral facts underlying (2.8) are collected in Appendix B.
+Two consequences are used repeatedly:
+• Gℓ is unitarily invariant and concave, since compression is linear and X 7→ Tr (η ( X )) is
+concave;
+• for a pure state |ψ⟩⟨ψ| on Cd ,
+gℓ := Gℓ (|ψ⟩⟨ψ|) =
+
+ℓ
+( H − Hℓ ),
+d d
+
+(2.9)
+
+e ℓ (ρ) := Gℓ (ρ) − gℓ vanishes on every pure state and is nonnegative and
+so the functional G
+concave on D(Cd ). On density matrices,
+(d)
+
+Sk
+
+d − k +1
+
+=
+
+∑ Cd,k,ℓ Ge ℓ ,
+
+(2.10)
+
+ℓ=1
+
+which is the form used in the equality analysis and in the quantitative bounds.
+The generalized relative entropy B+ .
+
+For positive semidefinite matrices of the same size, set
+
+B+ ( X ||Y ) := Tr ( X (log X − log Y )) − Tr ( X − Y ) ,
+
+(2.11)
+
+with 0 log 0 = 0 and B+ ( X ||Y ) = +∞ if supp[ X ] ̸⊆ supp[Y ]. The trace correction − Tr ( X − Y )
+is essential here: compressed matrices V † XV , V † YV generally have different traces, and without
+the correction the divergence would not be nonnegative. For trace-one arguments (2.11) reduces
+to the ordinary relative entropy.
+Proposition 2.3. The generalized relative entropy B+ is nonnegative, jointly convex, and lower semicontinuous on pairs of positive semidefinite matrices, with the support convention above; joint convexity holds
+for matrices of arbitrary trace. It is finite whenever supp[ X ] ⊆ supp[Y ], and
+B+ ( X ||Y ) = lim B+ ( X + ϵ1||Y + ϵ1).
+ϵ ↓0
+
+This result is proved in Appendix C.
+(d)
+
+The adapted divergence Bk .
+
+Before introducing the adapted divergence, we recall the gen-
+
+eral notion. For a convex, differentiable function F on a real inner-product space, the Bregman
+divergence of F is
+BF ( X ||Y ) := F ( X ) − F (Y ) − ⟨∇ F (Y ), X − Y ⟩ .
+10
+
+(2.12)
+
+
+(d)
+
+We apply this construction with F = Fk := −Sk
+
+and the real Hilbert–Schmidt inner product on
+(d)
+
+Hermitian matrices; the resulting divergence is denoted Bk . The definition (2.12) is the standard
+one; its operator-valued extension [18] and the derivation of the compressed representation below
+are given in Appendix C.
+Rather than take (2.12) as the operative definition, we use the following structural identity,
+(d)
+
+which exhibits Bk as a positive weighted Haar average of the standard divergence B+ over compressed matrices. This identity is what makes the divergence match the entropy gain throughout
+the family, and it is the form cited in Section 5.6.
+Proposition 2.4 (Bregman divergence of the negative k-entropy). For 2 ⩽ k ⩽ d and positive definite
+X, Y on Cd ,
+ˆ
+
+d − k +1
+
+(d)
+
+Bk ( X ||Y ) =
+
+∑
+
+Cd,k,ℓ
+
+ℓ=1
+
+B+ (V † XV ||V † YV )dµℓ (V ),
+
+(2.13)
+
+St(d,ℓ)
+
+(d)
+
+(d)
+
+with the coefficients (2.6). For k = 1, B1 = B+ . Equivalently, Bk
+(d)
+
+Bk ( X ||Y ) = Fk ( X ) − Fk (Y ) − ⟨Lk (Y ), X − Y ⟩ ,
+
+is the Bregman divergence
+Lk := ∇ Fk ,
+
+(2.14)
+
+and the two expressions agree because the affine trace term in (2.5) cancels in the Bregman difference.
+The following properties follow from (2.13), Proposition 2.3 and the representation in Proposition 2.2, and are recorded for use in Section 5.6:
+(d)
+
+1. Nonnegativity and joint convexity: Bk
+
+is nonnegative, jointly convex, and lower semi-
+
+continuous on pairs of positive semidefinite matrices, with the support convention of B+
+applied separately to each compressed pair in (2.13); joint convexity holds for arbitrary
+trace.
+(d)
+
+(d)
+
+2. Unitary invariance: Bk (UXU † ||UYU † ) = Bk ( X ||Y ) for every unitary U, by the change
+of variables V 7→ U † V in the Haar integral.
+3. Bregman identity: For X, Y > 0, (2.14) holds with Lk (Y ) = ∇ Fk (Y ). At the endpoints,
+(d)
+
+L1 (Y ) = log Y + 1 and B1 = B+ .
+4. Endpoint: At k = d, (2.13) is the scalar-compression formula
+ˆ
+(d)
+Bd ( X ||Y ) = d
+B+ (⟨v | X | v⟩ || ⟨v |Y | v⟩)dµ1 (v).
+St(d,1)
+
+The proof of Proposition 2.3, together with the Bregman identity (2.14) and the endpoint formulas, is given in Appendix C.
+
+11
+
+
+Why the adapted divergence, and not ordinary relative entropy.
+
+(d)
+
+The divergence Bk
+
+cannot
+
+be replaced by the ordinary relative entropy B+ without losing the lower bounds of Section 5.6.
+√ 1⟩ ; then E ( ρ ) = 1 12 =
+For computational dephasing of a qubit, take ρ = |+⟩⟨+| with |+⟩ = |0⟩+|
+2
+2
+
+E † (E (ρ)) and
+B+ (ρ||E † ◦ E (ρ)) = log 2,
+
+Q(E (ρ)) − Q(ρ) = log 2 − 21 .
+
+Thus the ordinary relative entropy exceeds the subentropy gain, and the lower bound in Theo(d)
+
+rem 3.19 fails at k = d if Bk
+
+is replaced by B+ . The trace correction in (2.11) and the Haar aver-
+
+aging in (2.13) are exactly what make the adapted divergence match the entropy gain throughout
+the family. This is discussed further in Section 5.6.7.
+What is used where.
+
+For the reader’s orientation, the tools of this subsection enter the later
+
+results as follows.
+• Pinching lemma (Lemma 3.17) The lower bound is Schur concavity; the upper bound uses
+(2.13) to write the pinching gain as a positive sum of compressed divergences, hence as a
+convex functional of the input, and then evaluates it on pure states via (2.9). See Section 5.1.
+• Subadditivity (Theorem 3.1) and equality (Theorem 3.2) The two-pinch argument of Section 5.2
+e 1 = Q/d;
+uses Lemma 3.17 together with the decomposition (2.10) and the rank-one term G
+the latter transfers strict positivity from subentropy to every k ⩾ 2.
+e ( D) and the subentropy
+• Quantitative bounds (Section 3.4) The comparison (5.20) between ∆
+k
+deficit is proved by summing the exact remainders δℓ ⩾ 0 obtained from (2.10) and the
+pinching inequality.
+• Unital channels (Theorem 3.19) Section 5.6.2 proves the general pinched recovery bound,
+Section 5.6.3 establishes the optimal gain comparison, Section 5.6.4 gives the unpinched
+bounds at the endpoint indices, and Section 5.6.6 proves the entropy-exchange bounds.
+Accordingly, the statements of this subsection are cited in Section 5 only by number, and their
+proofs are deferred to Appendices B and C.
+
+3
+
+Main results
+
+Subadditivity holds throughout the family, while strong subadditivity fails beyond the von Neumann endpoint. The product gap connects these two results: it is positive on products of mixed
+spectra and becomes the SSA defect on a pure bipartite factor tensored with an ancilla. We then
+maximize this defect under rank constraints, quantify the bipartite gap, and apply the common
+
+12
+
+
+pinching mechanism to channels. An operational application then identifies the family with the
+classical communication rates retained after partial measurements. The corresponding subsections of Section 5 provide full proofs of these statements.
+
+3.1
+
+Subadditivity and equality
+
+Theorem 3.1 (Subadditivity). For every ρ AB ∈ D(Cm ⊗ Cn ), every D ⩾ mn, and 1 ⩽ k ⩽ D,
+(D)
+
+(D)
+
+(D)
+
+Sk (ρ AB ) ⩽ Sk (ρ A ) + Sk (ρ B ).
+
+(3.1)
+
+Theorem 3.2 (Equality). Under the hypotheses of Theorem 3.1, it holds that
+(i) For k = 1, the inequality (3.1) is saturated if and only if ρ AB = ρ A ⊗ ρ B ;
+(ii) For 2 ⩽ k ⩽ D, the inequality (3.1) is saturated if and only if at least one marginal is pure. In that
+case, ρ AB is a product state.
+Corollary 3.3 (Multipartite subadditivity). Let ρ1...r ∈ D(⊗ri=1 Cdi ), let ρi be its i-th marginal, and let
+D ⩾ ∏ri=1 di . For 1 ⩽ k ⩽ D,
+
+r
+
+Sk (ρ1...r ) ⩽ ∑ Sk (ρi ).
+(D)
+
+(D)
+
+i =1
+
+Corollary 3.4 (Triangle inequality). Let ρ AB ∈ D(Cm ⊗ Cn ) and let r = rank(ρ AB ). For D ⩾ mnr
+and 1 ⩽ k ⩽ D,
+(D)
+
+(D)
+
+(D)
+
+Sk (ρ A ) − Sk (ρ B ) ⩽ Sk (ρ AB ).
+
+(3.2)
+
+For k ⩾ 2, the equality holds exactly when ρ AB is pure or a marginal is pure. At the subentropy endpoint
+this gives, in the original physical dimensions,
+
+| Q(ρ A ) − Q(ρ B )| ⩽ Q(ρ AB )
+with the same equality cases.
+Corollary 3.5 (Pure tripartite states). For a pure state ρ ABC ∈ D(Cm ⊗ Cn ⊗ Cr ), D ⩾ mnr and
+1 ⩽ k ⩽ D,
+(D)
+
+(D)
+
+(D)
+
+(D)
+
+Sk (ρ ABC ) + Sk (ρ B ) ⩽ Sk (ρ AB ) + Sk (ρ BC ).
+For k ⩾ 2, equality holds exactly when ρ A or ρC is pure.
+
+13
+
+(3.3)
+
+
+3.2
+
+The k-product gap
+
+In this section, the number D is fixed, for spectra λ, µ of lengths m, n with mn ⩽ D, and the
+product gap is
+e ( D),prod (λ, µ) = S( D) (λ) + S( D) (µ) − S( D) (λ ⊗ µ).
+∆
+k
+k
+k
+k
+
+(3.4)
+
+The product gap is nonnegative:
+e ( D),prod (λ, µ) ⩾ 0.
+∆
+k
+At k = 1 the gap is identically zero.
+Theorem 3.6 (Separate concavity). The product gap is separately concave. For 2 ⩽ k ⩽ D, it is strictly
+concave in either argument whenever the other argument is mixed.
+For k ⩾ 2, Theorem 3.2 applied to the diagonal product state gives
+e ( D),prod (λ, µ) = 0
+∆
+k
+
+⇐⇒
+
+λ or µ is pure.
+
+Theorem 3.7 (Fixed-rank maximum). Let α, β ∈ N with α, β ⩾ 2 and αβ ⩽ D, and let 2 ⩽ k ⩽ D.
+Among probability vectors with support sizes at most α, β, respectively, represented as vectors of lengths
+α, β by removing or adjoining zero entries,
+e ( D),prod (λ, µ) ⩽ d( D,k) := TD,k (α) + TD,k ( β) − TD,k (αβ),
+∆
+αβ
+k
+with equality exactly at the uniform spectra of ranks α, β, up to permutations. The maximum is positive.
+If one rank bound is one, the gap is identically zero.
+Here
+TD,k (ℓ) =
+
+1
+
+( Dk−−11)
+
+min(k,ℓ) 
+
+∑
+
+D−ℓ
+k−j
+
+( D,D )
+
+= Hαβ − Hα − Hβ + 1. At k = 1 every pair attains the
+
+j =1
+
+At k = D, formula (3.5) reduces to dαβ
+
+
+
+
+ℓ−1
+(ln ℓ − Hj + 1).
+j−1
+
+(3.5)
+
+zero maximum, so uniqueness is not asserted.
+
+3.3
+
+Failure of strong subadditivity
+
+Fix D ⩾ mnr and evaluate every reduced spectrum in dimension D. The same convention that
+gives bipartite subadditivity yields a simple mixed-state obstruction to strong subadditivity.
+Definition 3.8 (k-SSA defect). For a state ρ = ρ ABC ∈ D(Cm ⊗ Cn ⊗ Cr ), define
+(D)
+
+(D)
+
+(D)
+
+(D)
+
+(D)
+
+Vk (ρ) = Sk (ρ ABC ) + Sk (ρ B ) − Sk (ρ AB ) − Sk (ρ BC ).
+(D)
+
+Thus Vk
+
+(3.6)
+
+> 0 means violation of strong subadditivity.
+(D)
+
+At k = 1, V1
+
+= −I( A : C | B) ⩽ 0 by von Neumann strong subadditivity [15]. The defect is
+
+symmetric in A, C.
+14
+
+
+Reduction to the k-product gap.
+
+Let
+
+|ψ⟩ = ∑
+
+ρ ABC = |ψ⟩⟨ψ| AB ⊗ τC ,
+
+p
+
+λi |ii ⟩,
+
+µ = λ ( τ ).
+
+(3.7)
+
+i
+
+Proposition 3.9 (Defect equals k-product gap). For (3.7) and every 1 ⩽ k ⩽ D,
+(D)
+e ( D),prod (λ, µ).
+Vk ( ρ ) = ∆
+k
+
+Theorem 3.10 (Failure of SSA). Suppose m, n, r ⩾ 2 and D ⩾ mnr. For every 2 ⩽ k ⩽ D, strong
+subadditivity fails on the state
+1
+|Ω2 ⟩ = √ (|00⟩ + |11⟩),
+2
+
+|Ω2 ⟩⟨Ω2 | AB ⊗ ( 12 12 )C ,
+
+(D)
+
+embedded in the stated physical spaces. More generally, (3.7) has Vk
+
+(3.8)
+
+> 0 exactly when |ψ⟩ is entangled
+
+and τ is mixed.
+Exact examples.
+
+(D)
+
+The padded uniform value TD,k (ℓ) in (3.5) satisfies TD,k (ℓ) = Sk
+
+1ℓ
+ℓ
+
+ 
+
+. Conse-
+
+quently the Bell-family defect is 2TD,k (2) − TD,k (4) > 0 for k ⩾ 2. For D = 8, exact simplification
+gives
+k
+
+1
+
+2
+
+3
+
+4
+
+(8)
+Vk
+
+0
+
+1
+14
+
+5
+42
+
+61
+420
+
+5 6
+16
+105
+
+1
+7
+
+7
+
+8
+
+5
+42
+
+1
+12
+
+These rational values follow by substituting D = 8 in the finite binomial formula (3.5). At the
+endpoint k = D one obtains independently
+(D)
+
+VD = 2Q
+
+ 
+12
+2
+
+−Q
+
+ 
+14
+4
+
+=
+
+1
+.
+12
+
+For uniform Schmidt rank α and uniform ancilla rank β, the corresponding exact expression is
+TD,k (α) + TD,k ( β) − TD,k (αβ).
+Weak monotonicity and conditional mutual information.
+
+Define the weak-monotonicity left-
+
+hand side in the same ambient dimension by
+(D)
+
+Wk
+(D)
+
+On (3.7), Wk
+
+(D)
+
+(D)
+
+(D)
+
+(D)
+
+:= Sk (ρ AB ) + Sk (ρ BC ) − Sk (ρ A ) − Sk (ρC ).
+
+e ( D),prod = −V( D) . Also I( A : C | B) = 0. The violations above therefore occur
+= −∆
+k
+k
+
+already at zero von Neumann conditional mutual information.
+Corollary 3.11 (Both signs on quantum Markov states). Let m, n, r ⩾ 2, D ⩾ mnr, and 2 ⩽ k ⩽ D.
+(D)
+
+The defect Vk
+
+takes both strictly positive and strictly negative values on states with I( A : C | B) = 0.
+
+15
+
+
+−
++
+More precisely, for ρ+
+ABC = | ψ ⟩⟨ ψ | AB ⊗ τC as in (3.7), let ρ ABC = ρ A ⊗ | b ⟩⟨ b | B ⊗ τC , where b is any unit
+
+vector, and ρ+
+A = Tr B (| ψ ⟩⟨ ψ | AB ). Both states have zero conditional mutual information, and
+(D)
+
+( D ),prod
+
+(D)
+
+−
+e
+Vk ( ρ +
+ABC ) = −Vk ( ρ ABC ) = ∆k
+
+(λ, µ).
+
+(3.9)
+
+Writing q = rank(ρ+
+A ) rank( τC ), their common magnitude satisfies
+
+
+2
+2
+k (k − 1)(1 − Tr (ρ+
+(D) +
+A ) )(1 − Tr τC )
+.
+Vk (ρ ABC ) ⩾
+8D ( D − 1)q(q + 1)(q + 2)(q + 3)
+
+(3.10)
+
+It is strictly positive exactly when |ψ⟩⟨ψ| AB is entangled and τC is mixed.
+For the Bell and uniform-qubit spectra, the negative witness gives exactly the negative of
+every entry in the table above. The defect has no fixed sign even within the quantum Markov
+class.
+Maximum strong-subadditivity defect on the pure-factor family.
+
+For (3.7), impose Schmidt
+
+rank at most α and ancilla rank at most β, with α ⩽ min(m, n) and β ⩽ r. Theorem 3.7 and
+( D,k)
+
+Proposition 3.9 give the exact maximum dαβ . For k ⩾ 2 and α, β ⩾ 2, it is attained precisely
+when |ψ⟩ is maximally entangled on a rank-α subspace and τ is uniform on a rank-β subspace,
+up to local unitary changes and the choice of supports. If either rank bound is one, the defect is
+identically zero and every permitted state is a maximizer. This maximization concerns the stated
+pure-factor family; no reduction of arbitrary tripartite states to this family is assumed.
+
+3.4
+
+Quantitative bounds
+
+e (d) = ∆Q is independent of all zero padding. The equality characterization identifies
+The endpoint ∆
+d
+when this gap vanishes. The following bounds quantify its size for arbitrary bipartite states in
+terms of the marginal spectra.
+Theorem 3.12 (The sharp two-qubit subentropy bound). For every two-qubit state, let a, b ∈ [0, 12 ]
+be given by two minimal eigenvalues a = λmin (ρ A ) and b = λmin (ρ B ), respectively. Then
+e (4) = Q(ρ A ) + Q(ρ B ) − Q(ρ AB ) ⩾ 1 ab.
+∆
+4
+3
+
+(3.11)
+
+The coefficient 13 is optimal. Equality holds exactly when ab = 0 or ρ AB = 41 14 .
+Corollary 3.13 (Sharp intermediate two-qubit bounds). For a two-qubit state with smaller marginal
+eigenvalues a, b,
+e (4) ⩾ 2 ab,
+∆
+2
+3
+
+e (4) ⩾ 2 ab.
+∆
+3
+3
+
+(3.12)
+
+Both coefficients are optimal. In either inequality, equality holds exactly when ab = 0 or ρ AB = 14 14 .
+16
+
+
+Corollary 3.14 (Optimal two-qubit coefficient in every common dimension). For a two-qubit state,
+D ⩾ 4 and 2 ⩽ k ⩽ D,
+e ( D) ⩾ c D,k ab,
+∆
+k
+
+c D,k =
+
+2( Dk−−23) + 13 ( Dk−−44)
+
+( Dk−−11)
+
+.
+
+(3.13)
+
+Binomial coefficients outside their range are zero. The coefficient is optimal, and equality holds exactly
+when ab = 0 or ρ AB = 14 14 . Equivalently,
+c D,k =
+
+2(k − 1)( D − k )
+(k − 1)(k − 2)(k − 3)
++
+.
+( D − 1)( D − 2) 3( D − 1)( D − 2)( D − 3)
+
+For fixed k ⩾ 2, c D,k ∼ D2 (k − 1) as D → ∞.
+Theorem 3.15 (A bound in arbitrary local dimensions). For d = mn ⩾ 2 and 2 ⩽ k ⩽ d,
+
+
+(1 − Tr ρ2A )(1 − Tr ρ2B )
+k ( k − 1)
+(d)
+e
+∆k (ρ AB ) ⩾
+∆Q (ρ AB ),
+∆Q (ρ AB ) ⩾
+.
+d ( d − 1)
+8d(d + 1)(d + 2)(d + 3)
+(d)
+
+e
+Moreover ∆
+k
+
+(3.14)
+
+= 0 if and only if at least one marginal is pure.
+
+For k = d, the displayed lower-bound coefficient becomes 8d(d+1)(d1+2)(d+3) . For k = 1, the
+best nonnegative coefficient multiplying the purity product is zero when m, n ⩾ 2, since mixed
+product states have zero mutual information. If a local dimension is one, both quantities vanish.
+Determining the optimal purity-product constants in general dimensions is an open problem.
+Formula (2.3) rules out a positive bound with the native-local-dimension expression at intermediate k.
+Corollary 3.16 (Stability of equality). Let D ⩾ mn =: d ⩾ 2, and 2 ⩽ k ⩽ D. Let Zm,n be the set of
+bipartite states with at least one pure marginal; each such state is a product state. Put
+β D,k,d :=
+
+k ( k − 1)
+.
+8D ( D − 1)d(d + 1)(d + 2)(d + 3)
+
+(3.15)
+
+Every state ρ AB ∈ D(Cm ⊗ Cn ) satisfies
+
+
+
+1
+∥ ρ AB − ω ∥1 ⩽ min 1,
+
+ω ∈Zm,n 2
+inf
+
+e ( D) (ρ AB )
+∆
+k
+β D,k,d
+
+! 14 
+
+
+.
+
+(3.16)
+
+
+
+Thus, in fixed dimensions, a vanishing deficit forces convergence in trace di
+
+[TRUNCATED AT 36,000 CHARS FOR MATCHED BLIND EVALUATION WINDOW]
