@@ -1,14 +1,14 @@
 {
-  "checked_at_utc": "2026-11-26T12:15:00+00:00",
-  "selection": "Seventeen distinct public arXiv records with exact Haobo Ma and Wenlin Zhang author identities (including the displayed Zhang Wenlin variant), verified against live primary arXiv API records and cross-checked against the public publication index on 26 November 2026. Sixteen of the seventeen list external academic coauthors.",
-  "scope": "Primary identities, author blocks, abstracts and version history; includes mathematical theorems, quantum information, combinatorics, automated reasoning and empirical evaluation.",
+  "checked_at_utc": "2026-12-02T14:26:40.549020+00:00",
+  "selection": "Twenty distinct public arXiv records with exact Haobo Ma and Wenlin Zhang author identities (including the displayed Zhang Wenlin variant), verified against current primary arXiv abstract pages on 2 December 2026. Nineteen of the twenty list external academic coauthors. Candidates were drawn from the arXiv author listing and the public publication index.",
+  "scope": "Primary identities, author blocks, abstracts and version history; includes mathematical theorems, quantum information, statistical mechanics, combinatorics, automated reasoning and empirical evaluation.",
   "discovery": {
     "author_searches": [
-      "https://export.arxiv.org/api/query?search_query=au:%22Haobo+Ma%22+AND+au:%22Wenlin+Zhang%22&start=0&max_results=100",
+      "https://arxiv.org/search/?query=Haobo+Ma&searchtype=author",
       "https://www.trureturing.org/assets/publication-index.json"
     ],
-    "exact_paired_author_matches": 17,
-    "previous_working_inventory_count": 14
+    "exact_paired_author_matches": 20,
+    "previous_working_inventory_count": 17
   },
   "papers": [
     {
@@ -154,7 +154,7 @@
     {
       "paper_id": "cotfas-gaussian-discrete-approximation",
       "arxiv_id": "2610.05623",
-      "arxiv_version": 2,
+      "arxiv_version": 3,
       "title": "Approximation of a continuous-variable Gaussian state by discrete-variable quantum states",
       "authors_primary_metadata": [
         "Cotfas, Nicolae",
@@ -163,21 +163,20 @@
       ],
       "authors_primary_display": "Authors: Nicolae Cotfas , Haobo Ma , Wenlin Zhang",
       "domain": "quantum information",
-      "versioned_abstract_url": "https://arxiv.org/abs/2610.05623v2",
-      "versioned_pdf_url": "https://arxiv.org/pdf/2610.05623v2",
+      "versioned_abstract_url": "https://arxiv.org/abs/2610.05623v3",
+      "versioned_pdf_url": "https://arxiv.org/pdf/2610.05623v3",
       "primary_date_metadata": [
         "2026/10/04"
       ],
-      "version_history_display": "[Submitted on 4 Oct 2026 ( v1 ), last revised 3 Nov 2026 (this version, v2)]",
-      "abstract": "Abstract: For every centered one-mode continuous-variable Gaussian state, we prove that the signed Wigner periodization defines a discrete-variable density operator in every odd dimension $d\\ge3$. Positivity is equivalent to the one-mode uncertainty condition, and we determine the complete inertia outside and on its boundary. A covariance-independent isometric embedding gives exponential convergence in trace norm, with an explicit error bound uniform in Planck's constant. For covariance twice the identity, dimension $31$ gives a certified trace-norm error below $1/8000$. The trace-norm estimate controls all measurement probabilities. We retain the original canonical-coherent-frame formula in terms of the determinant and trace of the covariance matrix, with continuous normalization fixed to agree with the discrete frame convention. The coherence comparisons identify which diagnostics accompany the controlled state approximation. Position- and momentum-basis coherences have exponentially convergent values after division by the square root of the dimension. Numerical comparisons of purity and frame coherence illustrate the discrete-continuous transition.",
-      "identity_response_sha256": "d1dde3a3383c59dbb87994ad5012241fd865766de0651cfcdd1fb40ef278873b",
+      "version_history_display": "[Submitted on 4 Oct 2026 ( v1 ), last revised 29 Nov 2026 (this version, v3)]",
+      "abstract": "Abstract: We characterize exactly the physicality of signed Wigner periodizations of centered one-mode Gaussian states. In every odd dimension $d\\ge3$, positivity is equivalent to the continuous uncertainty condition, and we determine the complete inertia across its boundary. A prescribed covariance-independent isometry gives an explicit exponentially small trace-norm error for each fixed covariance. At fixed symplectic eigenvalue, the squeezed family $\\operatorname{diag}(\\nu t_d,\\nu/t_d)$ with $t_d\\ge1$ converges under this reconstruction exactly when $t_d=o(d)$. At the critical scale $t_d/d\\to\\tau\\in(0,\\infty)$, undoing squeezing gives trace-norm convergence to a normalized periodized thermal kernel on an interval of length $\\sqrt{h/\\tau}$. Its distance from the thermal state defines a continuous limiting error $F_\\nu(\\tau)$, with endpoint values $0$ and $2$ and an explicit pure-state formula. The reconstruction error is at least exponentially larger than optimal spectral truncation already for a fixed mixed thermal state. Finally, exact coherent-kernel periodization yields an explicit exponential convergence bound for the canonical coherent-frame functional. The estimates are uniform in Planck's constant at fixed dimensionless covariance.",
       "outcome": "public_collaborative_preprint",
       "peer_review_acceptance_inferred": false,
       "review_input_sha256": null,
       "review_status": "not_run",
       "numeric_escape_reading_status": "not_assessed",
       "bibliography_key": "gaussian",
-      "reported_scope": "Positivity and trace-norm-controlled discrete Gaussian approximation"
+      "reported_scope": "Physicality, trace-norm approximation and sharp squeezing regimes for discrete Gaussian states"
     },
     {
       "paper_id": "eof-coincidence",
@@ -474,6 +473,78 @@
       "peer_review_acceptance_inferred": false,
       "bibliography_key": "inversions",
       "reported_scope": "Exact counting formula for Class 152 and Lambert-series generating functions for Class 207 inversion sequences"
+    },
+    {
+      "paper_id": "subentropy-linear-entropy-gaps",
+      "arxiv_id": "2611.35714",
+      "arxiv_version": 1,
+      "title": "A sharp comparison of subentropy and linear-entropy gaps",
+      "authors_primary_metadata": [
+        "Zhang, Lin",
+        "Zhang, Wenlin",
+        "Ma, Haobo"
+      ],
+      "authors_primary_display": "Authors: Lin Zhang , Wenlin Zhang , Haobo Ma",
+      "domain": "quantum information",
+      "versioned_abstract_url": "https://arxiv.org/abs/2611.35714v1",
+      "versioned_pdf_url": "https://arxiv.org/pdf/2611.35714v1",
+      "primary_date_metadata": [
+        "2026/11/26"
+      ],
+      "version_history_display": "[Submitted on 26 Nov 2026]",
+      "abstract": "Abstract: We prove that, for every multipartite quantum state on an arbitrary finite collection of finite-dimensional Hilbert spaces, the subentropy subadditivity gap is at least one third of the linear-entropy subadditivity gap. The coefficient $1/3$ is optimal whenever at least two local dimensions are at least two, and equality in both inequalities holds for exactly the same product states: those with at most one mixed factor, or with exactly two mixed factors that are maximally mixed on two-dimensional supports while all other factors are pure. For probability tables, merging the two smallest rows, convexity at fixed marginals, endpoint estimates, and quantitative Schur concavity reduce the comparison to the quantum setting. We also establish the sharp multipartite linear-entropy comparison with coefficient one half, and complete the single-state comparison into a sharp two-sided sandwich with constant $2\\log 2-1$ on the lower side and one half of the linear entropy on the upper side, the latter expressed through a concave function of the square root of purity. Finally, we determine the maximum subentropy difference at every fixed trace distance in each dimension at least two, classify all attaining pairs, and obtain a uniform dimension-free bound given by the trace distance minus half its square.",
+      "outcome": "public_collaborative_preprint",
+      "peer_review_acceptance_inferred": false,
+      "bibliography_key": "subentropy-gaps",
+      "reported_scope": "Sharp comparisons of subentropy and linear-entropy gaps, with equality and continuity bounds"
+    },
+    {
+      "paper_id": "correlation-asymmetry-entropy-production",
+      "arxiv_id": "2611.38858",
+      "arxiv_version": 1,
+      "title": "Inferring Entropy Production from Correlation Asymmetry",
+      "authors_primary_metadata": [
+        "Ma, Haobo",
+        "Zhang, Wenlin",
+        "Gu, Jie"
+      ],
+      "authors_primary_display": "Authors: Haobo Ma , Wenlin Zhang , Jie Gu",
+      "domain": "statistical mechanics",
+      "versioned_abstract_url": "https://arxiv.org/abs/2611.38858v1",
+      "versioned_pdf_url": "https://arxiv.org/pdf/2611.38858v1",
+      "primary_date_metadata": [
+        "2026/11/28"
+      ],
+      "version_history_display": "[Submitted on 28 Nov 2026]",
+      "abstract": "Abstract: Finite-state observables can conceal thermodynamic currents even when their stationary correlations reveal a preferred direction of fluctuation. We derive a sharp nonlinear lower bound on stationary entropy production using short-time correlation asymmetry, combined autocorrelation decay, and the count and enclosing geometry of observable values. A uniformly driven ring saturates the bound. For oscillatory relaxation modes, the result yields a coherence-dissipation constraint that retains information about the distribution of mode amplitudes. Our results strengthen earlier disk-radius and mode-weighted estimates. An extension to arbitrary stationary time lags uses endpoint correlations.",
+      "outcome": "public_collaborative_preprint",
+      "peer_review_acceptance_inferred": false,
+      "bibliography_key": "entropy-production",
+      "reported_scope": "Sharp lower bound on stationary entropy production from correlation asymmetry"
+    },
+    {
+      "paper_id": "finite-time-negativity-freezing",
+      "arxiv_id": "2611.39402",
+      "arxiv_version": 1,
+      "title": "Finite-time negativity freezing dynamics in $4 \\otimes 4$ quantum systems",
+      "authors_primary_metadata": [
+        "Zhang, Wenlin",
+        "Ali, Mazhar",
+        "Ma, Haobo"
+      ],
+      "authors_primary_display": "Authors: Wenlin Zhang , Mazhar Ali , Haobo Ma",
+      "domain": "quantum information",
+      "versioned_abstract_url": "https://arxiv.org/abs/2611.39402v1",
+      "versioned_pdf_url": "https://arxiv.org/pdf/2611.39402v1",
+      "primary_date_metadata": [
+        "2026/11/29"
+      ],
+      "version_history_display": "[Submitted on 29 Nov 2026]",
+      "abstract": "Abstract: We classify exact finite-time negativity freezing for a two-parameter family on $\\mathbb C^4\\otimes\\mathbb C^4$ under shared local Gaussian dephasing. On the equal-amplitude slice, $w=1$, a strictly positive plateau is attained after a finite transient if and only if $1/4<m<1$, and its value is $(4m-1)/12$. For $0\\leq m<1/4$, negativity is strictly decreasing at every finite time and reaches its positive limit only asymptotically; it vanishes identically at $m=1/4$, while the endpoint $m=1$ also has no finite-time plateau. The proof isolates an invariant partial-transpose eigenvalue and five complementary three-dimensional blocks. An equality-at-two-times lemma excludes temporary flat intervals, and block positivity gives an exact freezing-boundary criterion. Writing $q=e^{-\\kappa t}$, with $\\kappa>0$, the excess above the limit for fixed $0<m<1/4$ is of order $q^{32}$, explaining why strict asymptotic decay can appear frozen in ordinary plots; at $m=0$ the leading order is $q^2$. An explicit separability certificate completes the initial-state classification. Supporting calculations give a Gaussian Kraus representation, comparisons with a distinct global channel and known states, and an exact application of an existing realignment-moment criterion. The channel distinction follows our earlier cyclic two-qutrit analysis \\cite{zam}; the result here is the finite-time versus asymptotic classification for the specified four-level family and additive local generator.",
+      "outcome": "public_collaborative_preprint",
+      "peer_review_acceptance_inferred": false,
+      "bibliography_key": "negativity-freezing",
+      "reported_scope": "Exact finite-time versus asymptotic negativity classification under shared local Gaussian dephasing"
     }
   ]
 }

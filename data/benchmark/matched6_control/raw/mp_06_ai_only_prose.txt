@@ -1,0 +1,324 @@
+# Exact Descent and Exceptional Collapse under Block Exchanges in Shuffles
+
+## Abstract
+
+The insertion degree of a shuffle is the least number of contiguous blocks needed to realize its first source word. We study the effect of exchanging an interior block from the second source with an adjacent block from the first. Among masks compatible with transport through the exchange, the minimum degree is always exactly one less than the original minimum. Compatibility is characterized by commutation of the source projections on the exchanged factors. For unrestricted masks, we give an exact finite recurrence deciding whether a further decrease occurs. We prove that either source being unary guarantees exact descent. For general binary sources, however, exact descent fails: the shuffle \(0101010\) of \(010\) and \(1001\) has minimum degree \(3\), while one permitted exchange produces \(1001010\), whose minimum degree is \(1\). An infinite family exhibits the same phenomenon.
+
+## 1. Introduction and Definitions
+
+Let \(\Sigma\) be a finite alphabet. For a word \(x\), write \(|x|\) for its length and \(\varepsilon\) for the empty word. Fix nonempty words
+\[
+u=u_1\cdots u_p,\qquad v=v_1\cdots v_q.
+\]
+A mask \(m\in\{U,V\}^{p+q}\) is valid for a word \(w\) if the letters of \(w\) at its \(U\)-positions, read in order, form \(u\), and those at its \(V\)-positions form \(v\).
+
+Write \(R(m)\) for the number of maximal nonempty \(U\)-runs in \(m\). The minimum insertion degree is
+\[
+\deg(u,v;w)=\min\{R(m):m\text{ is valid for }w\}.
+\]
+Because \(u\ne\varepsilon\), every valid mask has at least one \(U\)-run.
+
+Suppose \(m\) is minimum, with \(R(m)=r\ge2\). For a left exchange, write
+\[
+w=L\,A\,B\,C\,R,
+\]
+where \(A,C\) are consecutive maximal \(U\)-blocks and \(B\) is the intervening maximal \(V\)-block. Exchanging \(A\) and \(B\) gives
+\[
+w'=L\,B\,A\,C\,R.
+\]
+Transporting the labels with their letters merges \(A\) and \(C\); hence the transported mask \(m'\) has \(r-1\) \(U\)-runs. A right exchange swaps \(B\) and \(C\), with the same effect.
+
+We make the compatibility requirement precise through this transport. More generally, let
+\[
+w=L A B R,\qquad w'=L B A R
+\]
+be the two words before and after the exchange. A mask \(n\) on \(w'\) is **exchange-compatible** if transporting its labels back to \(w\) gives a valid mask for \(u,v\).
+
+For \(S\in\{U,V\}\), let \(A_S\) and \(B_S\) be the \(S\)-projections of the displayed copies of \(A\) and \(B\), using \(n\). We shall prove that compatibility is equivalent to
+\[
+A_U B_U=B_U A_U,
+\qquad
+A_V B_V=B_V A_V.                                      \tag{1}
+\]
+Thus compatibility has an explicit meaning in terms of commuting projected words.
+
+One can impose a stricter convention by distinguishing repeated source occurrences and requiring their individual orders to survive transport. The compatible minimum proved below remains the same under that convention: the stricter class is contained in the class defined by (1), and it contains the transported original mask.
+
+The central distinction is therefore between minimizing within the compatible class and allowing a new realization of the source words after the exchange.
+
+## 2. Main Theorems
+
+**Theorem 1 — Compatible descent and the exact unrestricted criterion.**  
+Let \(m\) be a minimum mask for \(w\), of degree \(r\ge2\), and let \(w'\) result from a single permitted block exchange.
+
+1. The minimum insertion degree among exchange-compatible masks of \(w'\) is exactly
+   \[
+   r-1.                                                \tag{2}
+   \]
+
+2. The unrestricted minimum is determined by the following recurrence. Put \(z=w'\). For \(0\le i\le p\), \(0\le j\le q\), define values \(D_U(i,j)\) and \(D_V(i,j)\), with
+   \[
+   D_U(0,0)=+\infty,\qquad D_V(0,0)=0.
+   \]
+   The initial \(V\)-state is a virtual boundary state. For \(i+j>0\), set
+   \[
+   D_U(i,j)=
+   \begin{cases}
+   \min\{D_U(i-1,j),D_V(i-1,j)+1\},
+      &i>0,\ u_i=z_{i+j},\\
+   +\infty,&\text{otherwise},
+   \end{cases}                                        \tag{3}
+   \]
+   and
+   \[
+   D_V(i,j)=
+   \begin{cases}
+   \min\{D_U(i,j-1),D_V(i,j-1)\},
+      &j>0,\ v_j=z_{i+j},\\
+   +\infty,&\text{otherwise}.
+   \end{cases}                                        \tag{4}
+   \]
+   Then
+   \[
+   \deg(u,v;w')=\min\{D_U(p,q),D_V(p,q)\}.              \tag{5}
+   \]
+   Consequently, strict additional descent occurs exactly when
+   \[
+   \min\{D_U(p,q),D_V(p,q)\}\le r-2.                   \tag{6}
+   \]
+
+3. Every mask witnessing (6) violates at least one commutation identity in (1). Equivalently, for at least one source, its two nonempty projections on the exchanged factors are not powers of a common word.
+
+The criterion (3)–(6) uses \(2(p+1)(q+1)\) states and only letter comparisons and integer minima. It is an exact test on the given words, without an existential search over masks. The commutation obstruction explains why a successful mask cannot be transported back to contradict the original minimum.
+
+**Theorem 2 — Unary sources force exact descent.**  
+If either \(u\) or \(v\) is unary, every permitted exchange from a minimum mask satisfies
+\[
+\deg(u,v;w')=r-1.                                     \tag{7}
+\]
+
+**Theorem 3 — Binary counterexamples.**  
+For every pair of integers \(a,b\ge1\), let
+\[
+u=010,\qquad v=1^a0^{b+1}1,
+\]
+and
+\[
+w=0\,1^a0^b\,1\,01\,0.
+\]
+Then \(w\) has a unique valid mask,
+\[
+m=U\,V^{a+b}\,U\,V^2\,U,
+\]
+and therefore
+\[
+\deg(u,v;w)=3.
+\]
+Exchanging the first \(U\)-block \(0\) with the following \(V\)-block \(1^a0^b\) gives
+\[
+w'=1^a0^{b+1}1\,010=vu.
+\]
+Hence
+\[
+\deg(u,v;w')=1<2=r-1.                                 \tag{8}
+\]
+
+Thus the proposed universal exact-descent statement for binary words is false. The threshold \(r\ge3\) for strict additional descent is sharp, as is the need for an alphabet of at least two letters.
+
+## 3. Complete Proofs
+
+### 3.1. A run-count inequality
+
+**Lemma 4.**  
+Exchanging any two adjacent nonempty factors of a binary mask changes its number of \(U\)-runs by at most one.
+
+**Proof.**  
+Consider masks
+\[
+X A B Y,\qquad X B A Y.
+\]
+Encode \(U\) by \(1\) and \(V\) by \(0\). Let \(a,\alpha\) be the first and last bits of \(A\), and \(b,\beta\) those of \(B\). Let \(x\) be the last bit of \(X\), taking \(x=0\) when \(X\) is empty; similarly, let \(y\) be the first bit of \(Y\), taking \(y=0\) when \(Y\) is empty.
+
+The sum of the run counts inside the four factors is unchanged. Joining two factors merges one pair of \(U\)-runs precisely when both joining bits are \(1\). Therefore
+\[
+\begin{aligned}
+R(XABY)-R(XBAY)
+ &=-(xa+\alpha b+\beta y)
+    +(xb+\beta a+\alpha y)\\
+ &=x(b-a)+\alpha(y-b)+\beta(a-y).
+\end{aligned}
+\]
+If \(a,b,y\) are equal, this is zero. Otherwise, the three coefficients
+\[
+b-a,\qquad y-b,\qquad a-y
+\]
+are \(1,-1,0\) in some order. Since \(x,\alpha,\beta\in\{0,1\}\), the displayed difference belongs to \(\{-1,0,1\}\). \(\square\)
+
+### 3.2. Compatibility and exact compatible descent
+
+Fix a valid mask \(n\) for \(w'=L B A R\). For either source \(S\), its projection before inverse transport has the form
+\[
+P_S B_S A_S Q_S,
+\]
+whereas after inverse transport it is
+\[
+P_S A_S B_S Q_S.
+\]
+Cancellation of the common prefix and suffix shows that these source words agree exactly when
+\[
+A_S B_S=B_S A_S.
+\]
+This proves (1).
+
+Now suppose \(n\) is compatible, and let \(\widehat n\) be its inverse transport to \(w\). Minimum degree of the original mask and Lemma 4 give
+\[
+r\le R(\widehat n)\le R(n)+1.
+\]
+Thus every compatible mask satisfies
+\[
+R(n)\ge r-1.
+\]
+The transported original mask \(m'\) is compatible and has exactly \(r-1\) runs. This proves (2).
+
+For completeness, the word-theoretic description in Theorem 1 follows from the elementary commutation principle
+\[
+XY=YX
+\]
+for nonempty words if and only if \(X=T^h\) and \(Y=T^k\) for some nonempty \(T\) and positive integers \(h,k\).
+
+Here is a proof. The reverse implication is immediate. For the forward implication, induct on \(|X|+|Y|\). If the lengths are equal, comparison of prefixes gives \(X=Y\). Otherwise suppose \(|X|>|Y|\). Comparing prefixes gives \(X=YZ\), with \(Z\ne\varepsilon\); cancellation in
+\[
+YZY=YYZ
+\]
+gives \(ZY=YZ\). Induction expresses \(Z\) and \(Y\), and hence \(X\), as powers of a common word. Empty words commute with every word.
+
+### 3.3. The unrestricted recurrence
+
+We prove that \(D_S(i,j)\) is the minimum run count among masks of the prefix \(z_1\cdots z_{i+j}\) having source projections
+\[
+u_1\cdots u_i,\qquad v_1\cdots v_j,
+\]
+and ending in \(S\).
+
+A final \(U\)-position is possible exactly when \(i>0\) and \(u_i=z_{i+j}\). Removing that position leaves state \((i-1,j)\). Appending \(U\) to a mask ending in \(U\) creates no new run; appending it after \(V\) creates one. This gives (3), including the first \(U\)-run through the virtual initial state.
+
+Likewise, a final \(V\)-position requires \(j>0\) and \(v_j=z_{i+j}\). Appending \(V\) creates no \(U\)-run, giving (4). Induction on \(i+j\) proves both interpretations. At \((p,q)\), either final label is allowed, proving (5) and (6).
+
+If a mask of degree at most \(r-2\) satisfied both commutation identities, it would be compatible, contrary to (2). Thus every such mask has a noncommuting projected pair. This completes Theorem 1. \(\square\)
+
+### 3.4. Proof for unary \(u\)
+
+Suppose \(u=c^p\). All letters different from \(c\) in a shuffle must come from \(v\). Write
+\[
+v=c^{a_0}d_1c^{a_1}\cdots d_tc^{a_t},
+\qquad d_i\ne c.
+\]
+Every shuffle has the corresponding form
+\[
+w=c^{h_0}d_1c^{h_1}\cdots d_tc^{h_t},
+\qquad h_i\ge a_i.
+\]
+Set
+\[
+e_i=h_i-a_i.
+\]
+Exactly \(e_i\) letters in gap \(i\) come from \(u\). Distinct gaps are separated by letters that must be labeled \(V\), so each positive \(e_i\) requires a separate \(U\)-run. Conversely, in each gap, all its \(U\)-letters can be placed consecutively. Hence
+\[
+\deg(c^p,v;w)=\#\{i:e_i>0\}.                          \tag{9}
+\]
+
+In a minimum mask, every positive gap therefore contains exactly one \(U\)-run, consisting of all its \(e_i\) inserted letters.
+
+Consider consecutive \(U\)-blocks \(A,C\), belonging to gaps \(i<j\). Their intervening \(V\)-block contains a non-\(c\) letter; otherwise both runs would lie in the same gap, contradicting minimum degree. A left exchange moves the entire excess \(e_i\) from gap \(i\) to gap \(j\). Thus
+\[
+e_i'=0,\qquad e_j'=e_j+e_i,
+\]
+and all other excesses stay fixed. Since \(e_i,e_j>0\), the number of positive excesses decreases by exactly one. A right exchange instead transfers \(e_j\) to gap \(i\), with the same conclusion.
+
+If \(t=0\), both sources consist of \(c\), and the minimum degree is \(1\); there is no case \(r\ge2\). This proves Theorem 2 when \(u\) is unary.
+
+### 3.5. Proof for unary \(v\)
+
+Suppose \(v=c^q\). If \(u\) also consists entirely of \(c\), again the minimum degree is \(1\). Otherwise write
+\[
+u=c^{a_0}d_1c^{a_1}\cdots d_tc^{a_t},
+\qquad t\ge1,\quad d_i\ne c.
+\]
+Every shuffle has the form
+\[
+w=c^{h_0}d_1c^{h_1}\cdots d_tc^{h_t},
+\qquad e_i=h_i-a_i\ge0.
+\]
+Here all \(d_i\) are forced \(U\)-positions, and \(e_i\) counts the \(V\)-positions in gap \(i\).
+
+Every positive internal excess \(e_i\), \(1\le i<t\), separates \(d_i\) from \(d_{i+1}\). Consequently,
+\[
+\deg(u,c^q;w)
+ =1+\#\{i:1\le i<t,\ e_i>0\}.                         \tag{10}
+\]
+To attain this bound, place the \(V\)-letters consecutively in each gap and place the \(U\)-letters in each boundary gap adjacent to its nearest \(d_i\).
+
+The forced non-\(c\) letters already require the number of runs in (10). Therefore every \(U\)-run of a minimum mask contains at least one such letter. In particular, each positive internal gap has exactly one \(V\)-block: two would enclose an additional \(U\)-run containing only \(c\)'s.
+
+Let \(B\) be the exchanged interior \(V\)-block. It contains the entire excess of its internal gap. Moving \(B\) left across the adjacent \(U\)-block clears that gap and transfers its excess to the gap before that \(U\)-block. If the block is the first \(U\)-run, the receiving gap is external. Otherwise it already contains a positive excess, namely the preceding \(V\)-block. Thus precisely one positive internal gap disappears and none is created. A right exchange is symmetric. Formula (10) proves (7). \(\square\)
+
+### 3.6. Proof of the binary family
+
+Take
+\[
+w=0\,1^a0^b\,1\,0\,1\,0,
+\qquad u=010,\qquad v=1^a0^{b+1}1.
+\]
+Since \(v\) begins and ends with \(1\), the first and last letters of \(w\), both \(0\), must belong to \(u\). These account for both zeros of \(u\). Every other zero is therefore forced into \(v\).
+
+The internal zeros occur in two nonempty groups, \(0^b\) and \(0\), separated by the displayed middle \(1\). In \(v\), all zeros form one consecutive group. That separating \(1\) must consequently belong to \(u\). All remaining letters belong to \(v\). This proves uniqueness of
+\[
+U\,V^{a+b}\,U\,V^2\,U
+\]
+and gives degree \(3\).
+
+After exchanging the first two blocks,
+\[
+w'=1^a0^{b+1}1\,010=vu.
+\]
+Assigning the prefix to \(V\) and suffix to \(U\) gives one \(U\)-run. Nonemptiness of \(u\) gives the matching lower bound \(1\).
+
+Finally, strict additional descent is impossible when \(r=2\), because the transported mask already has degree \(1\). It is also impossible over a one-letter alphabet by Theorem 2. The family attains strict descent with \(r=3\) over two letters. \(\square\)
+
+## 4. Explicit Examples, Boundary Cases, and Discussion
+
+Setting \(a=b=1\) gives the concrete example
+\[
+u=010,\qquad v=1001,\qquad w=0101010.
+\]
+The exchange and its two resulting realizations are
+\[
+\begin{array}{c|ccccccc}
+w   &0&1&0&1&0&1&0\\
+m   &U&V&V&U&V&V&U\\ \hline
+w'  &1&0&0&1&0&1&0\\
+m'  &V&V&U&U&V&V&U\\
+n'  &V&V&V&V&U&U&U
+\end{array}
+\]
+Thus the original minimum is \(3\), the transported mask has degree \(2\), and the new minimum is \(1\).
+
+The incompatible realization has an explicit commutation obstruction. On the exchanged factors \(B=10\) and \(A=0\), its \(V\)-projections are \(10\) and \(0\), and
+\[
+10\cdot0=100\ne010=0\cdot10.
+\]
+Inverse transport therefore fails to preserve \(v\).
+
+Both sources being nonunary does not force additional descent. For example,
+\[
+u=1100,\qquad v=01,\qquad w=101010
+\]
+has the unique valid mask \(UVUUVU\), of degree \(3\). Exchanging its first \(U\)-block with the following \(V\)-block gives
+\[
+w'=011010.
+\]
+The transported mask has degree \(2\). Degree \(1\) would require a contiguous occurrence of \(1100\), but the length-four factors are \(0110,1101,1010\). Hence the new minimum is exactly \(2\).
+
+At the lower boundary, every exchange from degree \(2\) gives unrestricted degree \(1\), regardless of the alphabet. Degree \(1\) itself admits no interior \(V\)-block bounded by two \(U\)-blocks. Empty local source projections cause no difficulty: they commute automatically.
+
+The exact distinction is therefore this: compatible realizations always descend by one; a further decrease requires a different realization whose projected factors fail to commute across the exchange. Either unary-source hypothesis rules out such a decrease in the minimum. For general binary sources it can occur, and the recurrence (3)–(6) decides it exactly for every finite instance.

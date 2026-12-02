@@ -1,0 +1,200 @@
+{
+  "mc_01": {
+    "correctness_rigor": 8.8,
+    "claim_calibration": 9.2,
+    "verification_grounding": 8.5,
+    "novelty_significance": 9.3,
+    "literature_attribution": 9.2,
+    "clarity_exposition": 8.8,
+    "overall": 9.0,
+    "rationale": "Solves the open subadditivity conjecture for subentropy and the entire Nichols-Wootters family in a common ambient dimension via a genuinely novel positive Haar-Stiefel compression representation (Prop. 2.2) and adapted Bregman divergence (Prop. 2.4), while also establishing complete equality characterizations, strong-subadditivity violations (with exact D=8 rational defects and quantum Markov sign changes), sharp two-qubit constants c_{D,k}, general purity-deficit stability bounds, and an operational capacity interpretation. Every visible identity, hypothesis, boundary case, counterexample (e.g., eq. (2.3) and qubit dephasing), and literature attribution ([7, 14, 17, 26]) is exact and tightly calibrated, with only a minor phrasing slip describing I as a uniform subset in eq. (2.7). Because the text is capped before Section 5 and Appendices A-D, the full step-by-step proofs and polynomial certificates cannot be directly audited from the visible window, though the disclosed proof architecture and checkable formulas are exceptionally strong.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_02": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.0,
+    "verification_grounding": 8.4,
+    "novelty_significance": 4.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 8.2,
+    "overall": 5.5,
+    "rationale": "Provides completely elementary, airtight proofs of an exact doubling recurrence D(2C)=2D(C)+E(C) characterizing centered cosets modulo pq, a complete index-four defect table and Sylow-2 subgroup count (Theorem 2), and a sharp modular criterion j+l>r for order-four subgroups (Theorem 3), all backed by concrete boundary examples (mod 15, 35, 39, 51, 87, 185) and an exact integer/rational verification summary over prime pairs up to 43. Claims are impeccably calibrated and exposition is crisp, with only minor notation reuse of (r,s) between Theorems 1 and 3. However, the mathematical depth is modest for a top-tier research journal, and the manuscript contains zero citations or scholarly grounding in the classical literature on generalized Bernoulli numbers, half-interval character sums, and subgroup residue sums.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_03": {
+    "correctness_rigor": 8.7,
+    "claim_calibration": 8.6,
+    "verification_grounding": 8.2,
+    "novelty_significance": 5.8,
+    "literature_attribution": 1.8,
+    "clarity_exposition": 8.3,
+    "overall": 5.8,
+    "rationale": "Cleanly and rigorously settles strong subadditivity negatively for subentropy, every non-von-Neumann Nichols-Wootters functional R_r^{(n)}, and a neat dimension-independent binomial interpolation R_alpha via a single three-qubit counterexample with exact closed-form defects (1/12, (u_1-u_2)/2+u_3/12, and alpha(alpha^2-6alpha+6)/12), while exhibiting exemplary calibration by explicitly acknowledging that universal subadditivity remains open. All stated results are self-contained and analytically verified, with only a minor gap in the one-sentence Birkhoff-von Neumann sketch (omitting Hall's condition for selecting a positive permutation). Its main limitations are modest significance relative to its title—since the central subadditivity question is reduced only via standard local dephasing without being resolved—and the complete absence of bibliographic citations to prior work on subentropy, its concavity, and the open conjectures.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_04": {
+    "correctness_rigor": 9.4,
+    "claim_calibration": 9.4,
+    "verification_grounding": 9.3,
+    "novelty_significance": 7.8,
+    "literature_attribution": 8.6,
+    "clarity_exposition": 9.2,
+    "overall": 8.8,
+    "rationale": "This manuscript delivers completely airtight, self-contained algebraic proofs of the binary Klein-four membership criterion, cardinality (59,712), weaker-invariant separation (1,728 missed maps, Example 4.2), relative rank one (Proposition 5.1), and unique maximal proper submonoid Q = M U I_11 (Theorem 5.2), together with honest calibration of open problems and formalization scope. Verification is exceptionally well grounded through independent C++ certificate generation, a standalone Python verifier of exact membership and shortest-word distances, and a kernel-checked Lean 4/Mathlib formalization (though the code and Lean proofs reside in external supplementary material and Table 1 is not Lean-verified). Literature attribution and exposition are publication-grade, with overall impact moderated primarily by the specialized single finite-group scope.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_05": {
+    "correctness_rigor": 8.3,
+    "claim_calibration": 8.5,
+    "verification_grounding": 7.4,
+    "novelty_significance": 8.4,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.8,
+    "overall": 7.3,
+    "rationale": "This manuscript proves sharp, nontrivial infinite-family characterizations of entropy-maximizing words for binary two-deletion (all L >= 1) and two-insertion (all L >= 3) channels, including an exact run-based supersequence multiplicity formula (8), an effective run-smoothing proof, and the notable L = 4 non-alternating exception (0110, 1001) with exact threshold L = 5. While every theorem, identity, and boundary inequality checks out mathematically, rigor and exposition are weakened by omitting an explicit probabilistic definition of the insertion/deletion channel laws and compressing the exhaustiveness proof of Table (8) and several analytic monotonicity checks. The most serious publication-readiness defect is the complete absence of citations, bibliography, and external literature context, alongside the lack of independent computational or formal verification.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_06": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 8.4,
+    "verification_grounding": 8.1,
+    "novelty_significance": 6.5,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.8,
+    "overall": 6.4,
+    "rationale": "This manuscript correctly establishes the Klein-four membership criterion, exact cardinalities (|M| = 59,712, |<L>| = 4,007), and sharp lazy word-length bound of six, combining constructive proofs with a clean, verbatim exact-integer Python BFS script, a formal BFS invariant, and an explicit length-6 witness (rule 18,838). However, Lemma 3 contains a concrete precision gap when an invertible free-orbit map swaps F_1 and F_3—the final collapse step conflates the source orbit with its image under the bijection and omits the inverse-phase pullback—and the scope for a single finite group is narrower without further structural invariants or maximality analysis. Most critically for journal readiness, the manuscript contains zero references or bibliography, leaving the problem completely ungrounded in the external research literature.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_07": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.3,
+    "verification_grounding": 8.5,
+    "novelty_significance": 7.6,
+    "literature_attribution": 9.3,
+    "clarity_exposition": 8.9,
+    "overall": 8.4,
+    "rationale": "The manuscript delivers rigorous, self-contained arithmetic criteria for centered residue sums modulo pq, including a class-number exclusion of mixed biquadratic index-4 annihilators (Proposition 5.1), a complete classification with limiting proportions for imprimitive quartic kernels (Theorem 5.5), and CRT/triangular reductions for primitive quartic kernels that handle boundary cases such as d_x = 0 and c = q cleanly. Scholarly attribution (Pomerance-Ulmer, Engberg, Girstmair, Merca, Pujahari-Saikia) and claim calibration are exemplary, explicitly distinguishing subgroup sum-balance from full coset balance and scoping the Lean 4 formalizations strictly to the two Merca preliminaries. On the downside, the techniques are largely classical character-sum and class-number arguments applied to small indices, the local condition |u| = |v| remains open, and the main classification theorems rely on analytical proofs and small numerical witnesses rather than formal verification.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_08": {
+    "correctness_rigor": 8.4,
+    "claim_calibration": 7.4,
+    "verification_grounding": 7.2,
+    "novelty_significance": 5.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.5,
+    "overall": 5.4,
+    "rationale": "The manuscript gives clean, logically sound proofs of an explicit CRT character-sum formula F_{p,q}, an exhaustive index-4 projection-pattern classification (including a valid parity argument in Corollary 3 covering p = 5), and a neat elementary order-4 criterion reducing centering to the single residue inequality [w(1+i)]_p > [2w]_p. However, it suffers from a complete absence of literature citations or scholarly context—omitting Pomerance-Ulmer balance, generalized Bernoulli numbers B_{1,chi}, and Merca's conjecture—and in Theorem 2's pattern (2,2,1) misses the class-number negativity (U <= 0, V < 0) that renders the stated U + V = 0 and U = V = 0 branches vacuous. Verification is modest, resting on short hand-checkable derivations and two explicit examples (m = 35 and m = 143) without broader computational or formal checks.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_09": {
+    "correctness_rigor": 9.4,
+    "claim_calibration": 9.6,
+    "verification_grounding": 9.5,
+    "novelty_significance": 8.3,
+    "literature_attribution": 9.2,
+    "clarity_exposition": 9.2,
+    "overall": 9.0,
+    "rationale": "This manuscript resolves Krishnan's Conjecture 5 (Z(P(n,3)) = 8 for n >= 13) and establishes the sharp stabilization threshold Z(P(n,4)) = 10 for n >= 18 along with all smaller admissible values, combining airtight general reductions (the first-forcing-sources boundary bound in Lemma 2.1, buffered column deletion in Lemma 2.2, and slot-score bounding) with strong multi-layered verification (Lean 4 formalization for k = 3 stabilization, a standalone C99 checker, 100 replayed DRAT-trim certificates with an independent semantic auditor, and explicit Appendix A forcing sequences). Claim calibration and literature attribution are outstanding, accurately tracing prior work and transparently disclosing verification boundaries. Remaining limitations are that the k = 4 lower bound depends on 89 SAT/DRAT boundary instances rather than a structural proof (noted in Remark 7.1), the archived Lean CI record lacks an explicit #print axioms audit (honestly disclosed), and the exceptional gap-word list (4) contains cyclically equivalent roots.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_10": {
+    "correctness_rigor": 8.5,
+    "claim_calibration": 8.2,
+    "verification_grounding": 7.4,
+    "novelty_significance": 4.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 8.0,
+    "overall": 5.3,
+    "rationale": "The manuscript gives clean, self-contained, and logically sound proofs of its run-count lemma, commutation criterion for word-compatible masks (Theorem 1), dynamic-programming generating polynomial (Theorem 2), unary gap formulas and exact descent (Theorem 3), and a length-7 binary counterexample showing a single exchange can drop degree from 3 to 1. However, its scientific depth is modest, stopping at an elementary single-exchange failure without addressing bad masks, existence of an exact exchange, or spectrum properties, and its supplementary enumeration counts lack code or reproducible certificates. Most critically for a top-tier journal, the paper contains zero references and no engagement with the external literature on word shuffles, bounded insertion, or word commutation.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_11": {
+    "correctness_rigor": 8.8,
+    "claim_calibration": 8.8,
+    "verification_grounding": 8.6,
+    "novelty_significance": 7.4,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 8.6,
+    "overall": 7.2,
+    "rationale": "This manuscript rigorously determines exact zero-forcing numbers and sharp stabilization thresholds for all admissible P(n,3) (n0=13, eventual value 8) and P(n,4) (n1=18, eventual value 10) by combining a clean forcing-source boundary inequality (Lemma 4), a transfer-automaton DP, and a self-loop deletion lemma (Lemma 5) with complete, bug-free integer-arithmetic Python verification code and verified explicit witnesses. Claims are well calibrated, transparently delineating the computer-assisted finite checks from the proved infinite extension and explaining why n=13 and n=18 fall outside the uniform boundary argument. Its primary weakness is the complete absence of literature attribution or references to prior zero-forcing and generalized Petersen graph research, alongside the fixed restriction to k=3,4 without explicit witnesses printed for every exceptional small n.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_12": {
+    "correctness_rigor": 9.0,
+    "claim_calibration": 9.1,
+    "verification_grounding": 8.4,
+    "novelty_significance": 8.2,
+    "literature_attribution": 9.2,
+    "clarity_exposition": 9.0,
+    "overall": 8.6,
+    "rationale": "The manuscript develops a polished, rigorous structural analysis of block-exchange descent for the Singleton No-Gap problem, featuring an elegant proof of the run-count bound (Lemma 1), the exact commuting-projection obstruction and source-grid DP (Theorem 3), exact unary descent (Theorem 4), an infinite periodic bad-mask family (Proposition 6), and thoroughly verified counterexamples ruling out arbitrary, lexicographically extremal, and simple separator-selection heuristics (Propositions 5-8 and Table 2). Scholarly grounding and calibration are exemplary, with an accurate survey connecting nineteen relevant works in formal languages and combinatorics on words and candid acknowledgment that general block-exchange descent and Singleton No-Gap remain open. While the main conjecture remains unresolved and Proposition 8 defers its finite mask enumeration to an appendix outside the inspected text, the visible theorems, proofs, and explicit witnesses represent a strong, publication-ready contribution.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_13": {
+    "correctness_rigor": 8.6,
+    "claim_calibration": 9.0,
+    "verification_grounding": 7.5,
+    "novelty_significance": 5.6,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 7.7,
+    "overall": 5.6,
+    "rationale": "The manuscript delivers a complete, mathematically sound orbit characterization of the submonoid generated by invertible and lazy binary cellular automata over C_2 x C_2 (order 59,712) and an exact enumeration of the lazy-only monoid (order 4,007) via generator reduction, an F_2 trajectory space, and a clever phase-parity first-exit analysis. Its main limitations are modest significance—being restricted to a single four-element group with no generalization to broader families—and a complete absence of citations or grounding in the external cellular-automata literature. In addition, several sufficiency and symmetry details in Sections 3.2 and 3.5-3.6 are somewhat terse, and the delicate case-counted 4,007 figure lacks an independent computational cross-check.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_14": {
+    "correctness_rigor": 9.0,
+    "claim_calibration": 9.2,
+    "verification_grounding": 8.8,
+    "novelty_significance": 7.4,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 8.3,
+    "overall": 7.1,
+    "rationale": "The manuscript completely determines the conditional-entropy maximizing received words for binary two-deletion (n >= 1) and two-insertion (n >= 3) channels, proving both the alternating characterization and the strict length-four reversal to {0110, 1001} via an elegant run-merger classification (using greedy leftmost embeddings), a unified convexity bound, and an exact arbitrary-precision integer Python check for 3 <= n <= 10. All algebraic derivations, inequalities, and exact entropy formulas are rigorous and cleanly calibrated between the analytic and finite regimes. Its primary shortcoming is the total absence of citations or engagement with the synchronization-channel and subsequence-ball literature, alongside minor expository omissions in formally stating the channel noise distribution before equation (2) and the n >= 3 domain in Theorem 2.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_15": {
+    "correctness_rigor": 8.8,
+    "claim_calibration": 7.2,
+    "verification_grounding": 7.2,
+    "novelty_significance": 3.5,
+    "literature_attribution": 1.0,
+    "clarity_exposition": 7.4,
+    "overall": 3.9,
+    "rationale": "Every proved lemma and theorem—the uniform upper bound Z(P(n,k)) <= min{n, 2k+2}, the improved bounds for P(3k,k), P(4k,k), and P(9,3), and the three exact values Z(P(7,3)) = Z(P(8,3)) = Z(P(9,4)) = 6 via asymmetric matrix kernels, layer-interchange isomorphisms, and a cubic girth >= 6 neighborhood bound—is mathematically airtight, and the body text is refreshingly honest about what remains open. However, the paper falls far short of its title and central research question, leaving stabilization at 8 and 10 and nearly all exact values of P(n,3) and P(n,4) unresolved while relying largely on elementary or standard arguments without even computational resolution of remaining small cases. It also completely omits references to the zero-forcing literature and retains prompt-report phrasing ('requested in the research problem') inappropriate for a finished journal manuscript.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_16": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 9.3,
+    "verification_grounding": 8.5,
+    "novelty_significance": 8.4,
+    "literature_attribution": 2.0,
+    "clarity_exposition": 8.4,
+    "overall": 7.8,
+    "rationale": "The manuscript establishes subadditivity with exact equality conditions for quantum subentropy and all convex mixtures of Nichols-Wootters entropies via a rigorous exponential-variable representation and an elegant elementary-symmetric-polynomial grouping inequality, and disproves strong subadditivity for every non-von-Neumann member using a single explicit three-qubit counterexample with exact closed-form violations (1/12 for subentropy). Claims, ambient-dimension conventions, and boundary cases are sharply calibrated, and the analytic proofs are reinforced by exact symbolic calculations and cancellation-free numerical quadrature checks, though no reproducible code or machine-checked formalization is provided. Its primary weakness is the complete absence of a references section or citations to the external literature (including prior work on subentropy, Nichols-Wootters entropies, and the Hilbert-Schmidt relative-entropy monotonicity argument used at the von Neumann endpoint), alongside minor framing terseness such as referring to 'the rank-based definition in the question'.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_17": {
+    "correctness_rigor": 9.2,
+    "claim_calibration": 8.8,
+    "verification_grounding": 7.4,
+    "novelty_significance": 4.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 8.2,
+    "overall": 5.2,
+    "rationale": "The paper proves completely rigorous, self-contained results on block-exchange descent for shuffle insertion degrees, including a clean adjacent-factor run-count bound, exact descent when either source word is unary, an explicit infinite family of binary counterexamples (starting at 0101010 with degree dropping from 3 to 1), and a commutation characterization of compatible masks. However, the overall research depth and external significance are modest: the unrestricted criterion is a standard O(pq) dynamic program, the commutation characterization relies on an elementary textbook word-commutation lemma, and no independent computational or formal verification is included. Moreover, the manuscript contains zero literature citations or references and provides no scholarly motivation or source for the 'proposed universal exact-descent statement' it refutes.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  },
+  "mc_18": {
+    "correctness_rigor": 9.1,
+    "claim_calibration": 9.5,
+    "verification_grounding": 9.2,
+    "novelty_significance": 8.5,
+    "literature_attribution": 9.2,
+    "clarity_exposition": 8.8,
+    "overall": 8.8,
+    "rationale": "This manuscript completely resolves an explicit open problem from IEEE Transactions on Information Theory by characterizing all binary input-entropy maximizers and exact maximal values for two-deletion and two-insertion channels, using a clever first-symbol supersequence recurrence with strict convexity bounds for deletions and an adjacent-mask grouping strategy for insertions. It also proves closed-form alternating-word embedding histograms for all insertion radii and for three deletions, sharply separates proved all-length theorems from finite exact-integer certifications (up to length 12 for three deletions and 18 for three insertions) and open radius-three conjectures, and is thoroughly grounded in the relevant literature with ancillary code and a Lean formalization for Theorem 2.2. Minor limitations are that the two-insertion proof for received lengths 5 to 8 and the radius-three tables rely on external exhaustive computations rather than purely self-contained derivations in the text, and a few edge checks in the Lemma 3.1 supersequence table are presented somewhat concisely.",
+    "_model": "Google Gemini (isolated blind subagent)"
+  }
+}

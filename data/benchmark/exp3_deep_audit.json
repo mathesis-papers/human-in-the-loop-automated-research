@@ -1,0 +1,214 @@
+{
+  "repository": "the-omega-institute/trureturing",
+  "audited_at_utc": "2026-11-28T17:43:47Z",
+  "all_time_totals": {
+    "merged_all_time": 23351,
+    "closed_unmerged_all_time": 2024,
+    "open_current": 63,
+    "issues_all_time": 9976,
+    "issues_closed_all_time": 4126,
+    "completed_all_time": 25375,
+    "all_time_merge_rate_pct": 92.02,
+    "all_time_closed_unmerged_rate_pct": 7.98
+  },
+  "complete_closed_unmerged_audit": {
+    "total_closed_prs_inspected": 2024,
+    "formal_lean_closed_count": 1247,
+    "formal_lean_closed_pct": 61.61,
+    "infrastructure_docs_closed_count": 777,
+    "infrastructure_docs_closed_pct": 38.39,
+    "formal_closed_with_red_ci_count": 625,
+    "formal_closed_with_red_ci_pct": 50.12,
+    "formal_closed_median_commits": 3,
+    "formal_closed_median_additions": 760,
+    "taxonomy_counts": {
+      "infrastructure_docs_tooling": 777,
+      "formal_anti_inflation_duplicate_or_superseded": 717,
+      "formal_lean_or_ci_gate_failure": 264,
+      "formal_math_refutation_or_named_obstacle": 144,
+      "formal_closed_after_green_checks_unexplained": 67,
+      "formal_conflict_or_branch_cleanup": 48,
+      "formal_unclassified_or_abandoned": 7
+    },
+    "taxonomy_pct_of_all_closed": {
+      "infrastructure_docs_tooling": 38.39,
+      "formal_anti_inflation_duplicate_or_superseded": 35.42,
+      "formal_lean_or_ci_gate_failure": 13.04,
+      "formal_math_refutation_or_named_obstacle": 7.11,
+      "formal_closed_after_green_checks_unexplained": 3.31,
+      "formal_conflict_or_branch_cleanup": 2.37,
+      "formal_unclassified_or_abandoned": 0.35
+    },
+    "taxonomy_pct_of_formal_closed": {
+      "formal_anti_inflation_duplicate_or_superseded": 57.5,
+      "formal_lean_or_ci_gate_failure": 21.17,
+      "formal_math_refutation_or_named_obstacle": 11.55,
+      "formal_closed_after_green_checks_unexplained": 5.37,
+      "formal_conflict_or_branch_cleanup": 3.85,
+      "formal_unclassified_or_abandoned": 0.56
+    }
+  },
+  "monthly_longitudinal_evolution": [
+    {
+      "month": "2026-07",
+      "merged_total": 371,
+      "closed_unmerged_total": 28,
+      "completed_total": 399,
+      "closed_unmerged_rate_pct": 7.02,
+      "sampled_merged_n": 200,
+      "sampled_formal_n": 50,
+      "formal_share_pct": 25.0,
+      "multi_commit_all_pct": 72.0,
+      "multi_commit_formal_pct": 98.0,
+      "prereg_linked_formal_pct": 60.0,
+      "escape_mentioned_formal_pct": 12.0,
+      "median_formal_merge_min": 22.0,
+      "closed_formal_exact": 7,
+      "closed_infra_exact": 21
+    },
+    {
+      "month": "2026-08",
+      "merged_total": 3173,
+      "closed_unmerged_total": 175,
+      "completed_total": 3348,
+      "closed_unmerged_rate_pct": 5.23,
+      "sampled_merged_n": 200,
+      "sampled_formal_n": 93,
+      "formal_share_pct": 46.5,
+      "multi_commit_all_pct": 70.5,
+      "multi_commit_formal_pct": 96.77,
+      "prereg_linked_formal_pct": 51.61,
+      "escape_mentioned_formal_pct": 11.83,
+      "median_formal_merge_min": 35.7,
+      "closed_formal_exact": 77,
+      "closed_infra_exact": 100
+    },
+    {
+      "month": "2026-09",
+      "merged_total": 5464,
+      "closed_unmerged_total": 754,
+      "completed_total": 6218,
+      "closed_unmerged_rate_pct": 12.13,
+      "sampled_merged_n": 200,
+      "sampled_formal_n": 129,
+      "formal_share_pct": 64.5,
+      "multi_commit_all_pct": 70.5,
+      "multi_commit_formal_pct": 77.52,
+      "prereg_linked_formal_pct": 70.54,
+      "escape_mentioned_formal_pct": 55.04,
+      "median_formal_merge_min": 29.0,
+      "closed_formal_exact": 424,
+      "closed_infra_exact": 342
+    },
+    {
+      "month": "2026-10",
+      "merged_total": 8519,
+      "closed_unmerged_total": 526,
+      "completed_total": 9045,
+      "closed_unmerged_rate_pct": 5.82,
+      "sampled_merged_n": 200,
+      "sampled_formal_n": 83,
+      "formal_share_pct": 41.5,
+      "multi_commit_all_pct": 50.0,
+      "multi_commit_formal_pct": 81.93,
+      "prereg_linked_formal_pct": 74.7,
+      "escape_mentioned_formal_pct": 54.22,
+      "median_formal_merge_min": 43.1,
+      "closed_formal_exact": 341,
+      "closed_infra_exact": 185
+    },
+    {
+      "month": "2026-11",
+      "merged_total": 5822,
+      "closed_unmerged_total": 531,
+      "completed_total": 6353,
+      "closed_unmerged_rate_pct": 8.36,
+      "sampled_merged_n": 200,
+      "sampled_formal_n": 189,
+      "formal_share_pct": 94.5,
+      "multi_commit_all_pct": 35.0,
+      "multi_commit_formal_pct": 35.98,
+      "prereg_linked_formal_pct": 71.96,
+      "escape_mentioned_formal_pct": 29.1,
+      "median_formal_merge_min": 31.0,
+      "closed_formal_exact": 398,
+      "closed_infra_exact": 129
+    }
+  ],
+  "local_lean_reuse_audit": {
+    "pinned_commit": "b4833c0bc67f57297eccb989ba162b2eef08236b",
+    "total_lean_modules_d5_library": 20674,
+    "modules_with_sorry_token": 1,
+    "modules_importing_internal_module": 16126,
+    "modules_with_direct_declaration_reference": 14528,
+    "internal_module_import_edges": 30128,
+    "declaration_referenced_import_edges": 25887,
+    "declaration_reference_edge_ratio_pct": 85.92,
+    "modules_imported_by_at_least_one_other": 13974,
+    "modules_declaration_referenced_by_at_least_one_other": 12527,
+    "modules_declaration_referenced_by_2plus": 4780,
+    "modules_declaration_referenced_by_5plus_hubs": 851,
+    "top_declaration_reused_hubs": [
+      {
+        "module": "D5.S3.StatisticalMechanics.Potts.StripDefects.DefectTransfer",
+        "import_dependents": 215,
+        "declaration_referenced_dependents": 211
+      },
+      {
+        "module": "D5.S3.Quantum.Analysis.RefinedBMV.ZeroCenter.RectangleCover",
+        "import_dependents": 134,
+        "declaration_referenced_dependents": 134
+      },
+      {
+        "module": "D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233177Canonical",
+        "import_dependents": 131,
+        "declaration_referenced_dependents": 130
+      },
+      {
+        "module": "D5.S3.Quantum.Information.PartialTraceMutualInformation",
+        "import_dependents": 103,
+        "declaration_referenced_dependents": 98
+      },
+      {
+        "module": "D5.S3.Weil.ZetaLinear.RankTrace",
+        "import_dependents": 77,
+        "declaration_referenced_dependents": 74
+      },
+      {
+        "module": "D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229584StripData",
+        "import_dependents": 70,
+        "declaration_referenced_dependents": 70
+      },
+      {
+        "module": "D5.S3.StatisticalMechanics.Potts.KingDefects.TwoDefectStrips.Width6.Data",
+        "import_dependents": 75,
+        "declaration_referenced_dependents": 65
+      },
+      {
+        "module": "D5.S3.Quantum.Foundation.FiniteKrausChannel",
+        "import_dependents": 65,
+        "declaration_referenced_dependents": 64
+      },
+      {
+        "module": "D5.S3.ConceptDynamics.ConceptJoinUniversal",
+        "import_dependents": 60,
+        "declaration_referenced_dependents": 59
+      },
+      {
+        "module": "D5.S3.Quantum.Foundation.FiniteTraceDistance",
+        "import_dependents": 50,
+        "declaration_referenced_dependents": 49
+      },
+      {
+        "module": "D5.S3.Quantum.Foundation.FiniteStateChannel",
+        "import_dependents": 52,
+        "declaration_referenced_dependents": 49
+      },
+      {
+        "module": "D5.S3.Quantum.Entanglement.AbsolutePPT.SchmidtStar.SixRowMiddlePolynomial",
+        "import_dependents": 49,
+        "declaration_referenced_dependents": 48
+      }
+    ]
+  }
+}

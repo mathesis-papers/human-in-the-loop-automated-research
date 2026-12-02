@@ -1,0 +1,3 @@
+Proposition (Residue sum of a unit subgroup containing -1). Let m >= 3 be an odd integer, and let H <= (Z/mZ)^* be a subgroup containing -1 mod m. Let S_m(H) denote the sum of the least positive residues in {1, ..., m - 1} of the elements of H. Then S_m(H) = m * |H| / 2.
+
+Proof. Since -1 lies in H and m is odd, -1 != 1 (mod m), so |H| is even and H contains a unit a != 1 satisfying a^2 = 1 (mod m). For any odd integer m >= 3, every unit a in (Z/mZ)^* satisfying a^2 = 1 (mod m) and a != 1 (mod m) must satisfy a = -1 (mod m), so multiplication by any non-identity involution pairs every residue x in H with m - x. Grouping the |H|/2 disjoint pairs {x, m - x} yields S_m(H) = m * |H| / 2.

@@ -1,0 +1,3 @@
+Proposition (Ordinary generating function for Class 152 partial central-binomial sums). For every integer n >= 1, define a_n = 1 + sum_{j=1}^{n-1} binomial(2j, j). Then for |z| < 1/4, the ordinary generating function A(z) = sum_{n=1}^{infty} a_n z^n equals z / ((1 - z) * sqrt(1 - 4z)).
+
+Proof. Since binomial(0, 0) = 1, we have a_n = sum_{j=0}^{n-1} binomial(2j, j). Using the classical power series sum_{j=0}^{infty} binomial(2j, j) z^j = (1 - 4z)^(-1/2) for |z| < 1/4, multiplying by 1/(1 - z) forms the partial sums sum_{j=0}^{m} binomial(2j, j) as the coefficient of z^m, and multiplying by z shifts the index from m = n - 1 to n, giving A(z) = z / ((1 - z) sqrt(1 - 4z)).

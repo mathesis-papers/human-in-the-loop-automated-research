@@ -1,0 +1,398 @@
+TITLE: Exact zero forcing numbers of the generalized Petersen graphs P(n, 3) and P(n, 4)
+
+## Abstract
+
+Let \(P(n,k)\) denote the generalized Petersen graph with outer edges \(u_i u_{i+1}\), spokes \(u_i v_i\), and inner edges \(v_i v_{i+k}\), with indices taken modulo \(n\). We prove the uniform bound
+\[
+Z(P(n,k))\le \min\{n,2k+2\}
+\]
+by an explicit forcing construction. We also establish
+\[
+Z(P(3k,k))\le 2k+1,
+\qquad
+Z(P(4k,k))\le 2k+1
+\]
+for every \(k\ge2\). Exact calculations give
+\[
+Z(P(7,3))=6,\qquad
+Z(P(8,3))=6,\qquad
+Z(P(9,4))=6.
+\]
+The lower bounds use two self-contained methods: a matrix-kernel argument and a neighborhood-counting argument for cubic graphs of girth at least six. An additional construction proves \(Z(P(9,3))\le6\). Consequently, any stabilization at the respective upper bounds \(8\) and \(10\) could begin no earlier than \(n=13\) and \(n=17\). These necessary conditions do not establish stabilization or its sharp threshold.
+
+## 1. Introduction and Definitions
+
+For integers \(n\ge3\) and \(1\le k<n/2\), the generalized Petersen graph \(P(n,k)\) has vertex set
+\[
+\{u_i,v_i:i\in\mathbb Z/n\mathbb Z\}
+\]
+and edge set
+\[
+\{u_i u_{i+1},\,u_i v_i,\,v_i v_{i+k}:i\in\mathbb Z/n\mathbb Z\}.
+\]
+The restriction \(k<n/2\) ensures that the two inner neighbors of each \(v_i\) are distinct. Thus every vertex has degree three.
+
+Under standard zero forcing, some vertices are initially blue and the others white. A blue vertex with exactly one white neighbor can force that neighbor blue. A set \(B\) is a zero-forcing set if a sequence of such forces colors every vertex blue. The zero-forcing number \(Z(G)\) is the minimum size of a zero-forcing set.
+
+The central question is whether the upper bounds
+\[
+Z(P(n,3))\le8,\qquad Z(P(n,4))\le10
+\]
+eventually become equalities, and, if so, precisely where this happens and what occurs at every smaller admissible parameter.
+
+An upper-bound construction alone cannot answer this question. In particular, a bounded integer-valued sequence need not stabilize. Moreover, isolated values below the general upper bound can occur after earlier values have reached it. Exact stabilization therefore requires a lower bound valid for every sufficiently large parameter, together with a separate treatment of all preceding parameters.
+
+The arguments below establish several components of that program. The first is a forcing construction that works uniformly in \(n\) and \(k\). The second identifies two families where one fewer initial vertex suffices. The third proves exact values in three small cases.
+
+Two elementary tools will be useful. For a vertex set \(X\), write
+\[
+N[X]=X\cup\{w:w\text{ is adjacent to some }x\in X\}
+\]
+for its closed neighborhood. The girth of a graph is the length of its shortest cycle.
+
+A matrix will be said to have the off-diagonal pattern of a graph \(G\) if, for distinct vertices \(a,b\), its entry in position \((a,b)\) is nonzero exactly when \(a\) and \(b\) are adjacent. Symmetry is not required in the matrix argument used here.
+
+## 2. Main Theorems
+
+**Theorem 2.1.** For every admissible pair \((n,k)\),
+\[
+Z(P(n,k))\le \min\{n,2k+2\}.
+\]
+
+**Theorem 2.2.** For every integer \(k\ge2\),
+\[
+Z(P(3k,k))\le2k+1,
+\qquad
+Z(P(4k,k))\le2k+1.
+\]
+
+**Theorem 2.3.** The following exact values hold:
+\[
+\boxed{Z(P(7,3))=6},
+\qquad
+\boxed{Z(P(8,3))=6},
+\qquad
+\boxed{Z(P(9,4))=6}.
+\]
+
+**Theorem 2.4.**
+\[
+Z(P(9,3))\le6.
+\]
+
+In particular, Theorems 2.1 and 2.2 imply
+\[
+Z(P(n,3))\le8,\qquad Z(P(12,3))\le7,
+\]
+and
+\[
+Z(P(n,4))\le10,\qquad Z(P(16,4))\le9.
+\]
+
+These are upper bounds. They do not assert that the corresponding eventual values are \(8\) and \(10\).
+
+## 3. Complete Proofs
+
+### 3.1. Propagation from consecutive pairs
+
+We first record the mechanism behind the upper bounds.
+
+**Lemma 3.1.** Suppose that both \(u_i\) and \(v_i\) are blue for every integer \(i\) with
+\[
+0\le i\le t,
+\qquad 2k-1\le t\le n-2.
+\]
+Then the coloring can be extended so that both \(u_{t+1}\) and \(v_{t+1}\) are blue.
+
+**Proof.** If \(v_{t+1}\) is white, consider \(v_{t+1-k}\). Its neighbors are
+\[
+u_{t+1-k},\qquad v_{t+1-2k},\qquad v_{t+1}.
+\]
+The first two are blue, since
+\[
+0\le t+1-2k\le t+1-k\le t.
+\]
+Therefore
+\[
+v_{t+1-k}\longrightarrow v_{t+1}
+\]
+is a valid force.
+
+If \(u_{t+1}\) is white, the vertex \(u_t\) has blue neighbors \(u_{t-1}\) and \(v_t\), so
+\[
+u_t\longrightarrow u_{t+1}
+\]
+is valid. This proves the claim. \(\square\)
+
+**Proof of Theorem 2.1.** Coloring every outer vertex blue gives a zero-forcing set of size \(n\): each \(u_i\) then forces \(v_i\).
+
+For the other bound, it suffices to consider \(n\ge2k+2\). Take
+\[
+B=\{u_0,u_1,\ldots,u_{2k-1}\}\cup\{v_0,v_{2k-1}\}.
+\]
+This set has \(2k+2\) vertices.
+
+For each \(1\le i\le2k-2\), both outer neighbors of \(u_i\) are blue, so \(u_i\) forces \(v_i\). Thus both vertices at each index \(0,\ldots,2k-1\) are blue. Repeated application of Lemma 3.1 colors all remaining vertices.
+
+When \(n=2k+1\), the bound by \(n\) already gives the stated minimum. \(\square\)
+
+### 3.2. Smaller sets when \(n=3k\) or \(n=4k\)
+
+**Proof of Theorem 2.2.** In both cases take
+\[
+B=\{u_0,u_1,\ldots,u_{2k-1}\}\cup\{v_0\},
+\]
+which has \(2k+1\) vertices.
+
+Initially, the vertices \(u_1,\ldots,u_{2k-2}\) force their respective inner neighbors. Consequently,
+\[
+v_0,v_1,\ldots,v_{2k-2}
+\]
+are blue. Since \(k\ge2\), this includes \(v_k\).
+
+Suppose first that \(n=3k\). The inner vertices \(v_0,v_k,v_{2k}\) form a triangle. Hence
+\[
+v_0\longrightarrow v_{2k},
+\qquad
+v_{2k}\longrightarrow u_{2k}.
+\]
+Now both outer neighbors of \(u_{2k-1}\) are blue, so
+\[
+u_{2k-1}\longrightarrow v_{2k-1}.
+\]
+Both vertices at every index from \(0\) through \(2k\) are therefore blue. Lemma 3.1 finishes the process.
+
+Suppose next that \(n=4k\). The inner vertices at indices \(0,k,2k,3k\) form a cycle of length four. The forces
+\[
+v_0\longrightarrow v_{3k},
+\qquad
+v_k\longrightarrow v_{2k},
+\qquad
+v_{2k}\longrightarrow u_{2k}
+\]
+are valid in that order. Again,
+\[
+u_{2k-1}\longrightarrow v_{2k-1}
+\]
+produces a consecutive block of blue pairs, and Lemma 3.1 completes the forcing. \(\square\)
+
+### 3.3. A matrix lower bound
+
+**Lemma 3.2.** Let \(M\) be a real matrix with the off-diagonal pattern of a graph \(G\). Then
+\[
+Z(G)\ge\dim\ker M.
+\]
+
+**Proof.** Let \(B\) be a zero-forcing set. Consider the coordinate restriction map
+\[
+\ker M\longrightarrow\mathbb R^B.
+\]
+We show that it is injective.
+
+Suppose \(x\in\ker M\) vanishes on \(B\). Follow a successful forcing sequence. Whenever a blue vertex \(a\) forces its unique white neighbor \(b\), all coordinates at blue vertices have already been shown to vanish. The equation in row \(a\) of \(Mx=0\) therefore reduces to
+\[
+M_{ab}x_b=0.
+\]
+Since \(M_{ab}\ne0\), it follows that \(x_b=0\).
+
+Induction along the forcing sequence gives \(x=0\). Thus the restriction map is injective, and
+\[
+\dim\ker M\le |B|.
+\]
+Minimizing over \(B\) proves the lemma. \(\square\)
+
+We apply this lemma to two auxiliary graphs with inner step two.
+
+**Lemma 3.3.**
+\[
+Z(P(7,2))=6,\qquad Z(P(9,2))=6.
+\]
+
+**Proof.** Theorem 2.1 gives both upper bounds.
+
+Let \(S\) be the cyclic shift matrix of the relevant order, and put
+\[
+C=S+S^{-1},\qquad D=S^2+S^{-2}.
+\]
+
+For order seven, consider
+\[
+M_7=
+\begin{pmatrix}
+C+I&I\\
+-I&D
+\end{pmatrix}.
+\]
+This has the off-diagonal pattern of \(P(7,2)\). A vector \((x,y)\) belongs to its kernel precisely when
+\[
+y=-(C+I)x,\qquad [I+D(C+I)]x=0.
+\]
+Direct multiplication gives
+\[
+I+D(C+I)
+=
+I+S+S^{-1}+S^2+S^{-2}+S^3+S^{-3}.
+\]
+Modulo seven, these seven shifts exhaust every residue exactly once. Therefore this matrix is the all-ones matrix \(J_7\), whose kernel has dimension six. Since \(y\) is uniquely determined by \(x\),
+\[
+\dim\ker M_7=6.
+\]
+Lemma 3.2 proves the first lower bound.
+
+For order nine, use
+\[
+M_9=
+\begin{pmatrix}
+C&I\\
+-I&D-I
+\end{pmatrix}.
+\]
+Its kernel is determined by
+\[
+y=-Cx,\qquad [I+(D-I)C]x=0.
+\]
+Here
+\[
+I+(D-I)C=I+S^3+S^{-3}.
+\]
+After grouping indices by their residue modulo three, this matrix consists of three diagonal blocks, each equal to \(J_3\). It has rank three and nullity six. Thus
+\[
+\dim\ker M_9=6,
+\]
+and Lemma 3.2 supplies the second lower bound. \(\square\)
+
+### 3.4. Interchanging the outer and inner layers
+
+**Lemma 3.4.** If
+\[
+k\ell\equiv\pm1\pmod n,
+\qquad 1\le\ell<n/2,
+\]
+then
+\[
+P(n,k)\cong P(n,\ell).
+\]
+
+**Proof.** Write the target vertices as \(u'_j,v'_j\). Define
+\[
+u_i\mapsto v'_{\ell i},
+\qquad
+v_i\mapsto u'_{\ell i}.
+\]
+Multiplication by \(\ell\) permutes the residues modulo \(n\), so this is a bijection. An outer edge maps to an inner edge of step \(\ell\), a spoke maps to a spoke, and an inner edge of step \(k\) maps to an outer edge because \(\ell k\equiv\pm1\pmod n\). \(\square\)
+
+Since
+\[
+3\cdot2\equiv-1\pmod7,
+\qquad
+4\cdot2\equiv-1\pmod9,
+\]
+Lemmas 3.3 and 3.4 prove
+\[
+Z(P(7,3))=6,\qquad Z(P(9,4))=6.
+\]
+
+### 3.5. A lower bound from girth
+
+**Lemma 3.5.** If \(G\) is cubic and has girth at least six, then every four-vertex set \(X\) satisfies
+\[
+|N[X]|\ge10.
+\]
+
+**Proof.** The graph induced by \(X\) is a forest. Let it have \(e\) edges, and put
+\[
+t=|N[X]\setminus X|.
+\]
+There are \(12-2e\) edges from \(X\) to its complement.
+
+If \(e=3\), the induced forest is a tree. An outside vertex adjacent to two vertices of \(X\) would create a cycle of length at most five. Thus the six outgoing edges have distinct outside endpoints, giving \(t=6\).
+
+If \(e=2\), the components have sizes \(3,1\) or \(2,2\). An outside vertex cannot meet a component twice. Moreover, at most two outside vertices can meet both components. For sizes \(3,1\), three such vertices would connect the singleton to all three vertices of the path, producing a cycle of length at most five. For sizes \(2,2\), three connections would similarly produce a cycle of length at most five. The eight outgoing edges therefore have at least six distinct endpoints.
+
+If \(e=1\), there are ten outgoing edges. Any pair of vertices in \(X\) has at most one common outside neighbor, and the endpoints of the internal edge have none. If an outside vertex has \(d\) neighbors in \(X\), it accounts for \(\binom d2\) such pairs. Consequently,
+\[
+\sum\binom d2\le5.
+\]
+Since \(\binom d2\ge d-1\) for \(d\ge1\), this implies \(10-t\le5\), so \(t\ge5\). Equality would require five outside vertices, each meeting exactly two vertices of \(X\), realizing all five permitted pairs. The endpoints of the internal edge would then share an isolated vertex through two outside vertices, creating a five-cycle. Hence \(t\ge6\).
+
+Finally, if \(e=0\), the same pair count gives
+\[
+12-t\le\sum\binom d2\le6,
+\]
+and again \(t\ge6\). Therefore \(|N[X]|=4+t\ge10\). \(\square\)
+
+**Lemma 3.6.** A cubic graph of girth at least six and order at least ten has zero-forcing number at least six.
+
+**Proof.** Suppose a zero-forcing set has size \(q\le5\). There are at least four forces. Let \(X\) consist of the vertices performing the first four forces. These vertices are distinct, because a vertex has no white neighbors after performing a force.
+
+Every vertex of \(N[X]\) is blue after the fourth force. Thus
+\[
+|N[X]|\le q+4\le9,
+\]
+contradicting Lemma 3.5. \(\square\)
+
+The graph \(P(8,3)\) is bipartite: assign \(u_i\) the parity of \(i\), and \(v_i\) the opposite parity. It has no four-cycle. A four-cycle with two spokes would require an outer step \(\pm1\) to equal an inner step \(\pm3\) modulo eight, which is impossible; neither layer itself contains a four-cycle. Thus its girth is at least six.
+
+Lemma 3.6 gives \(Z(P(8,3))\ge6\). For the reverse inequality, take
+\[
+B=\{u_0,u_1,u_2,u_3,v_0,v_3\}.
+\]
+A forcing sequence is
+\[
+u_1\to v_1,\quad u_2\to v_2,\quad
+u_0\to u_7,\quad u_3\to u_4,
+\]
+\[
+v_0\to v_5,\quad v_3\to v_6,\quad
+v_5\to u_5,\quad v_6\to u_6,
+\]
+\[
+u_4\to v_4,\quad u_7\to v_7.
+\]
+This proves the remaining assertion of Theorem 2.3.
+
+### 3.6. A six-vertex set for \(P(9,3)\)
+
+**Proof of Theorem 2.4.** Take
+\[
+B=\{v_0,v_3,u_0,u_1,u_2,u_5\}.
+\]
+The inner triangle at indices \(0,3,6\) permits
+\[
+v_0\to v_6,\qquad v_3\to u_3,\qquad v_6\to u_6.
+\]
+Next,
+\[
+u_0\to u_8,\qquad u_3\to u_4,\qquad u_6\to u_7.
+\]
+Every outer vertex is now blue, so each remaining white inner vertex is forced by its outer neighbor. \(\square\)
+
+## 4. Explicit Examples, Boundary Cases, and Discussion
+
+The proved values and additional upper bounds include:
+
+| Graph | Conclusion |
+|---|---:|
+| \(P(7,3)\) | \(Z=6\) |
+| \(P(8,3)\) | \(Z=6\) |
+| \(P(9,3)\) | \(Z\le6\) |
+| \(P(12,3)\) | \(Z\le7\) |
+| \(P(9,4)\) | \(Z=6\) |
+| \(P(12,4)\) | \(Z\le9\) |
+| \(P(16,4)\) | \(Z\le9\) |
+
+The smallest admissible parameters in the two requested families are covered exactly: \(n=7\) for inner step three and \(n=9\) for inner step four. Their common value six follows from explicit layer-interchanging isomorphisms and matching matrix lower bounds.
+
+The cases \(n=3k\) and \(n=4k\) illustrate why exceptional parameters require care. Short inner cycles allow the missing endpoint of an initially blue outer interval to be recovered with one fewer initial vertex than the uniform construction uses.
+
+In particular, if \(Z(P(n,3))\) eventually equals eight, then its sharp stabilization threshold must satisfy
+\[
+n_0\ge13,
+\]
+because \(Z(P(12,3))\le7\). Likewise, if \(Z(P(n,4))\) eventually equals ten, then
+\[
+n_1\ge17,
+\]
+because \(Z(P(16,4))\le9\).
+
+Neither conditional inequality proves that the proposed eventual value occurs. The unresolved requirements are lower bounds establishing eventual equality, sharp thresholds, and exact values at every preceding parameter. Thus the two full determinations requested in the research problem remain unproved by this manuscript.

@@ -1,0 +1,1096 @@
+Maximal input entropy for binary two-deletion and two-insertion
+channels
+Haobo Ma1∗
+
+Wenlin Zhang1,2†
+
+arXiv:2611.01064v1 [cs.IT] 31 Oct 2026
+
+31 October 2026
+
+1 ChronoAI Pte Ltd, Singapore
+
+2 National University of Singapore, Singapore
+
+Abstract
+Under uniform transmission, we determine the received binary words that maximize input
+entropy for two-deletion and two-insertion channels. For two deletions the maximizers are
+exactly the two alternating words at every positive received length. For two insertions the same
+conclusion holds from received length five onward; we give all smaller cases and exact maximal
+values. The proof combines an embedding-count identity organized by runs with strict convexity
+estimates, and a grouping of two-position deletion masks. For every insertion radius we give
+the complete positive embedding histogram of an alternating received word. We also determine
+its three-deletion histogram for every length, and certify all three-deletion maximizers through
+received length twelve and all three-insertion maximizers through length eighteen by exact integer
+comparison. These computations give precise three-error conjectures with their small-length
+exceptions.
+
+Keywords: binary words; subsequence embeddings; deletion channel; insertion channel; conditional
+entropy.
+Mathematics Subject Classification (2020): 68R15, 94A17, 05A05.
+
+1
+
+Introduction
+
+We determine which received binary words maximize the posterior input entropy for exactly two
+deletions or exactly two insertions. The posterior uncertainty depends on subsequence embedding
+multiplicities. Even with a uniform input distribution, the posterior is generally far from uniform:
+different index sets can produce the same word. Extremizing this conditional entropy therefore
+requires the full distribution of these multiplicities.
+The posterior-entropy problem was investigated by Atashpendar, Roscoe and Ryan [3], who
+observed constant and alternating extremizers in their study of information leakage. Atashpendar
+et al. [1] subsequently studied the posterior distribution by clustering supersequences and using
+run lengths, and describe the conjecture that constant words minimize the entropy and alternating
+words maximize it. The related asymptotic work [2] proves entropy minimization when the received
+length is fixed and the transmitted length tends to infinity. Following their ITW paper [6], Singhvi,
+Sabary, Bar-Lev and Yaakobi [7] give embedding formulas for both channels, settle the one-error
+∗
+†
+
+ORCID: 0009-0008-4944-977X.
+Corresponding author: e1327962@u.nus.edu. ORCID: 0009-0005-2414-7968.
+
+1
+
+extrema, and determine the two-deletion minimum and the general insertion minimum. In the latest
+arXiv version, Section VII-A, first unnumbered bullet, they state:
+“Maximal Input Entropy for k = 2. While we provide a complete characterization
+of the sequences that minimize input entropy, the precise identification of the sequences
+that maximize input entropy for the 2-deletion and 2-insertion channels is still unresolved.
+Determining these sequences and the associated maximal entropy values remains an
+important open direction.”
+This is arXiv:2407.10026v2, p. 16, of the work published as [7]. Their next bullet asks for extensions
+to higher radii.
+We answer the two-error question completely. Alternating received words uniquely maximize
+the two-deletion input entropy. For two insertions they uniquely maximize it from length five
+onward, with an exceptional maximizing pair at length four. The deletion proof rearranges the run
+and alternating-segment enumeration of [7, Theorem 3] into a form suited to a strict lower bound
+for the entropy correction. We give a self-contained derivation by adding the first symbol. For
+insertion, grouping masks gives a lower bound sufficient for a comparison even without classifying
+every possible coincidence between subsequences.
+Embedding histograms also arise in the enumeration of words with a prescribed number of
+occurrences of a fixed subsequence. Menon and Singh [5] obtain host-word counts for multiplicities
+one through four; their formulas recover four rows of our three-deletion histogram. Bruda [4] proves
+eventual polynomial enumeration for a fixed nonconstant pattern and fixed positive occurrence
+count, and gives a run-based embedding bound sharp when both words are alternating.
+For higher radii we establish complete alternating-word histograms. The positive embedding
+histogram of an alternating received word has a binomial expression at every insertion radius. At
+radius three we also enumerate its supersequence multiplicities in closed form. Exact exhaustive
+comparisons support alternating maximizers for three deletions at all lengths checked, and for three
+insertions from length seven onward. The all-length optimality assertions at radius three remain
+conjectures.
+Throughout the paper, n is the received length. Thus the transmitted length is n + k for k
+deletions and n − k for k insertions. In [7], n instead denotes transmitted length. All logarithms
+below have base two.
+
+2
+
+Embedding multiplicities and the main theorem
+
+For finite binary words u and v, let e(u, v) be the number of increasing index sets of v whose selected
+symbols form u. Set e(∅, v) = 1. Let An = 0101 · · · be the alternating word of length n, and write
+y for bitwise complementation. Define
+f (t) = t log t
+
+(t > 0),
+
+f (0) = 0,
+
+and
+!
+
+ΦD,k (y) =
+
+X
+
+k
+
+f (e(y, x)),
+
+ZD,k = 2
+
+x∈{0,1}n+k
+
+n+k
+,
+k
+
+(1)
+
+!
+
+ΦI,k (y) =
+
+X
+
+f (e(x, y)),
+
+ZI,k =
+
+x∈{0,1}n−k
+
+2
+
+n
+.
+k
+
+(2)
+
+For insertion we assume n ≥ k. The channel chooses an error-position set uniformly, and insertion
+symbols are independent uniform bits. Uniform transmission means that every input word of the
+prescribed length has the same prior probability.
+Lemma 2.1. The posterior probabilities of input words, given y, are e(y, x)/ZD,k and e(x, y)/ZI,k ,
+respectively. Consequently
+HD,k (y) = log ZD,k −
+
+ΦD,k (y)
+,
+ZD,k
+
+HI,k (y) = log ZI,k −
+
+ΦI,k (y)
+.
+ZI,k
+
+(3)
+
+Proof. For deletion,
+each embedding of y in x specifies the retained positions, so the likelihood
+
+is e(y, x)/ n+k
+.
+Sum
+e(y, x) over x by choosing the k extra positions and their bits; this gives
+k
+ZD,k . The uniform prior and Bayes’ rule give the first posterior. For insertion, each embedding
+
+of x in y specifies the inserted positions and theirrequired bits. The likelihood is e(x, y)/(2k nk ).
+Summing the embedding counts over x counts all nk deletion masks on y, giving the second posterior.
+Substitute these posteriors into Shannon entropy.
+These are the binary specializations of [7, Lemmas 2 and 3].
+Theorem 2.2. For every n ≥ 1,
+arg max HD,2 (y) = {An , An },
+y∈{0,1}n
+
+n+2
+max HD,2 (y) = log 4
+y
+2
+
+!!
+
+4n2 + 3n log 3 + (n + 1) log(n + 1)
+−
+.
+
+4 n+2
+2
+
+(4)
+
+For every n ≥ 5,
+arg max HI,2 (y) = {An , An },
+y∈{0,1}n
+
+(5)
+
+!
+
+n
+(n − 1) log(n − 1)
+−
+max HI,2 (y) = log
+.
+n
+y
+2
+2
+
+At received length two every word maximizes, with value zero; at length three exactly the six
+nonconstant words maximize; at length four exactly 0110 and 1001 maximize.
+The maximal insertion entropies at received lengths three and four are, respectively, log 3 − 2/3
+and log 6 − 2/3, as computed in Section 4.2.
+
+3
+
+The two-deletion comparison
+
+3.1
+
+A run identity
+
+Write the positive run lengths of y as r1 , . . . , rR . List those at least two, in their original order, as
+P
+u1 , . . . , uq . Put U = j uj , and let s0 , . . . , sq count the singleton runs before, between and after
+these runs. If q > 0, define
+w0 = u1 + s0 + 1,
+
+wq = uq + sq + 1,
+
+wj = uj + uj+1 + sj + 1
+
+(1 ≤ j < q).
+
+Also put
+Bn = f (3) + 4n,
+
+hn (r) = f
+
+3
+
+r+2
+2
+
+!!
+
++ (2n − r)f (r + 1).
+
+(6)
+
+Lemma 3.1. For q > 0,
+ΦD,2 (y) = (n − U )Bn +
+
+q
+X
+
+hn (uj ) +
+
+j=1
+
+q
+X
+
+f (wj ).
+
+(7)
+
+j=0
+
+For q = 0 the value is nBn + f (n + 1).
+Proof. We derive the identity through an exact first-symbol recurrence. Fix a tail run list T =
+(t1 , . . . , tℓ ) of total length s. Let L(T ) be the number of its initial singleton runs plus the length of
+its first nonsingleton run; set L(T ) = s if all runs are singleton, including L(∅) = 0. Let D(r, T )
+denote ΦD,2 for a word with first run of length r followed by T ; at r = 0 the first run is removed.
+Complementation makes the choice of first bit immaterial. We claim
+r+3
+2
+
+D(r + 1, T ) − D(r, T ) = f
+
+!!
+
+−f
+
+r+2
+2
+
+!!
+
++ (r + 2 + 2s)f (r + 2) − (r + 1 + 2s)f (r + 1)
++2
+
+ℓ
+X
+
+f (ti + 1) + f (r + 2 + L(T )) − f (r + 1 + L(T ))
+
+(8)
+
+i=1
+
+for every integer r ≥ 0.
+Write runWord(c, T ) for the binary word with first bit c and successive run lengths T , taking
+the empty word when T = ∅. To see the recurrence, let w = br+1 runWord(b̄, T ) and let v be w
+with its first symbol removed. For words z of length |w| + 1, put a = e(w, z) and d = e(v, z). Those
+with a > 0 have the following joint counts:
+a
+
+d
+
+r+2
+ti + 1
+1
+1
+
+r+2
+
+number of distinct words z
+2
+
+(r + 1)(ti + 1)
+r+1
+r + 1 + L(T )
+
+1
+1 for each tail run i
+r+1+s−ℓ
+1
+
+For completeness, every one-symbol supersequence is obtained either by extending a run (the first
+two rows), or by inserting the other symbol inside a run or at an end. The latter placements yield
+|w| + 2 − (ℓ + 1) = r + s + 2 − ℓ distinct words with a = 1. In all but one of them, deleting the
+leading b leaves r + 1 embeddings of v. The exceptional word is br b̄b runWord(b̄, T ), obtained by
+inserting b̄ immediately before the final b of the first run. In this word, the position omitted before
+the tail can move successively through its initial singleton runs and into its first nonsingleton run,
+giving L(T ) additional embeddings. This also describes the empty-tail case, where the last two rows
+happen to have equal weights. Thus the table covers every distinct one-symbol supersequence once.
+Separating the leading bit of a two-symbol supersequence gives
+e(w, bz) = a + d,
+
+e(w, b̄z) = a.
+
+Hence D(r + 1, T ) − D(r, T ) = z {f (a + d) − f (d) + f (a)}. Terms with a = 0 vanish. The sum of
+P
+f (a) is f (r + 2) + i f (ti + 1). Substitution of the table and f (ab) = af (b) + bf (a) gives (8).
+Now let F denote the proposed right side of (7), with the stated all-singleton convention and
+F (∅) = 0. We verify the same increment. For r ≥ 2, the singleton contribution changes by four per
+singleton tail run; each nonsingleton tail run contributes 2f (ti + 1). The first-run term changes by
+P
+
+f
+
+r+3
+2
+
+!!
+
+−f
+
+r+2
+2
+
+!!
+
++ (r + 1 + 2s)f (r + 2) − (r + 2s)f (r + 1).
+4
+
+The two affected weights in (6) contribute
+f (r + 2) − f (r + 1) + f (r + 2 + L(T )) − f (r + 1 + L(T )),
+which gives (8). At r = 0, adding a singleton contributes Bs+1 , four per singleton tail run, 2f (ti + 1)
+per nonsingleton tail run, and f (L(T ) + 2) − f (L(T ) + 1). At r = 1, turning the first singleton into
+a run of length two contributes, apart from the tail increments,
+f (6) + 2(s + 1)f (3) − 4(s + 1) + f (L(T ) + 3) − f (L(T ) + 2).
+These are exactly the r = 0 and r = 1 instances of (8). Induction on word length, starting from the
+empty word, proves the identity.
+
+3.2
+
+Strict minimization of the correction
+
+Put a = log 3. The exact inequalities 23 < 32 and 33 < 25 give
+3
+5
+<a< .
+2
+3
+
+(9)
+
+Let cn = (6a − 8)n + 6 − 6a. We first show
+hn (r) ≥ rBn + cn
+
+(2 ≤ r ≤ n).
+
+(10)
+
+At r = 2 this is equality. For r ≥ 3, convexity gives f (r + 1) − f (r) ≥ f (3) − f (2) = 3a − 2. It also
+gives
+f (v + w) − f (v) ≥ f (w) + 2w
+(v ≥ w > 0),
+because the increment is increasing in v and its value at v = w is f (2w) − f (w) = f (w) + 2w. Apply
+this with v = r(r + 1)/2 and w = r + 1. Expanding the difference of the hn terms yields
+hn (r) − hn (r − 1) − Bn ≥ (6a − 8)n + (4 − 3a)r
+≥ (3a − 4)n > 0.
+The second inequality uses r ≤ n and 4 − 3a < 0. This proves (10) by induction.
+Suppose now y is not alternating, so q ≥ 1 and U ≥ 2q. By (6),
+q
+X
+
+wj = n + U + q + 1 ≥ S := n + 3q + 1.
+
+j=0
+
+All weights are positive, and t log(t/(q + 1)) is increasing for t ≥ q + 1. Jensen’s inequality and (10)
+give
+S
+ΦD,2 (y) ≥ nBn + qcn + S log
+.
+(11)
+q+1
+Since S > n + 1, S/(q + 1) ≥ 3, and log(q + 1) ≤ q,
+S log
+
+S
+S
+S
+= (n + 1) log
++ 3q log
+q+1
+q+1
+q+1
+> f (n + 1) − (n + 1)q + 3qa.
+
+Thus the right side of (11) exceeds nBn + f (n + 1) by at least
+
+
+q (6a − 9)n + 5 − 3a > 0,
+using (9). Lemma 3.1 gives ΦD,2 (An ) = 4n2 + 3n log 3 + f (n + 1). Therefore only An and its
+complement minimize ΦD,2 . Lemma 2.1 proves (4).
+5
+
+4
+
+The two-insertion comparison
+
+4.1
+
+Grouping two-position masks
+
+The same-run, nonadjacent-run and alternating-segment cases are enumerated in [7, Theorem 4].
+Here we group adjacent masks into components to obtain a lower bound sufficient for the strict
+extremal estimates
+below. For run lengths r1 , . . . , rR , a mask removing two positions in run i has
+ri 
+total weight 2 , and masks removing one position in each of distinct runs i, j have total weight
+ri rj . For adjacent pairs begin with edges of weights ri ri+1 . Join successive edges exactly when
+their shared run is singleton, and denote the component sums by v1 , . . . , vc . Deleting that shared
+singleton allows the removed position in the neighboring run to slide from one edge to the next, so
+every component produces a single subsequence. Since
+f (a) + f (b) ≤ f (a + b)
+
+(a, b ≥ 0),
+
+any further coincidences between the resulting subsequences can only increase their contribution.
+Consequently
+!!
+c
+X
+X
+X
+ri
+P (y) :=
+f
++
+f (ri rj ) +
+f (vℓ ) ≤ ΦI,2 (y).
+(12)
+2
+i
+i<j−1
+ℓ=1
+For an alternating word all adjacent edges belong to one component of weight n − 1. Every
+nonadjacent mask gives a different subsequence of multiplicity one: its two removed positions
+are recovered from the two resulting equal-symbol adjacencies, or from the affected endpoint.
+Equivalently the k = 2 case of Theorem 5.1 below gives the same histogram. Hence
+ΦI,2 (An ) = f (n − 1)
+Let d = n − R =
+
+(n ≥ 3).
+
+(13)
+
+i (ri − 1). We prove two complementary bounds:
+
+P
+
+P (y) ≥ 2(n − 2)d,
+
+(14)
+
+P (y) ≥ f (n − 1) + d(n − 2d − 5)
+
+if R ≥ 3.
+
+(15)
+
+For (14), first unmerge adjacent edges in (12). Since f (ab) = af (b) + bf (a), the resulting sum is
+"
+X
+
+ri
+2
+
+f
+
+i
+
+!!
+
+#
+
++ (n − ri )f (ri ) .
+
+For every integer r ≥ 1, convexity implies f (r) ≥ 2(r − 1) and
+!!
+
+f
+
+r
+2
+
+≥ 2(r − 1)(r − 2).
+
+(16)
+
+The latter is direct for r = 1, 2, 3. For r ≥ 4 apply f (t) ≥ 2(t − 1), valid for t ≥ 2, to t = r/2 and
+t = r − 1, and expand f ((r/2)(r − 1)). The resulting lower bound is 2r2 − 5r + 2 ≥ 2(r − 1)(r − 2).
+These inequalities give (14).
+For (15), the nonadjacent term satisfies
+X
+i<j−1
+
+f (ri rj ) =
+
+X
+i
+
+f (ri )
+
+X
+
+rj ≥ (R − 3)
+
+X
+i
+
+j: |i−j|≥2
+
+6
+
+f (ri ) ≥ 2d(R − 3).
+
+Also ℓ vℓ = i ri ri+1 ≥ n − 1: sum ab ≥ a + b − 1 over edges. Only an internal nonsingleton run
+separates edge components, so c ≤ d + 1. For R ≥ 3 we have d + 1 ≤ n − 1, and Jensen yields
+P
+
+P
+
+X
+
+f (vℓ ) ≥ (n − 1) log
+
+ℓ
+
+n−1
+≥ f (n − 1) − (n − 1)d.
+d+1
+
+Here the monotonicity of t log(t/c) for t ≥ c justifies replacing the total edge weight by n − 1. Drop
+the nonnegative same-run term and substitute R = n − d to obtain (15).
+
+4.2
+
+The comparison and the finite initial cases
+
+Suppose n ≥ 9 and y is not alternating. Then d ≥ 1. If 2d < n − 5, necessarily R ≥ 3, and (15) is
+strictly larger than f (n − 1). Otherwise (14) gives
+P (y) ≥ (n − 2)(n − 5) > f (n − 1).
+To verify the last inequality, log(n − 1) ≤ (n − 3)/2 for integers n ≥ 9. Indeed, t2 ≤ 2t−2 at t = 8,
+and induction follows from (1 + 1/t)2 < 2 for t ≥ 8. Finally
+(n − 2)(n − 5) −
+
+n2 − 10n + 17
+(n − 1)(n − 3)
+=
+>0
+2
+2
+
+(n ≥ 9).
+
+Together with (12) and (13), this proves the strict comparison for n ≥ 9.
+The remaining cases are finite exact comparisons. For any channel with integer embedding
+counts, minimizing the correction is equivalent to minimizing
+Y
+
+Q(y) =
+
+e e,
+
+(17)
+
+x:e>0
+
+where e = e(y, x) for deletion and e = e(x, y) for insertion.
+In fact log Q(y) = Φ(y). The following
+n
+n
+table results from enumerating the 2 words and all 2 masks on each word.
+n
+
+minimizing words
+
+min Q
+
+number
+
+2
+3
+4
+5
+6
+7
+8
+
+all words
+all nonconstant words
+0110, 1001
+A 5 , A5
+A 6 , A6
+A 7 , A7
+A 8 , A8
+
+1
+4
+16
+256
+3125
+46656
+823543
+
+4
+6
+2
+2
+2
+2
+2
+
+The exact finite algorithm and its completeness justification are in Section 6. In particular, the two
+cases n = 3, 4 have Φ = 2, 4, respectively. At n = 4 the counts for the possible length-two inputs
+00, 01, 10, 11 are (1, 2, 2, 1) for 0110, versus (1, 3, 1, 1) for 0101. The advantage is (3 log 3 − 4)/6 > 0.
+The table, the strict comparison and Lemma 2.1 finish the proof of Theorem 2.2.
+
+5
+
+Higher radii: exact alternating-word formulas
+
+We use the convention ab = 0 when b < 0 or b > a, for nonnegative integer a. A positive embedding
+histogram lists each multiplicity together with the number of distinct words attaining it. If displayed
+multiplicities coincide, their counts are added.
+
+
+7
+
+5.1
+
+All insertion radii
+
+Theorem 5.1. Let m ≥ 1, k ≥ 0, and n = m + k. The positive embedding histogram of e(x, An )
+over x ∈ {0, 1}m is
+!
+
+et =
+
+m+t
+,
+t
+
+!
+
+m+1
+,
+k − 2t
+
+Nt =
+
+0 ≤ t ≤ ⌊k/2⌋.
+
+(18)
+
+Rows with Nt = 0 are omitted. In particular,
+⌊k/2⌋
+
+X
+!
+
+n
+HI,k (An ) = log
+− t=0
+k
+
+!
+
+m+1
+f
+k − 2t
+
+m+t
+t
+
+n
+k
+
+!!
+
+.
+
+(19)
+
+When m = 0, there is one possible input, the empty word, and the entropy is zero.
+Proof. Fix x = x1 · · · xm , write b = x1 ∈ {0, 1}, and let d be the number of equal adjacent pairs in
+x. The earliest possible first embedding position in An is 1 + b. The earliest increment between
+consecutive selected positions is one if the corresponding symbols differ, and two if they agree. Thus
+the earliest last position is m + d + b.
+All other embeddings are obtained uniquely by adding an even nonnegative increment 2a0 to
+the first position and 2aj to the jth gap, 1 ≤ j < m. With t = ⌊(k − d − b)/2⌋, the requirement
+is
+Pm−1
+m+t
+≤
+t.
+a
+There
+are
+no
+embeddings
+if
+t
+<
+0;
+otherwise
+stars
+and
+bars
+gives
+embeddings.
+j=0 j
+m
+
+For each initial bit b, there are m−1
+choices
+of
+x
+with
+d
+equal
+adjacent
+pairs:
+specify
+exactly which
+d
+adjacent pairs are equal. Therefore the number of words with d + b = s is
+!
+
+m−1
+m−1
++
+s
+s−1
+
+!
+
+!
+
+=
+
+m
+.
+s
+
+The words
+producing a fixed nonnegative t have s = k − 2t or s = k − 2t − 1. Their total number is
+m+1
+,
+proving
+(18). Equation (19) follows from Lemma 2.1.
+k−2t
+As a consistency identity, summing multiplicity times count gives
+⌊k/2⌋
+
+X
+t=0
+
+!
+
+m+1
+k − 2t
+
+m+t
+t
+
+!
+
+!
+
+=
+
+m+k
+.
+k
+
+This also follows from the generating function (1 + z)m+1 (1 − z 2 )−m−1 = (1 − z)−m−1 .
+Corollary 5.2. For n ≥ 4, the three-insertion
+histogram of An has multiplicity n − 2 with count
+n−2
+n − 2, and multiplicity one with count 3 . Hence
+n
+(n − 2)2 log(n − 2)
+HI,3 (An ) = log
+−
+.
+n
+3
+3
+!
+
+(20)
+
+Proof. In (18) take m = n − 3. The rows t = 1 and t = 0 give the two stated multiplicities and
+counts.
+m+1
+For example, radius four has one word of multiplicity m+2
+words of multiplicity m + 1,
+2 ,
+2
+
+m+1
+and 4 words of multiplicity one. The formulas describe the alternating word’s entropy; optimality
+is a separate comparison problem.
+
+
+
+8
+
+
+
+5.2
+
+Three deletions
+
+For n ≥ 4, the multiplicity-one, -two, -three and -four counts below also follow from [5, Propositions
+3.2, 3.4, 3.8 and 3.11]: take the pattern An , with n singleton runs, and host length n + 3. The four
+counts specialize to 4, 3n, 2n and n + 2 n2 = n2 . We give a direct proof of the complete histogram,
+including all smaller lengths.
+Theorem 5.3. For every n ≥ 1, the positive embedding histogram of e(An , x) over x ∈ {0, 1}n+3 is
+the following table, with coincident rows combined:
+multiplicity
+
+count
+
+multiplicity
+
+count
+
+multiplicity
+
+count
+
+1
+4
+2n
+
+4
+n2
+n
+
+2
+6
+2n + 1
+
+3n
+n(n − 1)
+2
+
+3
+8
+n+1
+
+2n
+n
+3
+
+2
+
+Thus, with
+!
+
+n
+S3 (n) = 3nf (2) + 2nf (3) + n f (4) + n(n − 1)f (6) +
+f (8)
+3
+2
+
++ nf (2n) + 2f (2n + 1) + 2f (n + 1),
+we have
+n+3
+HD,3 (An ) = log 8
+3
+
+!!
+
+−
+
+S3 (n)
+.
+8 n+3
+3
+
+(21)
+
+(22)
+
+Proof. Write M = n + 3 and let R be the number of runs of x. Put d = M − R and let b be its first
+bit. An alternating subsequence uses at most one position in each run. It starts in a run of index
+congruent to 1 + b modulo two, and consecutive chosen run indices differ by an odd positive integer.
+A necessary and sufficient condition for a positive count is R ≥ n + b. Consequently d ≤ 3 − b.
+If d = 3, then R = n and only b = 0 is possible. Every run is selected, and the multiplicity is the
+product of the run lengths. Distributing the three extra symbols gives one run of length four, one of
+length three and one of length two, or three runs of length two. The multiplicities and counts are
+respectively
+!
+n
+(4, n), (6, n(n − 1)), (8,
+).
+3
+If d = 2, then R = n + 1. For b = 0 exactly the first n runs are selected; for b = 1 exactly the
+last n are selected. For either initial bit, distributing two extra symbols gives multiplicity one
+once (both extras in the excluded run), multiplicity two n times (one extra in the excluded run),
+multiplicity three n times (both extras in one selected run), and multiplicity four n2 times (extras
+in two selected runs).
+If d = 1, there is one run of length two among R = n + 2 runs. For b = 1, the selected runs
+are exactly 2, . . . , n + 1: the multiplicity is one for the two boundary choices of the doubled run
+and two for its n interior choices. For b = 0, any run-selection pattern omits exactly one adjacent
+pair among n + 1 pairs. Each boundary run is included in n patterns and each interior run in n − 1
+patterns. Doubling a boundary run therefore changes the total from n + 1 to 2n + 1, while doubling
+an interior run changes it to 2n. Their respective counts are two and n.
+Finally, d = 0 gives the two alternating words of length n + 3. Each has n + 1 embeddings of
+An , as follows either by the gap argument in Theorem 5.1, with pattern length n and radius three,
+or directly by counting the run selections. Adding the disjoint cases gives the table and (21). The
+entropy formula follows from Lemma 2.1.
+9
+
+6
+
+Exact finite results and open comparisons
+
+6.1
+
+Enumeration and certificates
+
+No numerical logarithm is needed to compare entropies. If a histogram has cj distinct words of
+Q
+embedding multiplicity j, then Q = j j jcj is an integer and Φ = log Q. At fixed received length and
+radius, normalization is constant, so integer ordering of Q gives exact entropy ordering, including
+all ties.
+For insertion, enumerate every received word y ∈ {0, 1}n and every k-position deletion mask on it.
+Count how often each resulting input x occurs, and then form its histogram. For deletion, enumerate
+every x ∈ {0, 1}n+k and every k-position deletion mask on x. For each resulting received word y,
+accumulate the frequency e(y, x) into y’s histogram. Each index set occurs exactly once in these
+loops. The former therefore computes exactly e(x, y); the latter computes exactly e(y, x), and every
+possible word is represented. This proves soundness and completeness of the finite enumeration.
+The ancillary C++ enumerator performs these mask counts using integers. A Python checker
+verifies the normalization of every histogram, computes arbitrary-precision integer products, and
+compares every candidate against the minimum. It also checks the alternating histograms against
+the formulas in Theorem 5.1 and Theorem 5.3. The saved outputs list all maximizers and their
+histograms, together with a strict runner-up whenever one exists.
+Proposition 6.1. The following finite statements hold by exhaustive exact comparison.
+1. For three deletions and 1 ≤ n ≤ 12, the maximizers are exactly An and An .
+2. For three insertions and 7 ≤ n ≤ 18, the maximizers are exactly An and An . The earlier cases
+are listed below.
+n
+3
+4
+5
+6
+7–18
+
+three-insertion maximizing received words
+
+minimum Q
+
+all words
+the six words of weight two
+01010, 01110, 10001, 10101
+011001, 100110
+An , An
+
+1
+24
+39
+220 36
+2
+(n − 2)(n−2)
+
+Proof. Apply the exhaustive algorithm above and compare (17) for every received word. The
+ancillary results contain the exact comparisons for every length, including the k = 2 initial cases
+P
+n
+used in Theorem 2.2. The three-deletion sweep covers 12
+n=1 2 = 8190 received words; the threeP18
+insertion sweep covers n=3 2n = 524280 received words. The programs use no symmetry reduction
+or floating-point filtering, so tied or exceptional words cannot be omitted by a preliminary numerical
+selection.
+For n = 6, the three-insertion histogram of 011001 has two occurrences of each multiplicity
+1, 2, 3, 4. That of A6 has four occurrences of each multiplicity 1, 4. Thus
+Q(011001) = 220 36 < 232 = Q(A6 ),
+since 36 < 212 . Its entropy advantage is exactly (12 − 6 log 3)/20 > 0. This is a concrete obstruction
+to extending the two-insertion maximizing statement without adjusting the initial lengths.
+
+10
+
+6.2
+
+Three-error conjectures
+
+Conjecture 6.2. For every n ≥ 1, the only maximizers of HD,3 are An and An . For every n ≥ 7,
+the only maximizers of HI,3 are An and An .
+The first part is the radius-three instance of the alternating-maximizer question discussed in [1, 7].
+The second part incorporates the exact exceptions above. If these conjectures hold, their maximal
+values are (22) and (20), respectively. Theorems 5.1 and 5.3 establish those alternating-word values
+at every length, independently of optimality. The remaining step is a strict comparison for arbitrary
+nonalternating words. The two-error proof suggests organizing this comparison by run excess and
+coincidences between masks, but at radius three these coincidences involve more than adjacent pairs.
+
+Acknowledgement
+We thank Shubhransh Singhvi for his interest in a full account of the two-error techniques and for
+encouraging investigation of higher radii.
+
+Data and code availability
+The enumeration code, exact outputs, reproduction instructions and Lean companion are supplied as
+arXiv ancillary files. The maximizer characterizations and maximal-value formulas in Theorem 2.2
+are formalized in the corresponding Lean source. The higher-radius results and computations have
+the proofs and finite scope stated above.
+
+Funding
+This research received no specific funding.
+
+Competing interests
+The authors declare no competing interests.
+
+Use of AI tools
+Haobo Ma and Wenlin Zhang used AI tools, namely ChatGPT Pro (GPT-6 Pro), Codex (gpt-6.1-sol)
+and Claude Opus 5.5 (via Claude Code), for literature search, computation and double-checking,
+including formal verification in Lean of Theorem 2.2. All proofs can be checked by hand, and the
+computations can be reproduced from the ancillary files. H. Ma and W. Zhang take full responsibility
+for their contributions.
+
+References
+[1] Arash Atashpendar, Marc Beunardeau, Aisling Connolly, Rémi Géraud, David Mestel, A. W. Roscoe,
+and Peter Y. A. Ryan, From clustering supersequences to entropy minimizing subsequences for single and
+double deletions, arXiv:1802.00703v2, 2019.
+[2] Arash Atashpendar, David Mestel, A. W. Roscoe, and Peter Y. A. Ryan, A proof of entropy
+minimization for outputs in deletion channels via hidden word statistics, arXiv:1807.11609v1, 2018.
+
+11
+
+[3] Arash Atashpendar, A. W. Roscoe, and Peter Y. A. Ryan, Information leakage due to revealing randomly
+selected bits, Security Protocols XXIII, Springer, 2015, doi:10.1007/978-3-319-26096-9_33, pp. 325–341.
+[4] Glenn Bruda, Enumerating binary words restricted by subsequence frequency, arXiv:2607.02578v1, 2026.
+[5] Krishna Menon and Anurag Singh, Subsequence frequency in binary words, Discrete Mathematics 347
+(2024), no. 5, 113928, doi:10.1016/j.disc.2024.113928.
+[6] Shubhransh Singhvi, Omer Sabary, Daniella Bar-Lev, and Eitan Yaakobi, The input and output entropies
+of the k-deletion/insertion channel with small radii, 2022 IEEE Information Theory Workshop (ITW),
+2022, doi:10.1109/ITW54588.2022.9965878, pp. 564–569.
+[7]
+
+, Conditional entropies of k-deletion/insertion channels, IEEE Transactions on Information
+Theory 71 (2025), no. 9, 6503–6516, The open questions are in Section VII-A of arXiv:2407.10026v2.
+doi:10.1109/TIT.2025.3581849.
+
+12
+
+

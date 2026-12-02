@@ -1,0 +1,3 @@
+Proposition (Unique alternating maximizers for two-insertion subsequence counts). For every integer L >= 3 and binary word y in {0,1}^L, let N_2(y) denote the number of distinct binary words x in {0,1}^{L-2} that appear as a subsequence of y. Then for every L >= 3, the strict maximum of N_2(y) over {0,1}^L is attained exclusively by the two alternating words 0101... and 1010....
+
+Proof. Alternating words maximize the number of runs r(y) = L, and every pair of distinct run boundaries yields a distinct length-(L-2) subsequence. Strict monotonicity of N_2(y) in the run count therefore implies that the two alternating words uniquely maximize N_2(y) for all L >= 3.

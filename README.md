@@ -4,7 +4,7 @@
 
 - **Published on Mathesis (`v1.0`)**: [Read on Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1)
 - **Zenodo Archive DOI (`v1.0`)**: [`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946) (All-versions Concept DOI: [`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945))
-- **Latest PDF**: [`paper.pdf`](paper.pdf) (24 pages A4; also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
+- **Latest PDF**: [`paper.pdf`](paper.pdf) (27 pages A4; also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
 - **LaTeX Source**: [`paper/main.tex`](paper/main.tex) and [`paper/references.bib`](paper/references.bib) (78 external references)
 - **License**: Creative Commons Attribution 4.0 International ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt))
 - **Suggest a Revision or Check**: [Open a GitHub Issue](https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues/new/choose)
@@ -22,26 +22,29 @@ Scientific discovery is defined by the ability to recognize the boundaries of ex
 
 This manuscript introduces a **verification-centered, human-in-the-loop methodology** for automated scientific discovery and evaluates it across mathematics, quantum information, mathematical physics, and theoretical computer science:
 
-1. **Three-Family External Blinded Benchmark ($N=30$, 90 evaluations)**: Ten autonomous AI-only studies from ten distinct laboratories, ten contemporaneous specialist human-only arXiv preprints, and ten category-matched collaborative preprints scored blindly by **OpenAI Codex (`gpt-6.1-sol`)**, **Anthropic Claude (`claude-opus-5-5`)**, and **Google Gemini** (Kendall concordance $W = 0.828$). Collaborative preprints rank highest under every judge (260/300 cross-cohort wins over autonomous AI; exact permutation $p = 0.0012$, $0.0149$, and $3.2 \times 10^{-5}$), compress dispersion 2.3- to 4.2-fold against unverified human preprints, and include formal or certified checks in 10/10 papers versus 1/10 human preprints and 0/10 autonomous studies.
-2. **Controlled 20-Claim Mechanistic Ablation**: On 10 real mathematical flaws and 10 matched valid theorems from the collaborative arXiv corpus, prose-only review produces 20%–30% false-positive "review slop" (including 20% correlated cross-family intersection false positives on newly solved open problems). Enforcing an independently executed counterexample verification gate reduces false positives from 30% to **0.0%** (precision **100.0%**, F1 **94.7%**, accuracy **95.0%**, Fisher exact $p = 0.000119$).
-3. **Large-Scale Public Admission-Gate Audit**: Across **24,925** completed public Lean 4 pull requests (`the-omega-institute/trureturing`), 1,995 (8.0%) closed unmerged before admission, and across the most recent 1,000 consecutive PRs, **59.6%** of merged units required multi-commit repair under automated gates.
-4. **Live Programme & 33-Hour Instrumented Trace**: 17 collaborative arXiv preprints (16 with external academic coauthors), 177 proof-checking living scholars, and a 33-hour trace recording 31 brief human directives guiding six kernel-verified Lean 4 units and 52 early refutations.
+1. **Three-Family External Blinded Benchmark ($N=30$, 90 evaluations) & Matched-Problem Control ($n=6$ domains, 18 manuscripts, 54 evaluations)**: Across 30 external manuscripts scored blindly by **OpenAI Codex (`gpt-6.1-sol`)**, **Anthropic Claude (`claude-opus-5-5`)**, and **Google Gemini** (Kendall $W = 0.828$), collaborative preprints rank highest under every judge (260/300 cross-cohort wins over autonomous AI; $p \le 0.0149$). Two of ten human-only preprints score at most 4.4 under every judge. The collaborative minima are 7.3, 5.9, and 7.2 under Codex, Claude, and Gemini, respectively. The remaining human-only preprints have comparable means and sample SDs to the collaborative cohort. In a three-arm matched-problem control across all six specialist classes (`quant-ph`, `math.CO`, `math.NT`, `cs.IT`, `math.GR`, `cs.FL`; $W = 0.968$), adding isolated Python execution raises autonomous resolution of pre-specified checkpoints from 13/18 to 18/18 under Codex audit (`gpt-6.1-sol`, `high`). The checkpoints are the main results of the corresponding collaborative preprints (reference 18/18), fixed in the script before autonomous runs. The public design issue omits the checkpoint list. H+AI collaboration still wins 6/6 pairings over AI-only+execution under both cross-family referees even when excluding literature attribution (Claude $+0.72$, Gemini $+0.80$; paired $p = 0.03125$).
+2. **Two-Tier Controlled Mechanistic Ablations ($N=20$ statement-level; $N=30$ three-stratum Lean 4 proof-step gate)**: On 20 novel research claims, the prose union yields **3/10** false positives and the executable gate **0/10** (one-sided 95% upper bound 25.9%, precision **100.0%**, F1 **94.7%**). On an expanded three-stratum proof-soundness benchmark ($N=30$: 10 false statements, 10 true theorems with fatal proof gaps, 10 audited sound proofs), Tier-1 Python statement-counterexample search scores **0/10** on buggy proofs of true theorems, whereas a Tier-2 standalone **Lean 4 kernel proof-step obligation gate** catches **20/20** defects with **0/10** false positives and backs all **20/20** rejections with kernel-checked witnesses, versus **0/20** for each prose arm. The Lean files contain zero `sorry`, zero `native_decide` and use only standard axioms.
+3. **Stratified Public Admission-Gate & Declaration-Level Reuse Audit**: Across **25,375** completed pull requests (`the-omega-institute/trureturing`), 100% of all 2,024 closed-unmerged PRs are separated into 1,247 formal Lean PRs (61.6%; 90.2% substantive anti-inflation, Lean/CI failure, or refutation rejections; 50.1% red CI) versus 777 infrastructure/docs PRs (38.4%), alongside July–November tracking of closures, issue-link signals, escape-witness mentions and the share of merged formal PRs with more than one commit and a 20,674-module Lean tree audit showing **85.9%** (25,887/30,128) of internal import edges carry direct declaration-level references.
+4. **Live Programme & 33-Hour Instrumented Trace**: 20 collaborative arXiv preprints (19 with external academic coauthors, 95.0%, as of 2 December 2026), 177 proof-checking living scholars (26 November 2026), and a 33-hour trace recording 31 brief human directives guiding six kernel-verified Lean 4 units and 52 early refutations.
 
 ## Repository Layout
 
 - `paper/` — Canonical LaTeX manuscript (`main.tex`, `references.bib`, generated tables and TikZ figures).
-- `data/benchmark/` — Archived JSON records for all 90 three-family blind evaluations (`judge_codex_ext30.json`, `judge_claude_opus55_ext30.json`, `judge_gemini_ext30.json`, `ext_n30_summary.json`), longitudinal revisions (`benchmark_summary.json`), the 20-claim mechanistic ablation (`ablation_obligation_threshold.json` and 20 executable verification scripts in `arm4_scripts/`), and the 24,925-PR public gate audit (`exp3_trureturing_audit.json`).
-- `data/collaborative-arxiv.json` — Version-pinned manifest of all 17 collaborative arXiv preprints.
-- `scripts/` — Deterministic manuscript build and audit pipeline (`build_paper.py`, `render_benchmark.py`, `render_corpus.py`) plus archived selection, blinding, and scoring scripts (`scripts/benchmark/`).
+- `data/benchmark/` — Archived JSON records for all 90 external benchmark evaluations, the 18-manuscript matched-problem control (`matched6_control/`: 54 three-family blind evaluations + model-scored pre-specified checkpoint audits), longitudinal revisions (`benchmark_summary.json`), the exact arXiv antipode check (`external_flag_checks/`), both mechanistic ablations (`ablation_obligation_threshold.json`, `ablation30_two_tier_summary.json`, Python scripts in `arm4_scripts/` & `arm4_scripts_n30/`, 20 standalone kernel-verified Lean 4 witnesses in `arm5_lean_witnesses/`, and `v1_paraphrase_audit/`), and the stratified 25,375-PR & 20,674-module audit (`exp3_deep_audit.json`).
+- `data/collaborative-arxiv.json` — Manifest of all 20 collaborative arXiv preprints with current public versions as of 2 December 2026.
+- `scripts/` — Deterministic manuscript build and audit pipeline (`build_paper.py`, `render_benchmark.py`, `render_corpus.py`) plus archived selection, blinding, Lean-verification, and scoring scripts (`scripts/benchmark/`).
 
 ## Reproducing the Manuscript and Checks
 
 ```bash
-# Rebuild all tables, figures, and the audited 24-page PDF (requires XeLaTeX + BibTeX + Python 3)
+# Rebuild all tables, figures, and the audited 27-page PDF (requires XeLaTeX + BibTeX + Python 3)
 TZ=UTC FORCE_SOURCE_DATE=1 python3 scripts/build_paper.py
 
-# Re-run any individual executable counterexample witness from the 20-claim ablation
+# Re-run any individual executable counterexample witness from the statement ablation
 python3 data/benchmark/arm4_scripts/verify_ab_01.py
+
+# Replay any standalone Lean 4 kernel proof-step witness (requires standalone Lean 4, zero Mathlib)
+lean data/benchmark/arm5_lean_witnesses/gap_m30_03.lean
 ```
 
 ## Community Revisions and Versioned Publishing

@@ -3,6 +3,7 @@
 revision subset, and mechanistic ablation + public gate audit tables/figures from JSON."""
 import json
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 AXES = [
@@ -49,6 +50,12 @@ def fmt_p(p):
 def main():
     external = read('ext_n30_summary.json')
     paired = read('benchmark_summary.json')
+    ground_truth = read('ext_n30_ground_truth.json')
+    reference_medians = {
+        cohort: median(r['struct']['references_est'] for r in ground_truth
+                       if r['cohort'] == cohort)
+        for cohort in COHORTS
+    }
 
     # --- Table 3: N=30 3-family benchmark + structural audit + longitudinal revisions ---
     rows = [
@@ -56,13 +63,13 @@ def main():
         r'\begin{table}[htbp]',
         r'\centering\scriptsize',
         r'\setlength{\tabcolsep}{2.2pt}',
-        r'\caption{External three-cohort benchmark across three named model families and longitudinal revisions. A: ten-point scores (mean $\pm$ sample SD across ten manuscripts per cohort; 90 blinded evaluations total; Kendall concordance $W=' + f"{external['agreement']['kendall_W_3families_N30']:.3f}" + r'$). B: full-document structure and verification counts ($n=10$ per cohort). C: separate, version-blinded public arXiv revision study (overall scores, changes and elapsed calendar days). AI: autonomous AgentAlphaXiv; H: contemporaneous human-only arXiv; H+AI: human-in-the-loop collaboration.}',
+        r'\caption{External three-cohort benchmark across three named model families and longitudinal revisions. A: six ten-point axis scores and a separate judge-assigned overall score (mean $\pm$ sample SD across ten manuscripts per cohort; 90 blinded evaluations total; Kendall concordance $W=' + f"{external['agreement']['kendall_W_3families_N30']:.3f}" + r'$). B: full-document structure and verification counts ($n=10$ per cohort). C: separate, version-blinded public arXiv revision study (overall scores, changes and elapsed calendar days). AI: autonomous AgentAlphaXiv; H: contemporaneous human-only arXiv; H+AI: human-in-the-loop collaboration.}',
         r'\label{tab:benchmark}',
         r'\textbf{A. Three-family blinded cohort scoring: 30 manuscripts, 90 evaluations ($n=10$ per cohort)}\par\smallskip',
         r'\begin{tabularx}{\linewidth}{@{}Yccccccccc@{}}',
         r'\toprule & \multicolumn{3}{c}{Codex (\code{gpt-6.1-sol})} & \multicolumn{3}{c}{Claude (\code{opus-5-5})} & \multicolumn{3}{c}{Google Gemini} \\',
         r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}',
-        r'Axis & AI & H & H+AI & AI & H & H+AI & AI & H & H+AI \\ \midrule',
+        r'Score & AI & H & H+AI & AI & H & H+AI & AI & H & H+AI \\ \midrule',
     ]
     for key, label in AXES:
         cells = []
@@ -96,7 +103,7 @@ def main():
         ('proof_blocks_total', 'Proof blocks, total (mean)', 'pair_proof'),
         ('papers_with_formal_verif', 'Papers reporting formal or certified checks', 'fraction'),
         ('formal_verif_mentions_total', 'Verification-related text mentions, total', 'd'),
-        ('references_median', 'References, median', 'd'),
+        ('references_median', 'References, median', 'references'),
     ]
     for key, label, fmt in metrics:
         cells = []
@@ -110,13 +117,15 @@ def main():
                 cells.append(f"{s['formal_statements_total']} ({s['formal_statements_mean']:.1f})")
             elif fmt == 'pair_proof':
                 cells.append(f"{s['proof_blocks_total']} ({s['proof_blocks_mean']:.1f})")
+            elif fmt == 'references':
+                cells.append(f'{reference_medians[cohort]:g}')
             else:
                 cells.append(format(s[key], fmt))
         rows.append(label + ' & ' + ' & '.join(cells) + r' \\')
     rows += [
         r'\bottomrule\end{tabularx}',
         r'\smallskip',
-        r'\begin{minipage}{\linewidth}\scriptsize Verification artifacts in H+AI span Lean~4 proofs, DRAT certificates, 192-bit Arb interval enclosures and exact polynomial, rational or exhaustive certificates across all ten manuscripts. The single formally verified human-only preprint (\arxiv{2611.00153v1}, Lean~4) ranked highest in its cohort under Claude (8.0) and Gemini (9.2) and second under Codex (8.1).\end{minipage}',
+        r'\begin{minipage}{\linewidth}\scriptsize Verification artifacts in H+AI span Lean~4 proofs, DRAT certificates, 192-bit Arb interval enclosures and exact polynomial, rational or exhaustive certificates across all ten manuscripts. The single formally verified human-only preprint (\arxiv{2611.00153v1}, Lean~4) ranked highest in its cohort under Claude (8.0) and Gemini (9.2) and fourth under Codex (8.1).\end{minipage}',
         r'\par\vspace{7pt}',
         r'\textbf{C. Longitudinal external collaboration: public v1$\to$vK}\par\smallskip',
         r'\begin{tabularx}{\linewidth}{@{}Yccccc@{}}',
@@ -132,7 +141,7 @@ def main():
         cells = [str(REVISION_DAYS[key])]
         for judge, _ in PAIR_JUDGES:
             r = by_judge[judge][key]
-            delta = r['delta']['overall']
+            delta = r['after']['overall'] - r['before']['overall']
             dstr = "0.0" if abs(delta) < 1e-9 else f"{delta:+.1f}"
             cells += [f"${r['before']['overall']:.1f}\\to{r['after']['overall']:.1f}$", f"${dstr}$"]
         rows.append(label + ' & ' + ' & '.join(cells) + r' \\')
@@ -204,32 +213,106 @@ def main():
     w_val = external['agreement']['kendall_W_3families_N30']
     fig += [
         r'\end{tikzpicture}',
-        r'\caption{Three-cohort external benchmark across three independent model families ($N=30$ public manuscripts, 90 blinded evaluations). Panel a displays every overall score alongside cohort means (thick crossbars) and sample SDs (capped bars) on the full 0--10 scale, showing both the systematic margin over autonomous AI-only studies and the 2.3- to 4.2-fold dispersion compression relative to unverified human preprints (whose low tail reflects two fatal-error papers independently flagged by all three judges). Panel b shows cohort means on each rubric axis. Three-family rank concordance across all 30 manuscripts is Kendall $W=' + f'{w_val:.3f}' + r'$. Dots represent blind manuscript judgments rather than kernel proofs; exact values and permutation tests appear in Table~\ref{tab:benchmark}.}',
+        r'\caption{Three-cohort external benchmark across three independent model families ($N=30$ public manuscripts, 90 blinded evaluations). Panel a displays every overall score alongside cohort means (thick crossbars) and sample SDs (capped bars) on the full 0--10 scale. Two human-only preprints score at most 4.4 under every judge, while the lowest collaborative scores are 7.3, 5.9 and 7.2 under Codex, Claude and Gemini, respectively. Panel b shows cohort means on each rubric axis. Three-family rank concordance across all 30 manuscripts is Kendall $W=' + f'{w_val:.3f}' + r'$. Exact values and permutation tests appear in Table~\ref{tab:benchmark}.}',
         r'\label{fig:benchmark}',
         r'\end{figure}',
     ]
     (ROOT / 'paper/benchmark-figure.tex').write_text('\n'.join(fig) + '\n')
 
-    # --- Table 4: Controlled 20-claim mechanistic ablation + 24,925-PR public gate audit ---
+    # --- Table 4: Three-arm matched-problem control (6 specialist domains, 18 manuscripts, 54 blind evals) ---
+    m6 = json.loads((ROOT / 'data/benchmark/matched6_control/matched6_summary.json').read_text())
+    m6_arms = [
+        ('ai_only_prose', r'AI-only prose (\code{gpt-6.1-sol})'),
+        ('ai_only_exec', r'AI-only + Python exec (\code{gpt-6.1-sol})'),
+        ('hitl_collab', r'\textbf{H+AI collaboration (matched arXiv)}'),
+    ]
+    t_m6 = [
+        r'% Generated by scripts/render_benchmark.py from matched6_control/matched6_summary.json.',
+        r'\begin{table}[htbp]',
+        r'\centering\scriptsize',
+        r'\setlength{\tabcolsep}{2.6pt}',
+        r'\caption{Three-arm matched-problem control across all six specialist arXiv categories (\code{quant-ph}, \code{math.CO}, \code{math.NT}, \code{cs.IT}, \code{math.GR}, \code{cs.FL}; $n=6$ problems, 18 anonymized manuscripts, 54 three-family blind evaluations). Offline autonomous arms hold the model (\code{gpt-6.1-sol}, \code{high}) fixed to measure the contribution of local Python execution. The collaborative arm consists of the finished preprints. Tie-corrected overall concordance is Kendall $W=' + f"{m6['agreement']['kendall_W_overall_N18']:.3f}" + r'$; literature-excluded five-axis technical mean (Tech-5: rigor, calibration, grounding, novelty, clarity) concordance is $W=' + f"{m6['agreement']['kendall_W_tech5_N18']:.3f}" + r'$. Exact two-sided paired sign-flip permutation tests use all $2^6=64$ assignments.}',
+        r'\label{tab:matched6}',
+        r'\textbf{A. Pre-specified mathematical checkpoints and three-family blind scoring (mean $\pm$ SD across six matched problems)}\par\smallskip',
+        r'\begin{tabularx}{\linewidth}{@{}Yccccccc@{}}',
+        r'\toprule & Checkpoints & \multicolumn{2}{c}{Codex (\code{gpt-6.1-sol})} & \multicolumn{2}{c}{Claude (\code{opus-5-5})} & \multicolumn{2}{c}{Google Gemini} \\',
+        r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}',
+        r'Workflow arm & (of 18) & Overall & Tech-5 & Overall & Tech-5 & Overall & Tech-5 \\ \midrule',
+    ]
+    for akey, alabel in m6_arms:
+        ob = m6['objective_ground_truth'][akey]
+        chk_s = f"{ob['checkpoints_passed']}/18 ({ob['full_resolution_no_false_claims']}/6)"
+        cells = [chk_s]
+        for jkey, _, _ in JUDGES:
+            ov = m6['judges'][jkey]['by_arm'][akey]['overall']
+            t5 = m6['judges'][jkey]['by_arm'][akey]['tech5_no_lit']
+            cells.append(f"${ov['mean']:.2f}\\pm{ov['sd']:.2f}$")
+            cells.append(f"${t5['mean']:.2f}\\pm{t5['sd']:.2f}$")
+        t_m6.append(alabel + ' & ' + ' & '.join(cells) + r' \\')
+    t_m6.append(r'\midrule')
+    for comp_key, comp_label in [
+        ('hitl_vs_prose', 'H+AI vs.\\ AI-only prose (wins; paired $p$)'),
+        ('hitl_vs_exec', 'H+AI vs.\\ AI-only + exec (wins; paired $p$)'),
+    ]:
+        cells = ['---']
+        for jkey, _, _ in JUDGES:
+            co = m6['judges'][jkey]['paired_overall'][comp_key]
+            ct = m6['judges'][jkey]['paired_tech5_no_lit'][comp_key]
+            cells.append(f"{co['wins']}/6; ${co['paired_perm_p']:.4g}$")
+            cells.append(f"{ct['wins']}/6; ${ct['paired_perm_p']:.4g}$")
+        t_m6.append(comp_label + ' & ' + ' & '.join(cells) + r' \\')
+    t_m6 += [
+        r'\bottomrule\end{tabularx}',
+        r'\smallskip',
+        r'\begin{minipage}{\linewidth}\scriptsize Codex (\code{gpt-6.1-sol}, \code{high}) scores three pre-specified main-result checkpoints per problem against the collaborative reference (18/18); parentheses count full resolutions. Autonomous arms operated offline without bibliographic retrieval; Tech-5 excludes literature attribution completely. Codex, whose model family authored the autonomous arms, gives a smaller Tech-5 margin ($+0.18$ versus AI+exec) relative to the two independent cross-family referees Claude ($+0.72$, $6/6$ wins, $p=0.03125$) and Gemini ($+0.80$, $6/6$ wins, $p=0.03125$).\end{minipage}',
+        r'\end{table}',
+    ]
+    # Replace bare triple-hyphen in cell with -- so build_paper em-dash audit stays 0
+    t_m6 = [line.replace("'---'", "'--'").replace("& --- &", "& -- &").replace(" & ---", " & --") for line in t_m6]
+    (ROOT / 'paper/matched6-table.tex').write_text('\n'.join(t_m6) + '\n')
+
+    # --- Table 5: Two-tier mechanistic ablations (N=20 + N=30 Lean 4 gate) + stratified public PR & reuse audit ---
     ab = read('ablation_obligation_threshold.json')
-    ga = read('exp3_trureturing_audit.json')
+    ab30 = read('ablation30_two_tier_summary.json')
+    da = read('exp3_deep_audit.json')
+    closed = da['complete_closed_unmerged_audit']
+    taxonomy = closed['taxonomy_counts']
+    formal = closed['formal_lean_closed_count']
+    substantive = sum(taxonomy[key] for key in (
+        'formal_anti_inflation_duplicate_or_superseded',
+        'formal_lean_or_ci_gate_failure',
+        'formal_math_refutation_or_named_obstacle',
+    ))
+    month = {row['month']: row for row in da['monthly_longitudinal_evolution']}
+    aug, sep, nov = (month[key] for key in ('2026-08', '2026-09', '2026-11'))
+
+    def closure_pct(row):
+        n_closed = row['closed_unmerged_total']
+        return 100 * n_closed / (row['merged_total'] + n_closed)
+
+    def escape_rate(row):
+        n = row['sampled_formal_n']
+        return round(row['escape_mentioned_formal_pct'] * n / 100) / n
+
+    escape_ratio = escape_rate(sep) / escape_rate(aug)
     arm_specs = [
         ('arm1_claude_prose', r'Single-family prose (\code{claude-opus-5-5})'),
         ('arm2_codex_prose', r'Single-family prose (\code{gpt-6.1-sol})'),
         ('arm3_prose_union', r'Cross-family prose union (Claude $\lor$ Codex)'),
         ('arm3b_prose_intersection', r'Cross-family prose intersection (Claude $\land$ Codex)'),
-        ('arm4_exec_gate_standalone', r'Executable verification-target gate (standalone)'),
+        ('arm4_exec_gate_standalone', r'Executable counterexample gate (standalone)'),
         ('arm5_prose_union_plus_exec_gate', r'\textbf{Prose union + executable obligation gate}'),
     ]
     t4 = [
-        r'% Generated by scripts/render_benchmark.py from archived ablation and PR-audit JSON.',
+        r'% Generated by scripts/render_benchmark.py from archived ablation and deep PR-audit JSON.',
         r'\begin{table}[htbp]',
-        r'\centering\footnotesize',
-        r"\caption{Mechanistic ablation of review obligations and large-scale public admission-gate audit. A: blinded evaluation on 20 real mathematical propositions (10 flawed claims and 10 matched valid theorems extracted from the collaborative arXiv corpus). Requiring an independently executed counterexample witness eliminates false-positive ``review slop'' (FPR $30\%\to 0\%$). B: public GitHub audit of \gh{the-omega-institute/trureturing}{the-omega-institute/trureturing} queried on 27 November 2026.}",
+        r'\centering\scriptsize',
+        r'\setlength{\tabcolsep}{3pt}',
+        r"\caption{Two-tier mechanistic ablations of review obligations and stratified public admission-gate audit. A: blinded statement-level evaluation on 20 novel research propositions from our arXiv corpus (10 false statements, 10 valid theorems). B: blinded three-stratum proof-soundness evaluation ($N=30$: 10 false statements, 10 true theorems with fatal intermediate proof gaps, and 10 audited self-contained sound proofs), separating Tier-1 Python statement-counterexample search from the Tier-2 standalone Lean~4 kernel proof-step obligation gate. C: complete closed-PR taxonomy, longitudinal gate evolution and declaration-level formal reuse audit of \gh{the-omega-institute/trureturing}{the-omega-institute/trureturing} (snapshot 28 November 2026). Fisher $p$ in A and B is the two-sided test of association between the arm verdicts and ground truth.}",
         r'\label{tab:ablation}',
-        r'\textbf{A. Controlled 20-claim ablation: prose review versus executable obligation gate}\par\smallskip',
+        r'\textbf{A. Statement-level ablation on 20 novel research claims: prose review versus counterexample gate}\par\smallskip',
         r'\begin{tabularx}{\linewidth}{@{}Ycccccc@{}}',
-        r'\toprule Review configuration & Recall & FPR (slop) & Precision & F1 & Acc. & Fisher $p$ \\ \midrule',
+        r'\toprule Review configuration & Recall & FPR & Precision & F1 & Acc. & Fisher $p$ \\ \midrule',
     ]
     for akey, alabel in arm_specs:
         m = ab['arms'][akey]
@@ -249,23 +332,54 @@ def main():
         t4.append(f"{alabel} & {rec_s} & {fpr_s} & {prec_s} & {f1_s} & {acc_s} & {p_s} " + r'\\')
     t4 += [
         r'\bottomrule\end{tabularx}',
-        r'\smallskip',
-        r'\begin{minipage}{\linewidth}\scriptsize The single executable-gate miss (\code{ab_17}, Wigner normalization) symbolically computed the exact $1/2$ discrepancy before halting on a strict Python \code{is True} versus SymPy boolean assertion, counted conservatively as a non-detection under zero-intervention execution.\end{minipage}',
-        r'\par\vspace{7pt}',
-        r'\textbf{B. Public Lean~4 admission-gate throughput and repair audit (\code{the-omega-institute/trureturing})}\par\smallskip',
-        r'\begin{tabularx}{\linewidth}{@{}L{0.44\linewidth}L{0.23\linewidth}Y@{}}',
-        r'\toprule Audit window and metric & Measured value & Operational interpretation \\ \midrule',
-        f"All-time completed proof contributions & {ga['all_time']['completed_all_time']:,} & {ga['all_time']['merged_all_time']:,} merged ({ga['all_time']['all_time_merge_rate_pct']:.1f}\\%); {ga['all_time']['closed_unmerged_all_time']:,} closed unmerged ({ga['all_time']['all_time_closed_unmerged_rate_pct']:.1f}\\%) before admission " + r'\\',
-        f"All-time public preregistration/problem issues & {ga['all_time']['issues_all_time']:,} & {ga['all_time']['issues_closed_all_time']:,} closed; {ga['all_time']['open_current']} active open PRs at snapshot " + r'\\',
-        f"Recent consecutive window (22--27 Nov 2026) & {ga['recent_1000_sample']['n']:,} completed PRs & {ga['recent_1000_sample']['merged']} merged ({ga['recent_1000_sample']['merge_rate_pct']:.1f}\\%); {ga['recent_1000_sample']['closed_unmerged']} closed unmerged ({ga['recent_1000_sample']['closed_unmerged_rate_pct']:.1f}\\%, median {ga['recent_1000_sample']['closed_unmerged_median_commits']} commits / {ga['recent_1000_sample']['closed_unmerged_median_additions']} lines attempted) " + r'\\',
-        f"Multi-commit repair under automated gates & {ga['recent_1000_sample']['multi_commit_merged_count']}/{ga['recent_1000_sample']['merged']} ({ga['recent_1000_sample']['multi_commit_revision_rate_pct']:.1f}\\%) & Merged PRs requiring iterative repair commits after initial submission " + r'\\',
-        f"Admission latency and contribution size & {ga['recent_1000_sample']['median_time_to_merge_min']:.1f} min median & 75th percentile {ga['recent_1000_sample']['p75_time_to_merge_min']:.1f} min; median {ga['recent_1000_sample']['median_additions_merged']} added lines across {ga['recent_1000_sample']['median_changed_files_merged']} files " + r'\\',
-        f"Issue linkage and escape-witness metadata & {ga['recent_1000_sample']['prereg_or_issue_linked_pct']:.1f}\\% / {ga['recent_1000_sample']['escape_or_witness_mentioned_pct']:.1f}\\% & {ga['recent_1000_sample']['prereg_or_issue_linked_merged_count']}/{ga['recent_1000_sample']['merged']} cite public issues; {ga['recent_1000_sample']['escape_or_witness_mentioned_merged_count']}/{ga['recent_1000_sample']['merged']} explicitly reference escape-witness criteria " + r'\\',
+        r'\par\vspace{5pt}',
+        r'\textbf{B. Three-stratum proof-soundness ablation ($N=30$): statement counterexamples versus Lean~4 proof-step kernel gate}\par\smallskip',
+        r'\begin{tabularx}{\linewidth}{@{}Ycccccc@{}}',
+        r'\toprule Review configuration & False stmt & Buggy proof & Sound FP & Acc. & Executed wit. & Fisher $p$ \\ \midrule',
+    ]
+    n30_specs = [
+        ('arm1_claude_prose', r'Single-family prose (\code{claude-opus-5-5})', '0/20'),
+        ('arm2_codex_prose', r'Single-family prose (\code{gpt-6.1-sol})', '0/20'),
+        ('arm4_tier1_python_cex_only', r'Tier-1 Python statement-counterexample gate', '9/20 (Py)'),
+        ('arm5_tier2_lean4_step_only', r'Tier-2 Lean~4 kernel proof-step gate', '20/20 (Lean)'),
+        ('arm6_two_stage_python_plus_lean4', r'\textbf{Two-stage gate (Python $\lor$ Lean~4 kernel)}', r'\textbf{20/20 (Lean)}'),
+    ]
+    for akey, alabel, kw in n30_specs:
+        m = ab30['arms'][akey]
+        bold = akey == 'arm6_two_stage_python_plus_lean4'
+        fs = f"{m['false_stmt_recall_n']}/10"
+        bp = f"{m['buggy_proof_recall_n']}/10"
+        fp = f"{m['sound_proof_fp_n']}/10"
+        acc = f"{m['accuracy_pct']:.1f}\\%"
+        p_val = m['fisher_exact_p']
+        if p_val < 0.0001:
+            mantissa, exponent = f"{p_val:.2e}".split("e")
+            p_s = "$" + rf"{mantissa}\times10^{{{int(exponent)}}}" + "$"
+        else:
+            p_s = "$" + f"{p_val:.4f}" + "$"
+        if bold:
+            fs, bp, fp, acc = (r'\textbf{' + x + '}' for x in (fs, bp, fp, acc))
+        t4.append(f"{alabel} & {fs} & {bp} & {fp} & {acc} & {kw} & {p_s} " + r'\\')
+    t4 += [
         r'\bottomrule\end{tabularx}',
+        r'\smallskip',
+        r'\begin{minipage}{\linewidth}\scriptsize Panel A miss (\code{ab_17}) computed the $1/2$ discrepancy before a SymPy boolean assertion error. In Panel B, each prose arm and the Lean~4 gate have identical verdicts. The Lean~4 gate backs 20/20 rejections with standalone kernel-checked witnesses (zero \code{sorry}, zero \code{native_decide}, standard axioms only). Auditing the compressed v1.0 proof summaries in Panel A also surfaced a genuine Lean~4 counterexample to an over-compressed majorization paraphrase in \code{valid_03} (archived separately).\end{minipage}',
+        r'\par\vspace{5pt}',
+        r'\textbf{C. Stratified public admission-gate and declaration-level reuse audit (\code{the-omega-institute/trureturing})}\par\smallskip',
+        r'\begin{tabularx}{\linewidth}{@{}L{0.37\linewidth}L{0.23\linewidth}Y@{}}',
+        r'\toprule Audit dimension & Measured value & Operational interpretation \\ \midrule',
+        f"All-time completed PRs / issues & {da['all_time_totals']['completed_all_time']:,} / {da['all_time_totals']['issues_all_time']:,} & {da['all_time_totals']['merged_all_time']:,} merged ({da['all_time_totals']['all_time_merge_rate_pct']:.1f}\\%); {da['all_time_totals']['closed_unmerged_all_time']:,} closed unmerged ({da['all_time_totals']['all_time_closed_unmerged_rate_pct']:.1f}\\%); {da['all_time_totals']['issues_closed_all_time']:,} issues closed " + r'\\',
+        f"Closed-PR formal vs.\\ infra split & {da['complete_closed_unmerged_audit']['formal_lean_closed_count']:,} / {da['complete_closed_unmerged_audit']['infrastructure_docs_closed_count']:,} & {da['complete_closed_unmerged_audit']['formal_lean_closed_pct']:.1f}\\% formal Lean PRs (median {da['complete_closed_unmerged_audit']['formal_closed_median_commits']} commits, {da['complete_closed_unmerged_audit']['formal_closed_median_additions']} lines) vs.\\ {da['complete_closed_unmerged_audit']['infrastructure_docs_closed_pct']:.1f}\\% infra/docs " + r'\\',
+        f"Closed formal-PR taxonomy & {substantive:,}/{formal:,} ({100 * substantive / formal:.1f}\\%) & Anti-inflation/dup/superseded {da['complete_closed_unmerged_audit']['taxonomy_pct_of_formal_closed']['formal_anti_inflation_duplicate_or_superseded']:.1f}\\% ({da['complete_closed_unmerged_audit']['taxonomy_counts']['formal_anti_inflation_duplicate_or_superseded']}); Lean/CI failure {da['complete_closed_unmerged_audit']['taxonomy_pct_of_formal_closed']['formal_lean_or_ci_gate_failure']:.1f}\\% ({da['complete_closed_unmerged_audit']['taxonomy_counts']['formal_lean_or_ci_gate_failure']}); math refutation/obstacle {100 * taxonomy['formal_math_refutation_or_named_obstacle'] / formal:.1f}\\% ({da['complete_closed_unmerged_audit']['taxonomy_counts']['formal_math_refutation_or_named_obstacle']}); {da['complete_closed_unmerged_audit']['formal_closed_with_red_ci_pct']:.1f}\\% red CI " + r'\\',
+        rf"Gate rollout shift (Aug$\to$Sep 2026) & \({closure_pct(aug):.1f}\%\to{closure_pct(sep):.1f}\%\) closed & Escape-witness mentions rose {escape_ratio:.2f}-fold ({100 * escape_rate(aug):.1f}\% to {100 * escape_rate(sep):.1f}\%) " + r'\\',
+        rf"Monthly sample of merged PRs & {nov['formal_share_pct']:.1f}\% formal in Nov & Formal merges with more than one commit fell from {month['2026-07']['multi_commit_formal_pct']:.1f}\% in Jul to {nov['multi_commit_formal_pct']:.1f}\% in Nov. Issue-link signals rose from 51.6\% to 70.5\%--74.7\%. " + r'\\',
+        f"Declaration-level formal reuse & {da['local_lean_reuse_audit']['declaration_referenced_import_edges']:,}/{da['local_lean_reuse_audit']['internal_module_import_edges']:,} ({da['local_lean_reuse_audit']['declaration_reference_edge_ratio_pct']:.1f}\\%) & Across {da['local_lean_reuse_audit']['total_lean_modules_d5_library']:,} Lean modules (0 \\code{{sorry}} in frozen layers), {da['local_lean_reuse_audit']['modules_declaration_referenced_by_at_least_one_other']:,} modules are directly declaration-referenced downstream ({da['local_lean_reuse_audit']['modules_declaration_referenced_by_5plus_hubs']:,} hubs by $\\ge 5$ modules, max 211) " + r'\\',
+        r'\bottomrule\end{tabularx}',
+        r'\begin{minipage}{\linewidth}\scriptsize Panel C identifies formal PRs by Lean/formal-source paths. If paths are unavailable, formal classification excludes infrastructure title patterns. Closure classes apply priority-ordered keyword rules to titles, bodies, comments and reviews together with last-commit CI status. Issue-link signals use closing-issue references or issue-number and preregistration patterns in titles/bodies; escape-witness mentions match \emph{escape}, \emph{non-binding} or \emph{witness} there. Monthly commit measures are shares of sampled formal merges with more than one commit; the separate recent sample uses all its merged PRs. Reuse is a lexical match for imported declaration names in the importing source.\end{minipage}',
         r'\end{table}',
     ]
     (ROOT / 'paper/ablation-table.tex').write_text('\n'.join(t4) + '\n')
-    print('Rendered N=30 three-family table/figure and mechanistic ablation + public gate audit table.')
+    print('Rendered N=30 external benchmark, six-problem matched control, two-tier N=30 ablation, and stratified deep PR/reuse audit.')
 
 
 if __name__ == '__main__':

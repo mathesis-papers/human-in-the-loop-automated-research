@@ -159,7 +159,7 @@ def main():
     env["TZ"] = "UTC"
     env["FORCE_SOURCE_DATE"] = "1"
     env.setdefault("SOURCE_DATE_EPOCH", str(int(
-        datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())))
+        datetime(2026, 11, 29, tzinfo=timezone.utc).timestamp())))
     env["BIBINPUTS"] = str(ROOT / "paper") + os.pathsep + env.get("BIBINPUTS", "")
     latex = [executable("xelatex"), "-interaction=nonstopmode", "-halt-on-error",
              "-file-line-error", "-output-driver=xdvipdfmx -z 0",
@@ -181,8 +181,8 @@ def main():
     aux = (BUILD / "main.aux").read_text()
     expected_numbers = {
         "tab:position": "1", "tab:legend": "2", "tab:benchmark": "3",
-        "tab:ablation": "4", "tab:caught": "5", "tab:principles": "6",
-        "tab:ops": "7", "tab:repro": "8", "tab:corpus": "9",
+        "tab:matched6": "4", "tab:ablation": "5", "tab:caught": "6",
+        "tab:principles": "7", "tab:ops": "8", "tab:repro": "9", "tab:corpus": "10",
         "fig:model": "1", "fig:loop": "2", "fig:benchmark": "3", "fig:timeline": "4",
         "box:model": "1", "box:antiinflation": "2", "box:delegate": "3",
         "sec:benchmark": "4.1",

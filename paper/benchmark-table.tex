@@ -2,13 +2,13 @@
 \begin{table}[htbp]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\caption{External three-cohort benchmark across three named model families and longitudinal revisions. A: ten-point scores (mean $\pm$ sample SD across ten manuscripts per cohort; 90 blinded evaluations total; Kendall concordance $W=0.828$). B: full-document structure and verification counts ($n=10$ per cohort). C: separate, version-blinded public arXiv revision study (overall scores, changes and elapsed calendar days). AI: autonomous AgentAlphaXiv; H: contemporaneous human-only arXiv; H+AI: human-in-the-loop collaboration.}
+\caption{External three-cohort benchmark across three named model families and longitudinal revisions. A: six ten-point axis scores and a separate judge-assigned overall score (mean $\pm$ sample SD across ten manuscripts per cohort; 90 blinded evaluations total; Kendall concordance $W=0.828$). B: full-document structure and verification counts ($n=10$ per cohort). C: separate, version-blinded public arXiv revision study (overall scores, changes and elapsed calendar days). AI: autonomous AgentAlphaXiv; H: contemporaneous human-only arXiv; H+AI: human-in-the-loop collaboration.}
 \label{tab:benchmark}
 \textbf{A. Three-family blinded cohort scoring: 30 manuscripts, 90 evaluations ($n=10$ per cohort)}\par\smallskip
 \begin{tabularx}{\linewidth}{@{}Yccccccccc@{}}
 \toprule & \multicolumn{3}{c}{Codex (\code{gpt-6.1-sol})} & \multicolumn{3}{c}{Claude (\code{opus-5-5})} & \multicolumn{3}{c}{Google Gemini} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Axis & AI & H & H+AI & AI & H & H+AI & AI & H & H+AI \\ \midrule
+Score & AI & H & H+AI & AI & H & H+AI & AI & H & H+AI \\ \midrule
 Correctness and rigor & $7.94\pm0.82$ & $7.40\pm2.13$ & $8.66\pm0.72$ & $6.82\pm0.26$ & $6.85\pm1.73$ & $7.80\pm0.57$ & $6.57\pm1.10$ & $7.41\pm2.49$ & $8.93\pm0.54$ \\
 Claim calibration & $8.60\pm1.10$ & $7.75\pm2.13$ & $8.86\pm0.85$ & $8.10\pm0.69$ & $6.82\pm1.99$ & $7.89\pm0.86$ & $8.62\pm0.45$ & $7.57\pm2.37$ & $9.00\pm0.52$ \\
 Verification grounding & $7.57\pm0.66$ & $6.97\pm1.92$ & $8.48\pm0.80$ & $6.65\pm0.49$ & $5.99\pm1.65$ & $7.34\pm1.06$ & $7.23\pm0.66$ & $7.02\pm2.34$ & $8.88\pm0.51$ \\
@@ -29,10 +29,10 @@ Theorem / lemma / proposition blocks, total (mean) & 1 (0.1) & 119 (11.9) & 165 
 Proof blocks, total (mean) & 1 (0.1) & 84 (8.4) & 139 (13.9) \\
 Papers reporting formal or certified checks & 0/10 & 1/10 & 10/10 \\
 Verification-related text mentions, total & 3 & 19 & 80 \\
-References, median & 20 & 20 & 18 \\
+References, median & 20 & 20 & 17.5 \\
 \bottomrule\end{tabularx}
 \smallskip
-\begin{minipage}{\linewidth}\scriptsize Verification artifacts in H+AI span Lean~4 proofs, DRAT certificates, 192-bit Arb interval enclosures and exact polynomial, rational or exhaustive certificates across all ten manuscripts. The single formally verified human-only preprint (\arxiv{2611.00153v1}, Lean~4) ranked highest in its cohort under Claude (8.0) and Gemini (9.2) and second under Codex (8.1).\end{minipage}
+\begin{minipage}{\linewidth}\scriptsize Verification artifacts in H+AI span Lean~4 proofs, DRAT certificates, 192-bit Arb interval enclosures and exact polynomial, rational or exhaustive certificates across all ten manuscripts. The single formally verified human-only preprint (\arxiv{2611.00153v1}, Lean~4) ranked highest in its cohort under Claude (8.0) and Gemini (9.2) and fourth under Codex (8.1).\end{minipage}
 \par\vspace{7pt}
 \textbf{C. Longitudinal external collaboration: public v1$\to$vK}\par\smallskip
 \begin{tabularx}{\linewidth}{@{}Yccccc@{}}

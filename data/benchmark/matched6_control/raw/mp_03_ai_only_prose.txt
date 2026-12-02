@@ -1,0 +1,432 @@
+# Centered Cyclic Subgroups Modulo a Product of Two Primes
+
+## Abstract
+
+Let \(m=pq\), where \(p\) and \(q\) are distinct odd primes. We study when the sum of the least positive representatives of a cyclic subgroup, or one of its cosets, equals its midpoint value. Complementary pairing gives centering whenever the subgroup contains \(-1\), but centering can also occur without this symmetry. We give an exact finite arithmetic characterization using characters of the quotient group, together with explicit formulas that evaluate every coefficient using characters modulo the two primes. Centering of the subgroup does not imply centering of all its cosets: modulo \(35\), the subgroup \(\langle13\rangle\) is centered, whereas \(3\langle13\rangle\) is not. For cyclic subgroups of index four, we classify all possible projection patterns and give exact tests and formulas for the sums of all four cosets. For subgroups of order four, the criterion reduces to a single inequality between residues modulo one prime. A further example modulo \(143\) exhibits an index-four subgroup with exactly two centered cosets.
+
+## 1. Introduction and Definitions
+
+Write
+\[
+G=(\mathbb Z/m\mathbb Z)^{*},\qquad m=pq,
+\]
+and let \([x]_d\) denote the least positive representative modulo \(d\) when \(d\nmid x\). For a subset \(A\subseteq G\), define
+\[
+S_m(A)=\sum_{x\in A}[x]_m.
+\]
+If \(H=\langle a\rangle\) has even order \(k\), a coset \(cH\) is **centered** when
+\[
+S_m(cH)=\frac{mk}{2}.
+\]
+
+The Chinese remainder theorem identifies
+\[
+G\simeq\mathbb F_p^{*}\times\mathbb F_q^{*}.
+\]
+Set
+\[
+d=\operatorname{ord}_p(a),\qquad
+e=\operatorname{ord}_q(a),\qquad
+k=\operatorname{lcm}(d,e).
+\]
+The first distinction is between centering forced by negation and centering produced by arithmetic cancellation.
+
+If \(-1\in H\), every coset is invariant under \(x\mapsto -x\). Its representatives therefore occur in pairs summing to \(m\). When \(-1\notin H\), this argument is unavailable, and different cosets can have different sums.
+
+Our characterization in the latter case uses explicit finite character sums. These are arithmetic tests: the required character values are roots of unity determined by residues modulo \(p\) and \(q\), and all summation bounds are specified below. In particular, the criteria do not require knowing any of the unknown coset sums.
+
+A character is a homomorphism from a finite multiplicative group to the complex numbers of absolute value one. A character \(\chi\) modulo \(m\) is extended by zero on nonunits and is called **odd** when \(\chi(-1)=-1\). By the Chinese remainder theorem, it has a unique factorization
+\[
+\chi(x)=\alpha(x\bmod p)\beta(x\bmod q).
+\]
+We write \(\lambda_p\) for the quadratic character modulo \(p\). A quartic character means a character of exact order four.
+
+## 2. Main Theorems
+
+### 2.1. A complete arithmetic criterion
+
+For a nonprincipal character \(\alpha\) modulo a prime \(p\), define
+\[
+C_p(\alpha)=\frac1p\sum_{u=1}^{p-1}u\alpha(u).
+\]
+For nonprincipal characters \(\alpha,\beta\) modulo \(p,q\), respectively, define
+\[
+F_{p,q}(\alpha,\beta)
+=
+-\alpha(q)\beta(p)
+\sum_{u=1}^{p-1}\alpha(u)
+\sum_{v=\lfloor q(p-u)/p\rfloor+1}^{q-1}\beta(v).
+\tag{2.1}
+\]
+An empty inner sum is zero.
+
+For a nonprincipal character \(\chi=\alpha\beta\) modulo \(m\), define its arithmetic coefficient by
+\[
+B_m(\chi)=
+\begin{cases}
+(1-\alpha(q))C_p(\alpha),&\beta\text{ principal},\\[2mm]
+(1-\beta(p))C_q(\beta),&\alpha\text{ principal},\\[2mm]
+F_{p,q}(\alpha,\beta),&\alpha,\beta\text{ both nonprincipal}.
+\end{cases}
+\tag{2.2}
+\]
+
+**Theorem 1.** Let \(H=\langle a\rangle\) have even order \(k\), and put \(n=[G:H]\).
+
+1. Complementary pairing occurs precisely when
+   \[
+   -1\in H
+   \quad\Longleftrightarrow\quad
+   v_2(d)=v_2(e)>0.
+   \tag{2.3}
+   \]
+   In this case every coset is centered.
+
+2. Let
+   \[
+   X_H^-=\{\chi:\chi(a)=1,\ \chi(-1)=-1\}.
+   \]
+   For every \(c\in G\),
+   \[
+   S_m(cH)-\frac{mk}{2}
+   =
+   \frac{m}{n}
+   \sum_{\chi\in X_H^-}\overline{\chi(c)}B_m(\chi).
+   \tag{2.4}
+   \]
+   Consequently,
+   \[
+   H\text{ is centered}
+   \quad\Longleftrightarrow\quad
+   \sum_{\chi\in X_H^-}B_m(\chi)=0.
+   \tag{2.5}
+   \]
+
+3. Every coset is centered if and only if
+   \[
+   B_m(\chi)=0\qquad(\chi\in X_H^-).
+   \tag{2.6}
+   \]
+
+Thus centering of \(H\) permits cancellation between different coefficients; centering of every coset requires their separate vanishing.
+
+### 2.2. Cyclic subgroups of index four
+
+Put
+\[
+P=p-1,\qquad Q=q-1,\qquad
+r=P/d,\qquad s=Q/e,\qquad t=\gcd(d,e).
+\]
+
+**Theorem 2.** Suppose \(H\) is cyclic of even order, has index four, and does not contain \(-1\). Up to interchanging \(p,q\), exactly the following projection patterns occur:
+\[
+(r,s,t)=(4,1,1),\quad(2,1,2),\quad(1,1,4),\quad(2,2,1).
+\tag{2.7}
+\]
+
+In the first three cases \(G/H\) is cyclic of order four. Its character group is generated by an odd quartic character \(\chi\), and the coefficient \(T=B_m(\chi)\) is given by the following table.
+
+| Pattern \((r,s,t)\) | Character \(\chi\) | Coefficient \(T\) |
+|---|---|---|
+| \((4,1,1)\) | \(\alpha_p\) | \((1-\alpha_p(q))C_p(\alpha_p)\) |
+| \((2,1,2)\) | \(\alpha_p\lambda_q\) | \(F_{p,q}(\alpha_p,\lambda_q)\) |
+| \((1,1,4)\) | \(\alpha_p\beta_q\), chosen with \(\chi(a)=1\) | \(F_{p,q}(\alpha_p,\beta_q)\) |
+
+Here \(\alpha_p,\beta_q\) are quartic characters.
+
+Write \(T=R+iI\). In the order
+\[
+\chi(c)=1,\ i,\ -1,\ -i,
+\]
+the four coset sums are exactly
+\[
+\frac{mk}{2}+\frac m2R,\qquad
+\frac{mk}{2}+\frac m2I,\qquad
+\frac{mk}{2}-\frac m2R,\qquad
+\frac{mk}{2}-\frac m2I.
+\tag{2.8}
+\]
+In particular, \(H\) is centered precisely when \(R=0\). The number of centered cosets is four if \(R=I=0\), two if exactly one of \(R,I\) is zero, and zero otherwise.
+
+In the remaining pattern \((2,2,1)\), orient the primes so that
+\[
+p\equiv3\pmod4,\qquad q\equiv1\pmod4.
+\]
+Set
+\[
+U=(1-\lambda_p(q))C_p(\lambda_p),\qquad
+V=F_{p,q}(\lambda_p,\lambda_q).
+\tag{2.9}
+\]
+Then \(G/H\simeq C_2\times C_2\), and
+\[
+S_m(cH)-\frac{mk}{2}
+=
+\frac m4\left(
+\lambda_p(c)U+\lambda_p(c)\lambda_q(c)V
+\right).
+\tag{2.10}
+\]
+Hence \(H\) is centered precisely when \(U+V=0\). There are four centered cosets if \(U=V=0\), two if \(U=V\ne0\) or \(U=-V\ne0\), and zero otherwise.
+
+The first row admits a useful refinement involving only one prime.
+
+**Corollary 3.** In pattern \((4,1,1)\), write
+\[
+C_p(\alpha_p)=A+iB,\qquad \zeta=\alpha_p(q).
+\]
+Then \(A\ne0\) and \(B\ne0\), and
+\[
+H\text{ is centered}
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\text{always},&\zeta=1,\\
+\text{never},&\zeta=-1,\\
+A+B=0,&\zeta=i,\\
+A-B=0,&\zeta=-i.
+\end{cases}
+\tag{2.11}
+\]
+Every coset is centered precisely when \(\zeta=1\).
+
+These results constitute explicit arithmetic criteria for every cyclic index-four subgroup: determine the projection orders, select the indicated local characters, and evaluate (2.1)–(2.2).
+
+### 2.3. The sharper order-four criterion
+
+**Theorem 4.** Suppose \(|H|=4\) and \(-1\notin H\). Centering is possible only when, after interchanging the primes,
+\[
+\operatorname{ord}_p(a)=4,\qquad
+\operatorname{ord}_q(a)=2.
+\tag{2.12}
+\]
+In this case \(p\equiv1\pmod4\). Choose either solution \(i^2\equiv-1\pmod p\), and put
+\[
+w=[q^{-1}]_p,\qquad
+j_+=[w(1+i)]_p,\qquad
+j_-=[w(1-i)]_p.
+\]
+Then
+\[
+S_m(H)=
+\begin{cases}
+m,&j_++j_-<p,\\
+2m,&j_++j_->p.
+\end{cases}
+\tag{2.13}
+\]
+Equality \(j_++j_-=p\) cannot occur. Thus the exact centering criterion is
+\[
+j_++j_->p,
+\tag{2.14}
+\]
+or, equivalently,
+\[
+[w(1+i)]_p>[2w]_p.
+\tag{2.15}
+\]
+
+## 3. Complete Proofs
+
+### 3.1. Pairing and the character formula
+
+If \(-1\in H\), negation partitions each coset into distinct pairs whose representatives sum to \(m\). This proves centering.
+
+For the criterion (2.3), an exponent \(j\) gives \(a^j=-1\) precisely when \(d,e\) are even and
+\[
+j\equiv d/2\pmod d,\qquad
+j\equiv e/2\pmod e.
+\]
+These congruences are compatible exactly when \(d/2-e/2\) is divisible by \(\gcd(d,e)\). Their odd parts cause no obstruction. Their powers of two are compatible exactly when \(v_2(d)=v_2(e)>0\).
+
+We next establish the arithmetic meaning of (2.2):
+\[
+B_m(\chi)=\frac1m\sum_{x=1}^{m-1}x\chi(x).
+\tag{3.1}
+\]
+
+Suppose first that \(\chi\) is induced from a nonprincipal character \(\alpha\) modulo \(p\). Sum initially over all integers from \(1\) to \(pq\), retaining the extension of \(\alpha\) that vanishes at multiples of \(p\). Since \(\sum_{u=1}^{p-1}\alpha(u)=0\), periodicity gives
+\[
+\sum_{x=1}^{pq}x\alpha(x)
+=
+q\sum_{u=1}^{p-1}u\alpha(u).
+\]
+The terms divisible by \(q\), which must be removed to restrict to units modulo \(pq\), sum to
+\[
+q\alpha(q)\sum_{u=1}^{p-1}u\alpha(u).
+\]
+Division by \(pq\) proves the first case of (2.2). The other single-prime case is identical.
+
+Now suppose both local characters are nonprincipal. Every unit has a unique representation
+\[
+x=qu+pv-pq\,\mathbf1_{qu+pv>pq},
+\qquad
+1\le u<p,\quad1\le v<q.
+\]
+The equality \(qu+pv=pq\) is impossible, by reduction modulo \(p\). Moreover,
+\[
+\chi(x)=\alpha(q)\beta(p)\alpha(u)\beta(v).
+\]
+When (3.1) is expanded, the terms involving \(qu\) and \(pv\) vanish because the local character sums vanish. The remaining term is exactly (2.1).
+
+Let \(X_H\) be the characters trivial on \(H\). Character orthogonality gives
+\[
+\mathbf1_{cH}(x)=
+\frac1n\sum_{\chi\in X_H}\overline{\chi(c)}\chi(x).
+\tag{3.2}
+\]
+Indeed, the sum is \(n\) when \(xc^{-1}\in H\); otherwise multiplication by a quotient character nontrivial at \(xc^{-1}H\) shows that it is zero. Such characters exist because a finite abelian group is a product of cyclic groups, on each of which the characters are the usual roots-of-unity homomorphisms.
+
+Multiply (3.2) by \([x]_m\) and sum over \(G\). The principal character contributes \(mk/2\), since the sum of all unit representatives is \(m|G|/2\).
+
+For a nonprincipal even character, changing \(x\) to \(m-x\) gives
+\[
+\sum_x x\chi(x)
+=
+\sum_x(m-x)\chi(x)
+=
+-\sum_x x\chi(x),
+\]
+where \(\sum_x\chi(x)=0\) was used. Its contribution is therefore zero. The odd contributions give (2.4).
+
+Finally, if every coset deviation is zero, orthogonality on \(G/H\) recovers each coefficient in (2.4) as zero. The converse follows directly from that formula. This proves Theorem 1.
+
+### 3.2. Classification and evaluation at index four
+
+Since \(k=de/t\),
+\[
+[G:H]=\frac{PQ}{de/t}=rst.
+\tag{3.3}
+\]
+At index four, \(rst=4\).
+
+If \(t=4\), necessarily \(r=s=1\). If \(t=2\), then \(rs=2\), giving \((2,1,2)\) after interchanging primes. If \(t=1\), then \(rs=4\), giving \((4,1,1)\) or \((2,2,1)\). This proves the exhaustive list.
+
+In pattern \((4,1,1)\), the projection of \(H\) modulo \(p\) is the subgroup of fourth powers, and its projection modulo \(q\) is the full group. Their orders are coprime, so \(H\) is their direct product. A quartic character \(\alpha_p\) therefore has kernel \(H\) on \(G\). Since \(Q\) is even and \(\gcd(P/4,Q)=1\), the number \(P/4\) is odd. Consequently \(\alpha_p(-1)=-1\).
+
+In pattern \((2,1,2)\), the first projection is the subgroup of squares. Its order \(d\) is even, and a generator of it has quartic character value \(-1\). A generator of the full group modulo \(q\) has quadratic character value \(-1\). Thus \(\alpha_p\lambda_q\) annihilates \(a\). It has order four, so its kernel has the same size as \(H\) and equals \(H\).
+
+In pattern \((1,1,4)\), both projections of \(a\) are generators. Choose quartic characters satisfying
+\[
+\alpha_p(a)=i,\qquad \beta_q(a)=-i.
+\]
+Their product again has kernel \(H\).
+
+In these last two cases, the quartic character must be odd: if it were even, its kernel would contain \(-1\), contrary to the hypothesis. Its square is even, so the two odd quotient characters are exactly \(\chi,\overline\chi\). Their coefficients are conjugates by (3.1). Substitution in (2.4) gives
+\[
+S_m(cH)-\frac{mk}{2}
+=
+\frac m2\operatorname{Re}\bigl(\overline{\chi(c)}T\bigr),
+\]
+which proves (2.8) and its centering assertions.
+
+In pattern \((2,2,1)\), the two square subgroups have coprime orders, so \(H\) is their direct product. Since \(k\) is even, exactly one of these orders is even. We may therefore orient the primes as stated. The quotient characters are
+\[
+1,\quad\lambda_p,\quad\lambda_q,\quad\lambda_p\lambda_q.
+\]
+Exactly \(\lambda_p\) and \(\lambda_p\lambda_q\) are odd. Formula (2.4) proves (2.10); their two signs independently take all four possibilities. The stated count of centered cosets follows.
+
+For Corollary 3, let
+\[
+D_j=\{u:\alpha_p(u)=i^j\},\qquad N=(p-1)/4.
+\]
+Here \(N\) is odd and \(-D_j=D_{j+2}\). Thus
+\[
+pA=2\sum_{u\in D_0}u-Np,\qquad
+pB=2\sum_{u\in D_1}u-Np.
+\]
+Both right sides are odd integers, hence nonzero. Multiplication of \(A+iB\) by \(1-\zeta\) gives (2.11). Since \(A+iB\ne0\), all four cosets are centered exactly when \(\zeta=1\).
+
+### 3.3. Proof of the order-four criterion
+
+A preliminary obstruction is useful. If every element of \(H\) is \(1\) modulo a prime \(\ell\mid m\), then
+\[
+S_m(H)\equiv k\pmod\ell.
+\]
+Centering would imply \(\ell\mid k\), because \(mk/2\) is divisible by \(\ell\). For \(k=4\), this is impossible for an odd prime.
+
+The projection orders divide four and have least common multiple four. Equal projection orders four would put \(-1\) in \(H\); a projection order one is excluded by the obstruction. Hence only \((d,e)=(4,2)\), up to interchange, can center.
+
+Choose the generator so that its residue modulo \(p\) is \(i\). Its residue modulo \(q\) is \(-1\). Therefore
+\[
+[a]_m=qj_+-1,\qquad [a^3]_m=qj_--1.
+\]
+Put
+\[
+s_0=[2q^{-1}]_p.
+\]
+Since \(j_++j_-\equiv s_0\pmod p\), their sum is either \(s_0\) or \(s_0+p\). In particular, it cannot equal \(p\).
+
+Let \(U=1+[a^2]_m\). Then
+\[
+0<U<m,\qquad U\equiv0\pmod p,\qquad U\equiv2\pmod q.
+\]
+Also \(0<qs_0-2<m\), and this number is \(0\) modulo \(p\) and \(-2\) modulo \(q\). Consequently
+\[
+U+qs_0-2=m.
+\]
+It follows that
+\[
+S_m(H)
+=
+U+q(j_++j_-)-2
+=
+m\quad\text{or}\quad2m,
+\]
+with the second value precisely when \(j_++j_-=s_0+p>p\).
+
+Finally, \(j_-\equiv s_0-j_+\pmod p\). Thus the larger sum occurs exactly when \(j_+>s_0\), proving (2.15).
+
+## 4. Explicit Examples, Boundary Cases, and Discussion
+
+**A centered subgroup with an uncentered coset.** Take
+\[
+m=35,\qquad a=13.
+\]
+Then
+\[
+H=\{1,13,29,27\},\qquad S_{35}(H)=70=\frac{35\cdot4}{2}.
+\]
+Nevertheless,
+\[
+3H=\{3,4,17,11\},\qquad S_{35}(3H)=35.
+\]
+Also \(-1=34\notin H\). This disproves the implication from centering of \(H\) to centering of every coset.
+
+For the entire order-four family with \(p=5\), choose \(i=2\). Evaluating (2.15) for the four possible nonzero residues of \(q\) gives the particularly simple classification
+\[
+H\text{ centered}
+\quad\Longleftrightarrow\quad
+q\equiv1\text{ or }2\pmod5,
+\]
+provided the projection orders are \((4,2)\). For \(q\equiv3\) or \(4\pmod5\), the subgroup sum is \(m\).
+
+**An index-four example with exactly two centered cosets.** Let
+\[
+p=13,\qquad q=11.
+\]
+Choose the quartic character \(\alpha\) modulo \(13\) with \(\alpha(2)=i\). Its four value classes are
+\[
+\{1,3,9\},\quad\{2,5,6\},\quad
+\{4,10,12\},\quad\{7,8,11\},
+\]
+whose sums are \(13,13,26,26\). Hence
+\[
+C_{13}(\alpha)=-1-i,\qquad \alpha(11)=-i,
+\]
+and
+\[
+T=(1+i)(-1-i)=-2i.
+\]
+The kernel modulo \(143\) is cyclic of order \(30\); explicitly it is
+\[
+H=\langle68\rangle,
+\]
+because \(68\) has orders \(3\) and \(10\) modulo \(13\) and \(11\). Formula (2.8) gives its four coset sums as
+\[
+2145,\qquad2002,\qquad2145,\qquad2288.
+\]
+Exactly two cosets are centered, including \(H\).
+
+**Boundary cases.** A subgroup of order two has the form \(\{1,t\}\). Its sum equals \(m\) precisely when \(t=m-1\), so order two admits no centering without complementary pairing. For odd subgroup order, centering is impossible because \(m|H|/2\) is not an integer.
+
+The distinction between subgroup centering and centering of every coset is therefore exact. Complementary pairing forces all cosets to center. Without it, the identity coset centers when its odd character coefficients cancel, while all cosets center only when those coefficients vanish separately. At index four, this distinction becomes the explicit coordinate tests (2.8) and (2.10); at order four, it becomes the single sharp residue inequality (2.15).

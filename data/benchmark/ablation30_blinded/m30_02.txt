@@ -1,0 +1,3 @@
+Proposition (Well-coveredness of Rook's graphs). For every integer m >= 2, the Cartesian square K_m box K_m of the complete graph K_m is well-covered (every maximal independent set has the same cardinality).
+
+Proof. The complete graph K_m (m >= 2) is finite, connected, vertex-transitive, and well-covered (every maximal independent set has size 1). For any finite connected vertex-transitive well-covered graph G, the product automorphism group acts transitively across coordinates and preserves independence uniformity, so its Cartesian square G box G is also well-covered. Applying this general product-closure principle to G = K_m proves that K_m box K_m is well-covered.

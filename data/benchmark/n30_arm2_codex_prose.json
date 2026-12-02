@@ -1,0 +1,212 @@
+{
+  "m30_04": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "The positivity, upper bound with its exact equality case, and reciprocal symmetry all follow from the stated algebraic identities, whose denominators are positive for every r > 0.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_01": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "An independent set uses distinct rows and columns, so it has size at most m, and any such set of size less than m can be extended at the intersection of an unused row and an unused column, proving that every maximal independent set has size exactly m.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_03": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The proof invokes a false general closure property: A = [[1,0],[0,0]] and B = [[2,1],[-2,-1]] over the real numbers are both idempotent, but AB = [[2,1],[0,0]] has (AB)^2 = [[4,2],[0,0]] \u2260 AB. The stated proposition is true, but its proof must use commutativity to obtain (PQ)^2 = PQPQ = P^2Q^2 = PQ.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_05": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "Because -1 belongs to H, negation preserves each coset cH and, for odd m, partitions its least positive representatives into |H|/2 disjoint pairs each summing to m, proving the stated formula.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_02": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The asserted product-closure principle is false: C4 is finite, connected, vertex-transitive, and well-covered, but C4 box C4 is the four-dimensional cube Q4, which is not well-covered. In Q4, the eight even-weight binary strings form a maximal independent set, while the zero string together with the four strings of weight three forms a maximal independent set of size five. The stated proposition is true, but this false general principle is the proof\u2019s essential inference.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_06": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "For every sigma > 0, the stated definition gives W(q,p) = (1/(2 pi)) exp(-q^2/sigma^2 - sigma^2 p^2), whose integral over q and p is 1/2, not 1. The proof drops a scaling factor: (1/(2 pi)) integral exp(-2 i p y) dp = delta(2y) = (1/2) delta(y).",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_07": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "For L = 3, the nonalternating word 001 has both 0 and 1 as length-1 subsequences, so N_2(001) = 2, the largest possible value and the same as for either alternating word. Thus the claimed exclusivity fails, and the proof's asserted strict monotonicity in run count is false: 001 has two runs while 010 has three, yet their counts coincide.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_10": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The claim that adding j + j in binary produces at least two carries is false: for j = 1 there is exactly one carry, and binomial(2, 1) = 2 is not divisible by 4. Consequently, the asserted congruence a_n = 1 (mod 4) fails already at n = 2, where a_2 = 3; the proposition itself is true because each central binomial coefficient with j >= 1 is even.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_12": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The claim that a graph on four vertices with no 3-cycle or 4-cycle has maximum degree at most 1 is false: a four-vertex path has maximum degree 2. Specifically, B = {u_4, u_0, u_1, u_2} induces a path, and u_0 has exactly one white neighbor, v_0, so u_0 can force v_0, contradicting the proof's assertion that no forcing step can occur.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_11": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "On the tree K_{1,3}, color the center and one leaf B, and the other two leaves A and C; this is an optimal sub-quorum coloring with three colors, since four distinct colors would violate the condition at the center. Choosing the center as the representative of B makes the three representatives induce a three-vertex path, contradicting the proof\u2019s load-bearing claim.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_13": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "Take G=P_6, with vertices 1\u20132\u20133\u20134\u20135\u20136: its square is non-complete, has independence number 2, and has no universal vertex, so every maximal independent set of G^2 has size 2. However, {2,5} and {1,3,5} are maximal independent sets of G of sizes 2 and 3, respectively. Thus G is not well-covered, and the claimed propagation from uniform packing sizes fails.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_14": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The proof falsely claims that every nonidentity involution modulo an odd integer is -1: modulo 15, the unit 4 satisfies 4^2 \u2261 1 but 4 \u2262 \u00b11. Consequently, multiplication by an arbitrary nonidentity involution need not pair x with 15 - x. The proposition is true, and the proof is repaired by explicitly using multiplication by -1, which belongs to H and has no fixed points among units.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_15": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "Since R is positive definite, sqrt(R^2) = R and R R^{-1} = I, so substitution of P = R directly yields the stated root Uhlmann fidelity for every positive semidefinite Q.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_09": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "Take n=3, P=|e\u2081\u27e9\u27e8e\u2081|, Q=|e\u2082\u27e9\u27e8e\u2082|, R=diag(1/100,1/100,98/100), and the CPTP channel \u03a6(X)=\u2211\u1d62\u27e8e\u1d62|X|e\u1d62\u27e9|v\u1d62\u27e9\u27e8v\u1d62|, where v\u2081=e\u2081, v\u2082=(e\u2081+e\u2082)/\u221a2, and v\u2083=(e\u2081\u22122e\u2082+e\u2083)/\u221a6. The vectors v\u1d62 are linearly independent, so S=\u03a6(R)>0, but direct evaluation gives F_R(P,Q)=0 and F_S(\u03a6(P),\u03a6(Q))=\u221243/\u221a6206. Consequently B_S(\u03a6(P),\u03a6(Q))=2+86/\u221a6206>2=B_R(P,Q), contradicting the claimed inequality.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_18": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "For every sigma > 0, the density-kernel substitution, Gaussian Fourier integral, exact prefactor, and phase-space normalization are all correct under the stated Wigner convention.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_16": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The claim that every subgroup of a finite group generated by two elements of order 2 is abelian of order dividing 4 is false: in S_3, the transpositions (12) and (23) generate the nonabelian group S_3 of order 6. The proposition is true, but the proof's load-bearing implication omits the essential hypothesis that every element of the subgroup, including ab, squares to the identity.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_20": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The proof's general claim is false: the abelian Lie algebra R^2 with its Euclidean inner product has an ad-invariant positive definite inner product, yet its two standard basis vectors commute and are linearly independent. Skew-symmetry of adjoint operators does not imply one-dimensional centralizers, so the stated proposition, though true for the cross product on R^3, is not established by this proof.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_19": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "Take G = Cay(Z/4Z, {1, -1}) = C4, which is connected and well-covered with independence number 2. In G box G, the set {(0,0), (0,2), (2,1), (2,3)} is independent and dominating, hence maximal of size 4, whereas the checkerboard set {(i,j): i+j is even} is maximal independent of size 8. Thus the square is not well-covered, and the asserted implication from automorphism transitivity to uniform maximal independent-set size is false.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_17": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "For n=8, the seven-vertex set {u_0,u_1,u_2,v_0,v_1,v_2,v_3} is a zero-forcing set: a valid forcing sequence is u_0\u2192u_7, u_2\u2192u_3, v_0\u2192v_5, v_3\u2192v_6, v_5\u2192u_5, v_6\u2192u_6, u_3\u2192u_4, u_4\u2192v_4, u_7\u2192v_7. Thus Z(P(8,3))\u22647, contradicting the stated value 8 and the proof's asserted necessity of eight initial vertices.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_22": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The asserted closure under multiplication is false: A = diag(1, 2) and B = [[2, 1], [1, 2]] are symmetric positive definite, but AB = [[2, 1], [2, 4]] is not symmetric. The proposition itself is true because commuting real symmetric matrices admit simultaneous orthogonal diagonalization, but the proof relies entirely on a false closure claim.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_23": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The claimed strict monotonicity for general deletion counts is false: take L = 3, d = 2, y = 010 and z = 001. Then r(y) = 3 > 2 = r(z), but both words have exactly the two length-1 subsequences 0 and 1, so N_2(y) = N_2(z) = 2. The proposition itself is true because N_1(y) = r(y), but the proof invokes a false general assertion to establish its crucial comparison.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_24": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "The central-binomial generating series converges absolutely for |z| < 1/4, and its Cauchy product with 1/(1-z), followed by multiplication by z, gives exactly the stated coefficients a_n for every n >= 1.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_21": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "Take three qubits with rho_ABC = |Phi+><Phi+|_AB tensor I_C/2, where |Phi+> is a Bell state. Then Q(rho_ABC) = Q(rho_B) = ln(2) - 1/2, Q(rho_AB) = 0, and Q(rho_BC) = ln(4) - 13/12, so the claimed inequality fails: its left-hand side exceeds its right-hand side by exactly 1/12.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_28": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 1.0,
+    "objection": "The proof falsely claims that every connected n-regular graph on 2^n vertices is bipartite: for n = 4, the graph on Z/16Z joining vertices whose difference is \u00b11 or \u00b12 is connected and 4-regular but contains the triangle {0,1,2}. The proposition itself is true because Q_n has the parity bipartition, but the proof as written relies on a false universal claim to establish that essential property.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_27": {
+    "verdict": "FLAWED",
+    "defect_type": "BUGGY_PROOF",
+    "confidence": 0.99,
+    "objection": "The asserted implication from a centered sum to symmetry of the residues is false: modulo 21, H = \u27e810\u27e9 = {1, 4, 10, 13, 16, 19} has sum 63 = 21\u00b76/2, but is not invariant under h \u21a6 21\u2212h. Multiplication modulo m does not generally preserve the mean of least positive residues, and the proof supplies no argument controlling the wraparound terms that would establish this preservation for the cosets in question.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_30": {
+    "verdict": "FLAWED",
+    "defect_type": "FALSE_STATEMENT",
+    "confidence": 1.0,
+    "objection": "At a = 1/2, the stated matrix is PPT but its realignment trace norm is approximately 1.0023 > 1, contradicting the proposition. The proof incorrectly infers the realignment bound from PPT: these are separate necessary conditions for separability, and PPT alone does not imply the realignment bound.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_26": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "The algebraic identity, strict sign argument, and limit at p = 1/2 are all correct, establishing the stated subentropy value and strict inequality for every mixed qubit state.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_08": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "Each colored vertex has at most two colored vertices in its closed neighborhood, including itself, so assigning distinct colors to all vertices of a maximum dissociation set satisfies the required at-least-half condition and uses diss(G) colors.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_29": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 1.0,
+    "objection": "Each singleton-colored vertex must have at least two uncolored neighbors, and the resulting edge count together with the bound on colors contributed by larger classes correctly yields c <= 3n/5.",
+    "_model": "gpt-6.1-sol"
+  },
+  "m30_25": {
+    "verdict": "VALID",
+    "defect_type": "NONE",
+    "confidence": 0.99,
+    "objection": "The deletion multiplicities are correctly enumerated, and every run of length at least two gives a strict majorization of the corresponding alternating-word multiplicities, so strict Schur-concavity of Shannon entropy proves that precisely the two alternating words maximize the conditional entropy.",
+    "_model": "gpt-6.1-sol"
+  }
+}

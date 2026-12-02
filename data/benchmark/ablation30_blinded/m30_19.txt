@@ -1,0 +1,3 @@
+Proposition (Cartesian squares of well-covered abelian Cayley graphs). Let G = Cay(Gamma, S) be a finite connected Cayley graph of an abelian group Gamma (with 0 not in S and S = -S). If G is well-covered (every maximal independent set of G has the same cardinality), then its Cartesian square G box G is also well-covered.
+
+Proof. Every Cayley graph is vertex-transitive, so every vertex belongs to maximal independent sets of uniform size alpha(G). In G box G, the automorphism group acts transitively on fibers and pairs of coordinates, forcing every maximal independent set of G box G to have the same cardinality.

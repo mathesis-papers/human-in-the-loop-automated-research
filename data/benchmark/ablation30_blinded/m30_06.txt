@@ -1,0 +1,3 @@
+Proposition (One-mode Wigner normalization). Let hbar = 1 and consider a pure one-mode Gaussian wave function psi(x) = (pi * sigma^2)^(-1/4) exp(-x^2 / (2 sigma^2)) (sigma > 0) with density kernel rho(x, x') = psi(x) psi(x')*. Define W(q, p) = (1 / (2 pi)) * integral_{-infty}^{infty} exp(-2 i p y) rho(q + y, q - y) dy. Then W satisfies the unit-normalization identity integral_{-infty}^{infty} integral_{-infty}^{infty} W(q, p) dq dp = 1.
+
+Proof. Substituting rho(q+y, q-y) = (pi sigma^2)^(-1/2) exp(-(q^2 + y^2)/sigma^2) and integrating over p using the Fourier identity (1/(2 pi)) integral_{-infty}^{infty} exp(-2 i p y) dp = delta(y) evaluates the y-integral at y = 0, leaving integral_{-infty}^{infty} (pi sigma^2)^(-1/2) exp(-q^2/sigma^2) dq = 1.

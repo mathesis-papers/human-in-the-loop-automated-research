@@ -1,0 +1,3 @@
+Proposition (Complete graphs have well-covered Cartesian squares). For every integer m >= 2, the Cartesian square K_m box K_m (the Rook's graph on m x m vertices) is well-covered, with every maximal independent set having cardinality exactly m.
+
+Proof. Vertices of K_m box K_m correspond to entries (i, j) of an m x m grid, with two distinct vertices adjacent if and only if they share a row or a column. An independent set corresponds to a placement of non-attacking rooks, which has size at most m. If an independent set I has size k < m, then at least m - k rows and m - k columns are empty, so any cell (r, c) in an empty row and empty column extends I. Hence every maximal independent set corresponds to a permutation matrix and has cardinality exactly m.

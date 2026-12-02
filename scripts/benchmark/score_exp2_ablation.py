@@ -3,9 +3,9 @@
 verification-target obligation gate (Sun et al., Nature Machine Intelligence 2026)."""
 import json
 from pathlib import Path
-from scipy.stats import fisher_exact
+from scipy.stats import binomtest, fisher_exact
 
-BASE = Path("data/benchmark/exp2_ablation")
+BASE = Path(__file__).resolve().parents[2] / "data/benchmark"
 gt_rows = json.loads((BASE / "ablation20_ground_truth.json").read_text())
 gt = {r["blind_id"]: r["ground_truth"] for r in gt_rows}
 gt_meta = {r["blind_id"]: r for r in gt_rows}
@@ -17,7 +17,7 @@ arm4 = json.loads((BASE / "arm4_executable_gate.json").read_text())
 bids = sorted(gt.keys())
 assert len(arm1) == 20 and len(arm2) == 20 and len(arm4) == 20, f"Counts: {len(arm1)}, {len(arm2)}, {len(arm4)}"
 
-# Define 5 exact arms:
+# Define the six evaluation configurations:
 # 1. Claude prose-only (claude-opus-5-5)
 # 2. Codex prose-only (gpt-6.1-sol)
 # 3. Cross-family prose union (flagged by Claude OR Codex)
@@ -58,12 +58,39 @@ def eval_arm(preds):
         "fisher_exact_p": round(float(p_fisher), 6),
     }
 
-summary = {"n_total": 20, "n_flawed": 10, "n_valid": 10, "arms": {}, "per_claim": []}
+valid_bids = [b for b in bids if gt[b] == "VALID"]
+summary = {"n_total": len(bids), "n_flawed": len(bids) - len(valid_bids),
+           "n_valid": len(valid_bids), "arms": {}, "per_claim": []}
 print("=== Track 2: 20-Claim Mechanistic Ablation (10 Real Flawed + 10 Matched Valid) ===")
 for name, preds in arms.items():
     m = eval_arm(preds)
     summary["arms"][name] = m
-    print(f"  {name:32s} | TP={m['TP']:2d}/10 FP={m['FP']:2d}/10 | Rec={m['recall_pct']:5.1f}% FPR(Slop)={m['fpr_slop_pct']:5.1f}% Prec={m['precision_pct']:5.1f}% F1={m['f1_pct']:5.1f}% Acc={m['accuracy_pct']:5.1f}% p={m['fisher_exact_p']:.6f}")
+    print(f"  {name:32s} | TP={m['TP']:2d}/10 FP={m['FP']:2d}/10 | Rec={m['recall_pct']:5.1f}% FPR={m['fpr_slop_pct']:5.1f}% Prec={m['precision_pct']:5.1f}% F1={m['f1_pct']:5.1f}% Acc={m['accuracy_pct']:5.1f}% Verdict vs truth Fisher p={m['fisher_exact_p']:.6f}")
+
+prose = arms["arm3_prose_union"]
+gate = arms["arm4_exec_gate_standalone"]
+prose_fp = sum(prose[b] == "FLAWED" for b in valid_bids)
+gate_fp = sum(gate[b] == "FLAWED" for b in valid_bids)
+prose_only = sum(prose[b] == "FLAWED" and gate[b] == "VALID" for b in valid_bids)
+gate_only = sum(prose[b] == "VALID" and gate[b] == "FLAWED" for b in valid_bids)
+n_valid = len(valid_bids)
+fisher_p = fisher_exact([[prose_fp, n_valid - prose_fp],
+                         [gate_fp, n_valid - gate_fp]], alternative="two-sided").pvalue
+discordant = prose_only + gate_only
+mcnemar_p = binomtest(prose_only, discordant).pvalue if discordant else 1.0
+gate_upper = binomtest(gate_fp, n_valid, alternative="less").proportion_ci(0.95).high
+summary["valid_theorem_comparison"] = {
+    "n_paired": n_valid,
+    "prose_union_false_positives": prose_fp,
+    "exec_gate_false_positives": gate_fp,
+    "prose_union_only_false_positives": prose_only,
+    "exec_gate_only_false_positives": gate_only,
+    "fisher_exact_p_two_sided_unpaired": float(fisher_p),
+    "mcnemar_exact_p_two_sided": mcnemar_p,
+    "exec_gate_fpr_clopper_pearson_upper_95_one_sided": gate_upper,
+}
+print("\n=== Valid theorems: prose union vs standalone executable gate ===")
+print(json.dumps(summary["valid_theorem_comparison"], indent=2))
 
 print("\n=== Per-Claim Breakdown ===")
 for b in bids:

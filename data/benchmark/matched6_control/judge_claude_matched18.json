@@ -1,0 +1,200 @@
+{
+  "mc_01": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 8.3,
+    "verification_grounding": 7.2,
+    "novelty_significance": 7.8,
+    "literature_attribution": 7.3,
+    "clarity_exposition": 7.2,
+    "overall": 7.8,
+    "rationale": "The manuscript resolves the Datta\u2013Dorlas\u2013Jozsa\u2013Benatti subadditivity conjecture for subentropy. It proves subadditivity through a positive Haar-compression representation and a pinching argument. Its stated values check out independently: the subentropy strong-subadditivity defect of 1/12 for a Bell state tensored with a maximally mixed qubit, the deficit identity 1\u2212H_k, the optimal two-qubit coefficients 1/3 and 2/3, and the dephasing gain ln2\u22121/2. Claims are carefully scoped: the common-ambient-dimension convention is justified, the restriction to the pure-factor family is stated, and open constants are acknowledged. On the downside, the purity-product bounds in arbitrary dimensions are very weak (an inverse quartic factor in d, and a fourth-root stability exponent), the operational capacity interpretation looks somewhat engineered, nothing is machine-checked beyond exact rational/polynomial certificates, and the dense notation and very long proof apparatus make the paper hard to read for specialists.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_02": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 7.5,
+    "verification_grounding": 6.0,
+    "novelty_significance": 4.0,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.0,
+    "overall": 5.0,
+    "rationale": "I re-derived the doubling identity D(2C)=2D(C)+E(C), all four rows of the index-four table, the Sylow-2 subgroup count under condition (8), and the j+l>r criterion for order four, and found no errors. I also hand-checked the examples modulo 35, 39, 87, 15, 51 and 185; all their stated sums and counts are correct. The main weaknesses are significance and scholarship. The orbit criterion (3)-(5) is the classical Dirichlet halving argument stripped of its characters, and it costs as much as summing the residues directly. Centering is equivalent to the vanishing of certain character sums B_{1,\u03c7} over odd characters trivial on H, and the paper never makes this connection, which would explain, for example, why all cosets can be centered without -1 in H. The manuscript has no references at all, overloads the symbols r, s and t across sections, and the enumeration up to 43 is described but supplies no code or data.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_03": {
+    "correctness_rigor": 8.3,
+    "claim_calibration": 8.5,
+    "verification_grounding": 6.8,
+    "novelty_significance": 4.0,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.8,
+    "overall": 5.0,
+    "rationale": "Every derivation I re-checked holds: the integral representation (14) with \u03a3a_j=s, the Hessian bound (16) and the resulting concavity, the uniform-spectrum values (18)-(19), the hypergeometric moments (21), the harmonic-number identity (23), the zero-padding recursion (26), the binomial factorial moments (27), and the exact defects 1/12, (10) and \u03b1/2\u2212\u03b1\u00b2/2+\u03b1\u00b3/12. The paper also states openly that universal subadditivity is unresolved; the title, however, promises more than is delivered, and the Birkhoff decomposition is only sketched, with the Hall-type existence step omitted. The counterexample amounts to the purification observation that strong subadditivity with a pure AB marginal forces superadditivity on product states, so any functional that is not additive on I/2\u2297I/2 fails; together with the unresolved subadditivity question and the complete absence of references (no Jozsa\u2013Robb\u2013Wootters, Nichols\u2013Wootters, or Datta et al.), this limits both significance and scholarly grounding.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_04": {
+    "correctness_rigor": 8.6,
+    "claim_calibration": 8.8,
+    "verification_grounding": 8.8,
+    "novelty_significance": 5.3,
+    "literature_attribution": 5.6,
+    "clarity_exposition": 8.1,
+    "overall": 6.9,
+    "rationale": "The orbit decomposition, the reduction to elementary collapses (Proposition 2.5), the classification of merging lazy maps (Lemma 3.1), and the factorization T = R B_s alpha all check out. The counts 59,712, 57,344, 65,024 and 19,360 and the totals in Table 1 also re-derive correctly, and the relative-rank and unique-maximal-submonoid arguments are clean. Verification is strong and honestly scoped: the criterion and the cardinalities of M and <L> are kernel-checked in Lean without native_decide, the breadth-first search uses a sound certificate (closure plus edge inequalities), the word-length table is explicitly excluded from the formalization, and the paper states that a structural criterion for <L> remains open. Significance is limited, however: this is a complete analysis of a single 16-configuration instance whose non-generation was already shown in [2], the seven-item bibliography leaves the wider literature on transformation-semigroup ranks, idempotent generation and CA monoids largely unengaged, and a few steps are very terse (e.g., the merger assumption used in the constant-pattern case of Lemma 3.1).",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_05": {
+    "correctness_rigor": 7.3,
+    "claim_calibration": 7.8,
+    "verification_grounding": 5.0,
+    "novelty_significance": 5.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 6.6,
+    "overall": 6.0,
+    "rationale": "The main chain of reasoning holds up under spot checks. The run-based collision classification (Lemma 3) and its rewritten form (7) are correct. The supersequence formula (8) reproduces direct enumerations for received words 0, 00, 01, 001 and 0^L. The convexity computation for D_L'' and the final bound 6log3+3log e-13>0 are correct, and the length-3/4/5 exceptions and the smoothing bounds in (12)-(17) agree with exhaustive small-case counts. These results directly support the precisely calibrated threshold claim at L=5. Weaknesses: the exhaustiveness and distinctness of the supersequence construction table, and the connectivity of the elementary moves, are each justified in a single sentence. The run-smoothing step acts on run-length compositions, where an even-length interior run flips the symbols of later runs, and the manuscript never says so. The paper offers no computational or formal check of small cases. It has no references at all: it ignores the deletion-channel and subsequence-multiplicity literature (Levenshtein, Hirschberg, Calabi-Hartnett, Mitzenmacher, Atashpendar et al. on entropy-minimizing subsequences for single and double deletions), so the size of its contribution cannot be judged.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_06": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 8.0,
+    "verification_grounding": 7.2,
+    "novelty_significance": 4.5,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.5,
+    "overall": 5.6,
+    "rationale": "I checked Theorem 1 by hand and it holds: the stabilizer-monotonicity argument, the classification of free-orbit-merging lazy maps (only the six homogeneous two-site rules), the QRU factorization, and the count 256\u00b7224+74\u00b732=59,712 are all correct and consistent with the supplied admissibility test. The lazy-only results (|<L>|=4,007, word length at most six) rest on a complete, reproducible exact-integer breadth-first search with a stated closure invariant and a stated cross-check; no formal certificate is provided, and I did not run the code here, though its encodings, the identity rule 43,690 and the witness 18,838 all check out. The main weaknesses are scope and context: the result covers only C2\u00d7C2 with a binary alphabet, gives no generalization or structural link to the broader theory of monoids of cellular automata over finite groups (ranks, generation by invertible and idempotent maps), and cites no prior literature at all, not even the work that introduced lazy cellular automata.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_07": {
+    "correctness_rigor": 8.3,
+    "claim_calibration": 8.6,
+    "verification_grounding": 7.5,
+    "novelty_significance": 5.6,
+    "literature_attribution": 7.9,
+    "clarity_exposition": 7.6,
+    "overall": 6.9,
+    "rationale": "The arguments I checked are correct and complete with explicit hypotheses: the character criterion (Theorem 3.2) and the half-interval comparison with Pomerance\u2013Ulmer, the lifting identity (Lemma 5.4), the imprimitive quartic classification with odd nonzero moments u, v and its deviation table (Theorem 5.5, conductor-13 corollary), the CRT reduction (Lemma 5.9), and the triangular interchange/parity identities; every numerical example (mod 15, 85, 35, 39, 65, 143, 689, 767) agrees with the stated formulas. Calibration and attribution are unusually candid: the paper credits Pomerance\u2013Ulmer, Pujahari\u2013Saikia, Girstmair and Merca for the framework and the divisibility observation, and it separates fixed-conductor proportions from fixed-generator densities. The main weaknesses are significance and scope. Most results apply classical character-sum and class-number machinery to a niche question; the primitive quartic case yields criteria rather than a classification, index six is covered only by counts and a single family, and the Lean formalization covers only the peripheral counterexample and lifted identity, so the core theorems are not machine-checked.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_08": {
+    "correctness_rigor": 7.5,
+    "claim_calibration": 6.0,
+    "verification_grounding": 5.0,
+    "novelty_significance": 3.8,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 6.8,
+    "overall": 4.6,
+    "rationale": "The proofs hold up on inspection. The character expansion (2.4), the derivation of F_{p,q} by CRT splitting, the classification rst=4 with its kernel identifications, Corollary 3, and the order-four criterion (U + qs_0 - 2 = m) are all correct, and both worked examples (mod 35 and mod 143, including the sums 2145/2002/2145/2288 and C_13(alpha) = -1 - i) check out. However, B_m(chi) is the generalized Bernoulli number B_{1,chi}, a link the paper never makes. For primitive odd chi this number never vanishes, because L(1,chi) is nonzero, so the case U=V=0 in (2.10), and any case with T=0 in patterns (2,1,2) and (1,1,4), cannot occur, and the paper fails to say so. Theorem 1 also amounts to Fourier inversion and is no easier to apply than computing the sums directly, the manuscript cites no literature (Dedekind and Bernoulli sums, class-number formulas, prior work on residue sums over subgroups), it gives no machine verification, and its notation clashes (U, s, and i each carry two meanings).",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_09": {
+    "correctness_rigor": 8.6,
+    "claim_calibration": 9.0,
+    "verification_grounding": 8.7,
+    "novelty_significance": 6.6,
+    "literature_attribution": 6.4,
+    "clarity_exposition": 7.6,
+    "overall": 7.8,
+    "rationale": "The reduction chain is sound. The first-forcing-sources boundary lemma, the column-deletion lemma (index arithmetic checked), the boundary identity |\u2202X|+I+K=2c+10 and the slot-score domination are all correct. Every stated enumeration count reconciles exactly with closed-form counts: 6,716,830 bounded gap words, 22 long-gap words, 2,972 layer assignments, 43,890 n=13 cases, and C(26,7)=657,800. The P(19,4) counterexample and the sampled forcing sequences also check out. Calibration is exemplary: the Lean coverage is limited to k=3 with no claimed axiom audit, the k=4 result rests explicitly on 100 DRAT-certified CNFs with an independent semantic checker, and a structural k=4 proof is named as open. The main weaknesses are a niche contribution that is largely computer-reduced for k=4, no discussion of the closely related lower bounds via vertex separation, proper path width or isoperimetry and the standard zero-forcing monographs, and provenance detail (CI run IDs, blob hashes) that crowds the exposition.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_10": {
+    "correctness_rigor": 7.7,
+    "claim_calibration": 7.6,
+    "verification_grounding": 6.2,
+    "novelty_significance": 3.9,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.4,
+    "overall": 4.9,
+    "rationale": "The proofs hold up on independent checking. The run-count identity (3.1) and its case analysis are correct, and they give Theorem 1's lower bound and the commutation criterion directly. The unary-gap formulas (2.7)\u2013(2.8) and their exact-descent arguments are sound. The binary counterexample (u=001, v=0110, w=0010101\u21920010110, with F=2t^3 and F=t+2t^2+2t^3) checks out by hand. The results are elementary, however. Theorem 2 is a standard shuffle-recognition dynamic program, and its 'necessary-and-sufficient test' (2.5) amounts to a restatement of the definition of the degree. The paper does not explore beyond one r=3 failure, for example how large a drop can be or which sources force exact descent. The exhaustive enumeration tables are reported without code or artifacts. The manuscript cites no prior literature at all on shuffles, interleavings, or block-interchange operations, so its significance relative to any external research programme is not established.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_11": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 8.0,
+    "verification_grounding": 7.5,
+    "novelty_significance": 5.0,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.5,
+    "overall": 5.8,
+    "rationale": "The proofs hold up when checked by hand: the 2k+2 upper bound, the boundary lemma for the first m forcing vertices, the transfer-state encoding of 0/1/2 labelings with 7\u00b73^(k-1) states, and the run-deletion argument that limits the lengths to check to (k+1)(m+h). The P(7,3) and P(12,4) forcing sequences are correct, and the counts of 82,632 and 8,429,310 candidates agree with recomputation from the stated values; one small gap is that Lemma 5 implicitly needs L > 2k for the closed-walk correspondence. The claims match the evidence, and the paper explains openly why n = 13 and n = 18 need direct checks; the self-contained integer-arithmetic code is a strength, although the independent second implementation is only asserted and no machine-checked certificate is given. The main weaknesses are a narrow scope built from fairly standard tools and a complete absence of references, both to the zero-forcing literature (AIM minimum-rank group, isoperimetric and pathwidth lower bounds) and to earlier work on generalized Petersen graphs, so novelty relative to prior results cannot be judged.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_12": {
+    "correctness_rigor": 7.3,
+    "claim_calibration": 8.1,
+    "verification_grounding": 6.7,
+    "novelty_significance": 5.4,
+    "literature_attribution": 7.3,
+    "clarity_exposition": 6.7,
+    "overall": 6.3,
+    "rationale": "The visible proofs are correct and carefully argued: the run-count difference formula in Lemma 1 checks out, the commutation/transport criterion and the identity c_E(z) = r \u2212 1 in Theorem 3 hold, the unary-source exactness argument is sound, and the counterexamples (Propositions 5\u20138) come with complete mask enumerations and padding arguments that extend them to all larger lengths. However, Theorem 3 mostly splits the minimum over masks into commuting and noncommuting classes and does not settle descent, so it adds limited structural insight. The main problem stays open, and the length-17 and length-30 results depend on exhaustive computer searches whose certificates and reproducibility cannot be checked in the visible text. The paper is honest about what remains open and attributes prior work well (Hughes, Ito\u2013Sugiura, trajectories, Lyndon\u2013Sch\u00fctzenberger), but its notation is dense and the question is fairly niche.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_13": {
+    "correctness_rigor": 7.2,
+    "claim_calibration": 7.0,
+    "verification_grounding": 4.0,
+    "novelty_significance": 4.6,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 6.8,
+    "overall": 5.5,
+    "rationale": "The orbit bookkeeping checks out: |CA|=65,536, |ICA|=512, the 16+6 lazy-generator reduction in (5) (verified pattern by pattern), the necessity and sufficiency argument for Theorem 1, and the count 59,712. The 4,007 table agrees row by row with formulas (10)-(12) and with the F_2 trajectory and phase-deviation analysis. The necessity half of the lazy-only case analysis (Sections 3.5-3.6) is compressed into assertions such as 'necessary by irreversible orbit coincidence', so completeness of the case split rests on the reader's trust. No exhaustive computer enumeration is reported, although the space has only 2^16 maps and such a check would be cheap and decisive. The manuscript cites no prior literature, although work on monoids of cellular automata, lazy and idempotent cellular automata, and generating sets of CA monoids over finite groups is directly relevant. The result is a narrow, finite, single-group computation, so its significance is modest despite the clean orbit-level characterization.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_14": {
+    "correctness_rigor": 7.5,
+    "claim_calibration": 7.8,
+    "verification_grounding": 7.0,
+    "novelty_significance": 5.5,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 6.5,
+    "overall": 6.0,
+    "rationale": "Spot checks support the mathematics: the alternating-word cost (10) agrees with the multiplicity table (16), and the general deletion formula (9) matches direct enumeration for y=00, 000 and 001. The constants in the strict-positivity bounds for both channels hold, including 3^12>2^19 and the R(n,a) case analysis for n>=11, and the insertion cases n=3..10 are settled by a correct exact-integer exhaustive script with honestly stated length-3 and length-4 exceptions. However, the run-merger completeness argument in Section 3.1 and the counting behind (7)-(8) are terse, with steps such as the 'n-k-r+3 places' given little justification, and the deletion theorem has no computational cross-check. The manuscript also cites no prior work at all: it omits the closely related entropy studies of single and double deletions (Atashpendar et al.) and the classical subsequence and supersequence counting results (Levenshtein, Hirschberg, Calabi-Hartnett), so its contribution is never placed in the existing literature.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_15": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 5.5,
+    "verification_grounding": 6.0,
+    "novelty_significance": 3.0,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 6.8,
+    "overall": 3.9,
+    "rationale": "Every proof I checked holds: the forcing sequences for P(8,3), P(9,3) and the n=3k and n=4k families are valid, the kernel computations giving nullity 6 for P(7,2) and P(9,2) are exact, the layer-swap isomorphism is applied correctly, and the girth-6 neighborhood count in Lemma 3.5 covers every case. However, the substance is thin. The paper proves a known-style uniform bound and three small exact values, and it leaves P(9,3) and the central eventual-value question open. The body says this honestly, but the title promises exact zero forcing numbers for P(n,3) and P(n,4) and the text refers to a 'requested research problem'. The paper cites no literature at all, so standard results such as the bound Z >= M, the isomorphism criterion for generalized Petersen graphs, girth lower bounds of Davila-Kenter type, and earlier zero forcing work on these graphs appear without attribution, and no computer check of the small cases is offered.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_16": {
+    "correctness_rigor": 8.3,
+    "claim_calibration": 8.4,
+    "verification_grounding": 7.2,
+    "novelty_significance": 6.6,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.5,
+    "overall": 6.4,
+    "rationale": "The core arguments check out on independent recomputation: the exponential/Laplace representation (14), the Schur\u2013Ostrowski-type derivative identity (18) behind the strict grouping inequality, the uniform-spectrum formulas (22)\u2013(24), the violation formula (11), the table (26) at n=8, and the binomial-interpolation threshold (12). The equality cases, the zero-padding convention, and the n<8 reduction are handled carefully, and the claims stay within what is proved. Several steps are terse, among them the Petz-style monotonicity sketch and the inverse-compression inequality; the numerical checks are modest and ship without code or data; and the manuscript has no bibliography at all, with no attribution to Jozsa\u2013Robb\u2013Wootters, Datta\u2013Dorlas\u2013Jozsa\u2013Benatti, Jozsa\u2013Mitchison, Lieb\u2013Ruskai, or Petz, plus a leftover phrase ('the rank-based definition in the question'). It therefore cannot establish priority or situate the subentropy-subadditivity result against the existing literature.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_17": {
+    "correctness_rigor": 8.0,
+    "claim_calibration": 8.0,
+    "verification_grounding": 6.0,
+    "novelty_significance": 3.5,
+    "literature_attribution": 1.5,
+    "clarity_exposition": 7.0,
+    "overall": 5.0,
+    "rationale": "The proofs hold up: the run-count Lemma 4, the exact compatible descent r-1, the dynamic-programming recurrence (3)-(5), the gap-excess formulas (9)-(10) for unary sources, and the counterexample family u=010, v=1^a0^{b+1}1 (including the a=b=1 table and the 1100/01 no-extra-descent example) all check out by hand, and the stated claims match what is proved. The contribution is elementary, however: the recurrence is a standard shuffle DP, the commutation criterion follows immediately from cancellation plus the Lyndon-Sch\u00fctzenberger lemma, and the only verification is hand proofs and small worked examples. The paper cites no literature at all (shuffle theory, Lothaire, prior work on insertion or edit distance), refers to an unexplained 'proposed universal exact-descent statement', and reuses the letters A and B for different factors between the left/right exchanges and the general compatibility setup.",
+    "_model": "claude-opus-5-5"
+  },
+  "mc_18": {
+    "correctness_rigor": 8.4,
+    "claim_calibration": 8.9,
+    "verification_grounding": 8.5,
+    "novelty_significance": 6.9,
+    "literature_attribution": 7.0,
+    "clarity_exposition": 7.2,
+    "overall": 7.8,
+    "rationale": "The paper resolves the explicitly posed two-deletion and two-insertion maximal-entropy question. Spot checks of the key steps hold up: the inductive bound h_n(r) >= rB_n + c_n, the Jensen and run-excess estimates giving the q[(6a-9)n+5-3a] margin, the insertion bounds (14) and (15) with the n >= 9 threshold, the small-case Q values, and the Theorem 5.3 histogram (normalization verified at n = 1, 2). Verification is strong: exact integer comparisons with no floating-point filtering, a Lean formalization of Theorem 2.2, and carefully labeled radius-three conjectures with explicit exceptions such as 011001 at n = 6. Weaknesses are the modest breadth and depth of the techniques (convexity plus mask grouping), a thin bibliography that omits the broader deletion-channel and subsequence-counting literature, and a terse, hard-to-follow first-symbol recurrence proof of Lemma 3.1.",
+    "_model": "claude-opus-5-5"
+  }
+}
