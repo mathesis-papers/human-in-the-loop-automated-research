@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate and statistically analyze the same-problem 6-domain causal control (Issue #3).
+"""Aggregate and statistically analyze the six-domain matched-problem control (Issue #3).
 
 Reads:
   - data/benchmark/matched6_control/matched6_ground_truth.json
@@ -17,6 +17,8 @@ import itertools
 import json
 import math
 import statistics
+from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,7 +65,12 @@ def kendall_w(matrix: list[list[float]]) -> float:
     sums = [sum(rank_mat[j][i] for j in range(m)) for i in range(n)]
     mean_r = m * (n + 1) / 2.0
     s_stat = sum((r - mean_r) ** 2 for r in sums)
-    return 12.0 * s_stat / (m * m * (n**3 - n))
+    tie_correction = sum(count**3 - count for row in matrix for count in Counter(row).values())
+    return 12.0 * s_stat / (m * m * (n**3 - n) - m * tie_correction)
+
+
+def tech5_score(record: dict) -> float:
+    return float(statistics.mean(Decimal(str(record[axis])) for axis in TECH5))
 
 
 def exact_paired_perm_p(xs: list[float], ys: list[float]) -> float:
@@ -107,7 +114,7 @@ def main() -> None:
     # Three-family Kendall W across all 18 manuscripts (overall and tech5)
     overall_mat = [[judges_raw[j][b]["overall"] for b in bids] for j in judges_raw]
     tech5_mat = [
-        [statistics.mean(judges_raw[j][b][ax] for ax in TECH5) for b in bids]
+        [tech5_score(judges_raw[j][b]) for b in bids]
         for j in judges_raw
     ]
 
@@ -120,14 +127,14 @@ def main() -> None:
             for ax in AXES:
                 arm_stats[ax] = summarize_vals([jdata[b][ax] for b in arm_bids])
             arm_stats["tech5_no_lit"] = summarize_vals(
-                [statistics.mean(jdata[b][ax] for ax in TECH5) for b in arm_bids]
+                [tech5_score(jdata[b]) for b in arm_bids]
             )
             by_arm[arm] = arm_stats
 
         def _paired_comp(arm_hi: str, arm_lo: str, metric: str) -> dict:
             if metric == "tech5_no_lit":
-                xs = [statistics.mean(jdata[by_prob_arm[(p, arm_hi)]["blind_id"]][ax] for ax in TECH5) for p in problems]
-                ys = [statistics.mean(jdata[by_prob_arm[(p, arm_lo)]["blind_id"]][ax] for ax in TECH5) for p in problems]
+                xs = [tech5_score(jdata[by_prob_arm[(p, arm_hi)]["blind_id"]]) for p in problems]
+                ys = [tech5_score(jdata[by_prob_arm[(p, arm_lo)]["blind_id"]]) for p in problems]
             else:
                 xs = [jdata[by_prob_arm[(p, arm_hi)]["blind_id"]][metric] for p in problems]
                 ys = [jdata[by_prob_arm[(p, arm_lo)]["blind_id"]][metric] for p in problems]
@@ -156,7 +163,7 @@ def main() -> None:
             },
         }
 
-    # Objective ground-truth audit summary by arm
+    # Model-scored checkpoint audit summary by arm
     obj_by_arm = {}
     per_problem_rows = []
     for arm in ARMS:
@@ -196,7 +203,7 @@ def main() -> None:
                 "formal_verif": audit[b]["has_formal_or_certified_verif"],
                 "overall": {j: judges_raw[j][b]["overall"] for j in judges_raw},
                 "tech5_no_lit": {
-                    j: round(statistics.mean(judges_raw[j][b][ax] for ax in TECH5), 2)
+                    j: round(tech5_score(judges_raw[j][b]), 2)
                     for j in judges_raw
                 },
             }

@@ -432,7 +432,7 @@ def score_arm(gt_list: list[dict], preds: dict[str, str]) -> dict:
         "precision_pct": round(prec, 1),
         "f1_pct": round(f1, 1),
         "accuracy_pct": round(acc, 1),
-        "fisher_exact_p": round(fisher_exact_2x2(tp, fn, fp, tn), 8),
+        "fisher_exact_p": fisher_exact_2x2(tp, fn, fp, tn),
     }
 
 

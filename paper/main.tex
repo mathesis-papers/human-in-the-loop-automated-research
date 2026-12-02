@@ -96,23 +96,24 @@ living domain scholars reconnects machine-checked arguments to human
 understanding. Across 30 public manuscripts evaluated blindly by three
 independent frontier model families (OpenAI Codex, Anthropic Claude and Google
 Gemini; 90 evaluations; Kendall $W=0.828$), collaborative preprints rank
-highest under every judge (260 of 300 wins over autonomous studies;
-$p\le 0.0149$) and match sound human arXiv preprints with 2.3- to 4.2-fold
-narrower dispersion. In a same-problem, matched-domain causal control across
-all six specialist classes (18 manuscripts; 54 evaluations; $W=0.963$), adding
-isolated Python execution lifts objective checkpoint resolution from 13/18 to
-18/18, yet human-in-the-loop collaboration still outperforms autonomous
-AI+execution on all six problems under both cross-family referees even when
-excluding literature attribution ($p=0.03125$). Two-tier mechanistic ablations
-($N=20$ statement-level; $N=30$ three-stratum) show that while counterexample
-search eliminates prose review slop (FPR $30\%\to0\%$) yet misses 10/10 true
-theorems with fatal proof gaps, a standalone Lean~4 proof-step obligation gate
-achieves 20/20 defect recall and 0/10 false positives ($p=3.0\times10^{-8}$).
+highest under every judge (260 of 300 wins over autonomous studies,
+$p\le 0.0149$). Every collaborative preprint scores at least 5.9 (judge minima 7.3, 5.9
+and 7.2), while two of ten human-only preprints score at most 4.4 under all
+three judges. The other eight match the collaborative cohort in mean and
+dispersion. A matched-problem control across six specialist classes (18 manuscripts,
+54 evaluations, $W=0.968$) finds that isolated Python execution raises autonomous
+resolution of pre-specified checkpoints scored by a model auditor from 13/18
+to 18/18. Collaboration also outperforms AI+execution on all six problems under
+both cross-family referees with literature attribution excluded ($p=0.03125$).
+Statement counterexample search yields 0/10 false positives versus 3/10
+for the prose union ($N=20$). In the proof-soundness suite ($N=30$), a Lean~4 gate
+finds 10/10 buggy proofs compared with 0/10 for Python and supplies kernel-checked
+witnesses for all 20/20 defect rejections (0/20 for prose), with 0/10 false positives.
 A stratified audit of 25,375 public PRs (all 2,024 closed PRs classified;
 90.2\% of 1,247 closed formal PRs substantive) and 20,674 Lean modules (85.9\%
-declaration-referenced import edges), alongside 17 collaborative arXiv
-preprints, 177 proof-checking scholars and an instrumented 33-hour trace, shows
-how verification-centered collaboration expands rigorous scientific knowledge.
+declaration-referenced import edges), alongside 20 collaborative arXiv
+preprints (19 with external coauthors), 177 proof-checking scholars and a
+33-hour instrumented trace, shows how verification-centered collaboration expands rigorous scientific knowledge.
 \end{abstract}
 \vspace{0.5em}
 \noindent\textbf{Keywords:} human-in-the-loop automated research; scientific
@@ -199,29 +200,31 @@ scored independently by three named frontier model families (OpenAI Codex
 90 evaluations; Kendall concordance $W=0.828$), collaborative preprints rank
 highest under every judge, outperforming external autonomous AI-only studies in
 260 of 300 cross-cohort comparisons (exact permutation $p=0.0012$, $0.0149$ and
-$3.2\times10^{-5}$), matching sound human-only arXiv preprints with 2.3- to
-4.2-fold narrower overall dispersion and carrying formal or certified checks in
-all ten papers versus one of ten human preprints and none of ten autonomous
-studies. Second, to remove cross-genre confounding between empirical machine
-learning and deductive mathematics, a same-problem, matched-domain three-arm
-causal control across all six specialist arXiv classes (18 manuscripts, 54
-three-family blind evaluations, $W=0.963$) isolates local Python execution from
-human-in-the-loop collaboration: execution lifts objective checkpoint
-resolution from 13/18 to 18/18, yet collaboration still wins 6/6 head-to-head
-comparisons over AI+execution under both cross-family referees even when
-literature attribution is excluded ($p=0.03125$). Third, version-blinded
+$3.2\times10^{-5}$). Every collaborative preprint scores at least 5.9 under
+all judges, with minima of 7.3, 5.9 and 7.2 under Codex, Claude and Gemini,
+respectively. Two of ten human-only preprints score at most 4.4 under all three
+judges, while the other eight match the collaborative cohort in mean and sample SD. All ten collaborative
+preprints carry formal or certified checks, versus one of ten human preprints
+and none of ten autonomous studies. Second, a three-arm matched-problem control
+across all six specialist arXiv classes (18 manuscripts, 54 three-family blind
+evaluations, $W=0.968$) holds the problem and model fixed across autonomous runs.
+Local Python execution raises resolution of pre-specified main-result checkpoints
+from 13/18 to 18/18 under model audit. Collaboration wins 6/6 head-to-head
+comparisons over AI+execution under both cross-family referees even with
+literature attribution excluded ($p=0.03125$). version-blinded
 longitudinal arXiv revisions tie large score gains directly to mathematical
 repairs, including a 4.2-point jump over 30 days. Fourth, two-tier controlled
-ablations ($N=20$ statement-level; $N=30$ three-stratum) show that counterexample
-search removes prose review slop (FPR $30\%\to0\%$) yet misses all 10/10 true
-theorems with buggy proofs, whereas a standalone Lean~4 proof-step obligation
-gate catches all 20/20 defects with 0/10 false positives ($p=3.0\times10^{-8}$).
+ablations ($N=20$ statement-level, $N=30$ three-stratum) show that the
+Python counterexample gate yields 0/10 false positives versus 3/10 for the
+prose union. The Lean~4 proof-step gate backs 20/20 defect rejections with
+kernel-checked witnesses versus 0/20 for prose, catches 10/10 buggy proofs
+versus 0/10 for the Python tier, and returns 0/10 false positives.
 Fifth, a stratified public audit of 25,375 completed Lean-repository pull
 requests (separating all 2,024 closed PRs into 1,247 formal versus 777
 infrastructure PRs, with 90.2\% of closed formal PRs substantive) and 20,674
 Lean modules (85.9\% of internal import edges directly declaration-referenced)
 documents real pre-admission filtering, gate rollout dynamics and theorem reuse.
-Sixth, across the live programme, 17 collaborative arXiv preprints (16 with
+Sixth, across the live programme, 20 collaborative arXiv preprints (19 with
 external academic coauthors), 177 proof-checking living scholars and an
 instrumented 33-hour research trace (31 brief human directives guiding six
 kernel-verified Lean~4 units and 52 early refutations) show human digestion
@@ -637,7 +640,7 @@ outputs in full.
 To test whether keeping humans at the centre of a verification-centered loop
 prevents scientific slop and proof indigestion, we present four complementary
 empirical analyses: a 30-manuscript external blinded benchmark paired with a
-same-problem, matched-domain three-arm causal control across all six specialist
+three-arm matched-problem control across all six specialist
 categories and longitudinal arXiv revisions (Section~\ref{sec:benchmark}),
 two-tier controlled mechanistic ablations ($N=20$ statement-level and $N=30$
 three-stratum Lean~4 proof-step auditing) paired with a stratified 25,375-PR
@@ -654,14 +657,12 @@ among three cohorts ($n=10$ per cohort): autonomous AI-only studies from ten
 distinct laboratories in \code{alphaXiv/AgentAlphaXiv}, contemporaneous
 human-only arXiv preprints across six specialist subject classes, and
 human-in-the-loop collaborative arXiv preprints matched to those exact six
-classes. Three independent named frontier model families scored every
-anonymized manuscript blindly under the same seven-item rubric: OpenAI Codex
-(\code{gpt-6.1-sol} at \code{xhigh}), Anthropic Claude
-(\code{claude-opus-5-5}) and Google Gemini (isolated fresh blind referees),
-yielding 90 independent evaluations with strong three-family rank concordance
-(Kendall $W=0.828$; pairwise Spearman $\rho=0.841$ between Claude and Gemini,
-$\rho=0.769$ between Codex and Gemini, and $\rho=0.614$ between Codex and
-Claude; all $p\le 3.0\times10^{-4}$).
+classes. OpenAI Codex (\code{gpt-6.1-sol} at \code{xhigh}), Anthropic Claude
+(\code{claude-opus-5-5}) and Google Gemini independently assigned six axis
+scores and a separate overall score to each blinded manuscript. The 90
+evaluations show strong three-family rank concordance (Kendall $W=0.828$).
+Pairwise Spearman $\rho$ is 0.841 for Claude and Gemini, 0.769 for Codex and
+Gemini, and 0.614 for Codex and Claude (all $p\le 3.1\times10^{-4}$).
 
 Under every one of the three independent model families, human-in-the-loop
 collaborative preprints achieve the highest mean overall score
@@ -670,7 +671,8 @@ for collaboration reach $8.25\pm0.68$ (Codex), $6.69\pm0.71$ (Claude) and
 $8.32\pm0.56$ (Gemini), compared with $6.96\pm0.76$, $5.69\pm0.93$ and
 $5.83\pm0.98$ for autonomous AI-only studies and $7.22\pm1.95$, $6.23\pm1.60$
 and $7.23\pm2.36$ for contemporaneous human-only arXiv preprints (sample SDs
-across ten papers per cohort). Collaborative manuscripts lead all six rubric
+across ten papers per cohort from the archived per-judge JSON scores).
+Collaborative manuscripts lead all six rubric
 axes under both Codex and Gemini and lead correctness ($7.80$ versus $6.82$),
 verification grounding ($7.34$ versus $6.65$), novelty and significance
 ($5.79$ versus $4.46$) and literature attribution ($6.90$ versus $5.57$) under
@@ -679,8 +681,8 @@ slightly higher only on conservative claim calibration and uniform prose
 polish). Consistent with the novelty and significance deficit reported in
 autonomous agent societies \citep{societyai,oh2026slop}, autonomous AI-only
 studies score lowest on novelty and significance under all three judges
-($5.84$, $4.46$ and $5.15$), trailing collaborative papers by $+1.95$, $+1.33$
-and $+2.67$ points.
+($5.84$, $4.46$ and $5.15$), trailing collaborative papers by $1.95$, $1.33$
+and $2.67$ points.
 
 Against the autonomous AI-only cohort, collaboration lifts overall scores by
 $+1.29$ (Codex), $+1.00$ (Claude) and $+2.49$ (Gemini) points, winning 91/100,
@@ -691,23 +693,25 @@ yield $p=0.0012$ (Codex), $p=0.0149$ (Claude) and $p=0.000032$ (Gemini).
 Against contemporaneous human-only arXiv preprints, mean differences are
 $+1.03$, $+0.46$ and $+1.09$ ($p=0.1525$, $0.4321$ and $0.2233$), with
 balanced category-matched head-to-head outcomes across the ten matched pairs
-(6--4 under Codex, 5--5 under Claude, 4--6 under Gemini). Crucially, all three
-independent judges unanimously flagged two unverified human-only preprints
-containing fatal mathematical or physical errors: a singular-potential
-\code{quant-ph} preprint (\arxiv{2610.21044v1}; scored 4.4, 3.5 and 3.2) and
-an operator-splitting \code{math.CO} preprint (\arxiv{2611.00145v1}, whose
-central Hopf-algebra theorem miscounts tree acyclic orientations as 1 instead
-of $2^{|E|}$; scored 3.0, 3.5 and 2.8). Removing those two fatal-error papers
-leaves the eight sound human-only preprints at $8.10\pm0.57$ (Codex),
-$6.91\pm0.80$ (Claude) and $8.29\pm0.88$ (Gemini), statistically
-indistinguishable from our ten collaborative papers ($8.25\pm0.68$,
-$6.69\pm0.71$ and $8.32\pm0.56$). By contrast, the single human-only preprint
-carrying a Lean~4 formalization (\arxiv{2611.00153v1}) ranked first in its
-cohort under Claude (8.0) and Gemini (9.2) and second under Codex (8.1).
-Verification-centered collaboration thus matches strong human arXiv research
-while compressing full-sample overall dispersion 2.3- to 4.2-fold (SD 0.68,
-0.71 and 0.56 versus 1.95, 1.60 and 2.36) and eliminating the unverified
-low-rigor tail across all ten papers.
+(6--4 under Codex, 5--5 under Claude, 4--6 under Gemini). The lowest
+collaborative overall scores are 7.3, 5.9 and 7.2 under Codex, Claude and
+Gemini, respectively. Two of the ten human-only preprints score at most
+4.4 under every judge. All three judges questioned the interpretation of
+the bound-state spectrum in the singular-potential \code{quant-ph} preprint
+(\arxiv{2610.21044v1}), scoring it 4.4, 3.5 and 3.2. They also flagged the
+operator-splitting \code{math.CO} preprint (\arxiv{2611.00145v1}), scoring it
+3.0, 3.5 and 2.8. An exact computation confirms the flaw in Theorem~4.
+The single edge has two acyclic orientations. The stated coproduct gives
+the edgeless term coefficient 2, and the theorem gives 1. The check is archived
+in \code{data/benchmark/external_flag_checks/}.
+
+With those two preprints set aside, the eight human-only preprints have means
+and sample SDs of $8.10\pm0.57$, $6.91\pm0.80$ and $8.29\pm0.88$ under Codex,
+Claude and Gemini, respectively. The collaborative scores
+($8.25\pm0.68$, $6.69\pm0.71$ and $8.32\pm0.56$) have comparable means and
+dispersion. The single human-only preprint with a Lean~4 formalization
+(\arxiv{2611.00153v1}) ranks first in its cohort under Claude (8.0) and
+Gemini (9.2) and fourth under Codex (8.1).
 
 \input{benchmark-table.tex}
 \input{benchmark-figure.tex}
@@ -722,7 +726,7 @@ block and a single proof block combined, with zero formal or certified
 mathematical checks (0/10). The ten human-only arXiv preprints (mean 19.6
 pages, median 20 references) contain 119 statement blocks and 84 proof blocks,
 with one paper (1/10, \arxiv{2611.00153v1}) carrying Lean~4 formalization.
-The ten collaborative preprints (mean 26.7 pages, median 17.5 pages, median 18
+The ten collaborative preprints (mean 26.7 pages, median 17.5 pages, median 17.5
 references) contain 165 statement blocks and 139 proof blocks, and all ten
 (10/10) carry explicit formal or certified verification spanning Lean~4 proofs,
 independently checked DRAT certificates, outward-rounded 192-bit Arb interval
@@ -733,11 +737,11 @@ are coauthored with external academics (and all ten human-only preprints are
 externally authored), whereas no autonomous study lists an external academic
 coauthor.
 
-\paragraph{Same-problem, matched-domain three-arm causal control ($n=6$ domains, 18 manuscripts, 54 evaluations).}
+\paragraph{Three-arm matched-problem control ($n=6$ domains, 18 manuscripts, 54 evaluations).}
 Because the external \code{AgentAlphaXiv} cohort in Table~\ref{tab:benchmark}
 serves as a cross-genre reference dominated by empirical machine-learning
-studies (one theorem block across ten papers), we conducted a same-problem,
-matched-domain causal control covering all six specialist arXiv categories of
+studies (one theorem block across ten papers), we conducted a
+matched-problem control covering all six specialist arXiv categories of
 our benchmark (\code{quant-ph}: \arxiv{2611.15431v1}; \code{math.CO}:
 \arxiv{2610.24059v1}; \code{math.NT}: \arxiv{2610.29608v1}; \code{cs.IT}:
 \arxiv{2611.01064v1}; \code{math.GR}: \arxiv{2610.20329v1}; \code{cs.FL}:
@@ -749,25 +753,28 @@ autonomous baselines using the same frontier model and reasoning setting
 execution, zero human steering) and \emph{AI-only + Python execution} (empty
 isolated sandbox with local Python~3 computation allowed, still with zero human
 steering, zero anti-inflation formal gates and zero scholarly dialogue). All 18
-manuscripts (six per arm) were identically sanitized, randomized (seed
-2026112902) and evaluated both against 18 pre-registered objective mathematical
-ground-truth checkpoints (three per problem) and blindly by all three model
-families under the exact Table~\ref{tab:benchmark} rubric (54 evaluations;
-Kendall concordance $W=0.963$ overall, $W=0.843$ on the literature-excluded
-five-axis technical composite Tech-5; Table~\ref{tab:matched6}).
+manuscripts (six per arm) were identically sanitized and randomized (seed
+2026112902). We assessed them against pre-specified checkpoints, three main
+results of each corresponding collaborative preprint fixed in the experiment
+script before the autonomous runs. A Codex auditor (\code{gpt-6.1-sol},
+\code{high}) scored the blinded manuscripts against this list. All three
+model families also assigned blind scores on the six axes and overall rubric
+in Table~\ref{tab:benchmark} (54 evaluations, Kendall concordance $W=0.968$
+overall and $W=0.847$ on the literature-excluded five-axis technical mean
+Tech-5, Table~\ref{tab:matched6}).
 
-The three arms separate into a sharp monotonic causal ladder
-(Table~\ref{tab:matched6}). First, adding isolated Python execution to the
-identical model lifts objective mathematical checkpoint resolution from 13/18
-(4/6 problems fully solved; AI-only prose failed to resolve subentropy
-subadditivity and Petersen zero-forcing stabilization) to 18/18 (6/6), raising
-blind scores across every judge ($+0.58$ Codex, $+0.62$ Claude and $+1.02$
-Gemini overall). Second, even after autonomous AI+execution clears all 18
-checkpoints, human-in-the-loop collaboration still wins decisively across all
-six specialist problems: holistic overall means climb from 6.87 to 8.22
+The collaborative arm defines the checkpoint reference (18/18), so the
+checkpoint comparison measures the contribution of execution across the two
+autonomous arms. Adding isolated Python execution to the identical model lifts
+checkpoint resolution from 13/18 (4/6 problems fully solved, with subentropy
+subadditivity and Petersen zero-forcing stabilization unresolved) to 18/18
+(6/6), raising mean blind scores under every judge ($+0.58$ Codex, $+0.62$ Claude and $+1.02$
+Gemini overall). After autonomous AI+execution clears all 18
+checkpoints, human-in-the-loop collaboration wins under both cross-family
+referees on all six problems. Overall means climb from 6.87 to 8.22
 (Codex; 5/6 wins, 1 tie, $p=0.0625$), from 5.62 to 7.25 (Claude; 6/6 wins,
-$p=0.03125$) and from 6.55 to 8.77 (Gemini; 6/6 wins, $p=0.03125$). Third,
-because offline autonomous baselines lacked bibliographic retrieval, we
+$p=0.03125$) and from 6.55 to 8.77 (Gemini; 6/6 wins, $p=0.03125$).
+Because offline autonomous baselines lacked bibliographic retrieval, we
 explicitly evaluated the literature-excluded five-axis technical mean
 (Tech-5: rigor, calibration, grounding, novelty and clarity). Under both
 independent cross-family judges, H+AI still wins 6/6 head-to-head pairings
@@ -775,11 +782,10 @@ against AI-only prose ($+1.40$ Claude, $+1.36$ Gemini; both $p=0.03125$) and
 6/6 against AI-only+execution ($+0.72$ Claude, $+0.80$ Gemini; both
 $p=0.03125$), reflecting deeper structural theorems, formal Lean~4 or DRAT
 certification and elimination of localized proof slips (such as an orbit-swap
-gap and vacuous branches caught in autonomous drafts). Notably, Codex (the same
-model family that authored Arms~A and~B) exhibits measurable self-family
-preference on Tech-5 (compressing the H+AI versus AI+exec margin to $+0.18$,
-5/6 wins, $p=0.2812$), directly illustrating why Box~\ref{box:delegate} mandates
-independent cross-family review.
+gap and vacuous branches caught in autonomous drafts). Codex, whose model
+family authored the autonomous arms, scores a smaller H+AI versus AI+exec
+margin on Tech-5 ($+0.18$, 5/6 wins, $p=0.28125$). This difference motivates
+the independent cross-family review in Box~\ref{box:delegate}.
 
 \input{matched6-table.tex}
 
@@ -811,8 +817,7 @@ statements $18\to30$, proofs $14\to26$). By contrast, two minor-edit controls,
 \arxiv{2610.18816v2} (two days, moving an inline Hahn--Banach step to an
 appendix citation) and \arxiv{2610.39941v2} (12 days, clarifying a definition
 before use), produce near-zero deltas ($0.0/-0.2$ and $0.0/+0.1$), confirming
-that judges reward substantive mathematical repairs rather than later versions
-per se.
+that the largest gains accompany substantive mathematical repairs.
 
 \paragraph{Sampling, blinding and reproducibility protocol.}
 The autonomous AI-only cohort comprises ten studies drawn deterministically
@@ -832,15 +837,16 @@ were randomized under fixed seeds (20261127 for \code{ext_01}--\code{ext_15};
 2026112702 for \code{ext_16}--\code{ext_30}), stripped of authors,
 affiliations, running headers, address footers, arXiv stamps, URLs, emails,
 platform names and agent tags, and capped at 36,000 characters with an explicit
-truncation marker where needed. All selection, blinding, scoring and
-permutation-test scripts, together with every named-model JSON response, are
-archived in \code{scripts/benchmark/} and \code{data/benchmark/}.
+truncation marker where needed. The archived Gemini responses carry no
+version identifier. The selection, blinding, scoring and permutation-test
+scripts and judge responses are archived in \code{scripts/benchmark/} and
+\code{data/benchmark/}.
 
 \FloatBarrier
 
 \subsection{Mechanistic Ablation of Executable Review Obligations and Public Gate Audit}
 \label{sec:ablation}
-\paragraph{Controlled 20-claim causal ablation: eliminating review slop.}
+\paragraph{Controlled statement-level ablation of false positives and recall.}
 To isolate the causal effect of enforcing an executable obligation threshold
 \citep{sun2026obligation}, we assembled a strictly blinded 20-claim evaluation
 set drawn directly from our published arXiv corpus (seed 2026112703;
@@ -860,31 +866,35 @@ generate substantial false-positive ``review slop'' against genuine theorems:
 Anthropic Claude (\code{claude-opus-5-5}) falsely flags 2/10 valid theorems
 (20\% false-positive rate; 83.3\% precision; 90.9\% F1), while OpenAI Codex
 (\code{gpt-6.1-sol}) falsely flags 3/10 valid theorems (30\% FPR; 76.9\%
-precision; 87.0\% F1). Critically, combining prose reviewers across model
-families does not eliminate this failure: the cross-family prose union retains
-a 30\% false-positive rate, and even the strict cross-family prose intersection
-(requiring both Claude and Codex to agree that a theorem is flawed) still
-rejects 2/10 valid theorems (20\% FPR). Both models independently hallucinated
-flaws on the exact same two newly resolved open problems: alternating-word
+precision; 87.0\% F1). The cross-family prose union flags 3/10 valid theorems (30\% FPR).
+The prose intersection requires both models to flag the claim and yields
+2/10 false positives (20\% FPR). Both models flagged the same two valid
+theorems on newly resolved open problems, alternating-word
 two-deletion entropy optimality (\arxiv{2611.01064v1}) and subentropy
 subadditivity (\arxiv{2611.15431v1}), illustrating correlated pretraining
 skepticism on genuinely novel theorems.
 
-Requiring an executable verification-target obligation gate (an independently
-executed Python checker that must construct a witness satisfying every stated
-hypothesis while violating the conclusion before an objection is admitted)
-eliminates 100\% of false-positive review slop (FPR drops from 30\% to 0/10 =
-0.0\%, precision rises from 76.9\% to 100.0\%, F1 rises from 87.0\% to 94.7\%
-and overall accuracy reaches 95.0\%, two-sided Fisher exact $p=0.000119$). On
-the three theorems falsely rejected in prose, the executable gate verified zero
-violations across 104,352 exact binary words, 9,882 density matrices at
-80-digit precision and 230,316 hypercube coloring states. Across the ten flawed
-claims, it synthesized and independently executed exact rational or integer
-counterexamples for 9/10 (90.0\% recall); on the tenth (\code{ab_17}, Wigner
-normalization), the generated symbolic script computed the exact $1/2$
-discrepancy before halting on a strict Python \code{is True} versus SymPy
-boolean type assertion, recorded conservatively as a miss under
-zero-intervention execution.
+The statement-level gate admits an objection only when an executed script
+exhibits a witness satisfying every hypothesis and violating the conclusion,
+and yields 0/10 false positives (exact one-sided 95\% Clopper--Pearson upper
+bound 25.9\%) versus 3/10 for the prose union (two-sided Fisher $p=0.2105$;
+three prose-only and zero gate-only false positives, two-sided exact McNemar
+$p=0.25$). The gate recalls 9/10 false statements, raises precision from 76.9\%
+to 100.0\% and F1 from 87.0\% to 94.7\%, and reaches 95.0\% accuracy, with
+two-sided Fisher tests of verdict association with ground truth yielding
+$p=0.003096$ for the prose union and $p=0.000119$ for the gate.
+Codex (\code{gpt-6.1-sol}, medium reasoning) wrote the verification scripts,
+which the harness ran in separate Python subprocesses.
+
+On the three theorems falsely rejected in prose, the scripts found zero
+violations across 104,352 binary words checked with exact arithmetic, 9,882
+density matrices evaluated at 80-digit precision and 230,316 states in the
+hypercube coloring repair search. Across the ten false statements, the gate
+produced executable exact rational or integer counterexamples for 9/10
+(90.0\% recall). On the tenth (\code{ab_17}, Wigner normalization), the
+generated symbolic script computed the exact $1/2$ discrepancy before halting
+on a strict Python \code{is True} versus SymPy boolean type assertion.
+The zero-intervention execution recorded that error as a miss.
 
 \paragraph{Three-stratum proof-soundness ablation ($N=30$): Lean~4 proof-step obligation gate.}
 A statement-level counterexample gate has a clear structural boundary: when a
@@ -906,59 +916,57 @@ paraphrases cannot substitute for machine-checked proofs; replacing four
 over-compressed summaries with self-contained proofs yielded the audited
 sound-proof stratum.
 
-Under blinded evaluation (Table~\ref{tab:ablation}B), Tier-1 Python statement
-counterexample search catches 9/10 false statements with 0/10 false positives
-yet scores \textbf{0/10 (0.0\%)} on true theorems with fatal proof gaps
-(overall accuracy 63.3\%, $p=0.0134$). Adding our Tier-2 standalone Lean~4
-kernel proof-step obligation gate (which requires any proof-gap objection to
-quote the load-bearing step verbatim from the proof and compile a
-self-contained Lean~4 countermodel with zero \code{sorry}, zero
-\code{native_decide} and standard axioms only under automated compiler-feedback
-checks) closes this gap completely: it achieves 10/10 recall on false
-statements, 10/10 recall on true theorems with buggy proofs and 0/10 false
-positives on audited sound proofs (100.0\% accuracy, exact Fisher
-$p=3.0\times10^{-8}$), backing all 20 rejections with independently replayable
-Lean~4 kernel witnesses (\code{data/benchmark/arm5_lean_witnesses/}). Whereas
-prose-only frontier models can also classify short self-contained elementary
-proofs accurately in Panel~B, they emit zero machine-checkable certificates
-and still generate 20\%--30\% correlated false-positive slop on condensed novel
-research theorems in Panel~A.
+Under blinded evaluation (Table~\ref{tab:ablation}B), Tier-1 Python
+statement search catches 9/10 false statements and 0/10 buggy proofs, with
+0/10 false positives on sound proofs (63.3\% accuracy, Fisher $p=0.0134$ for
+verdict association with ground truth). The Tier-2 standalone Lean~4 gate
+requests a verbatim quote of the load-bearing step, checks the quote against
+the proof, and requires a self-contained Lean~4 countermodel with zero
+\code{sorry}, zero \code{native_decide} and standard axioms only.
+It catches 10/10 false statements and 10/10 buggy proofs, with 0/10 false
+positives on sound proofs. Both prose arms and the Lean~4 gate achieve
+100.0\% accuracy and the same Fisher $p=3.33\times10^{-8}$ for association
+with ground truth. The Lean~4 gate backs 20/20 rejections with kernel-checked
+witnesses (\code{data/benchmark/arm5_lean_witnesses/}), versus 0/20 for each
+prose arm. In Panel~A the prose models jointly flag 2/10 valid statements.
 
 \input{ablation-table.tex}
 
 \paragraph{Stratified public admission-gate and declaration-level reuse audit.}
-To verify that formal admission gates actively filter real formal submissions
-rather than counting routine repository maintenance, we conducted a stratified
-public audit of \gh{the-omega-institute/trureturing}{trureturing} via the
-GitHub GraphQL API on 28 November 2026 alongside a pinned-commit local Lean
-tree audit (Table~\ref{tab:ablation}C). Across 25,375 all-time completed pull
-requests, 23,351 merged (92.0\%) and 2,024 closed unmerged (8.0\%), alongside
-9,976 public preregistration and problem issues (4,126 closed). Inspecting
-100\% of all 2,024 closed-unmerged PRs separates 1,247 formal Lean
-contributions (61.6\%; median three commits and 760 added lines attempted) from
-777 infrastructure, tooling or documentation PRs (38.4\%). Within those 1,247
-closed formal PRs, 50.1\% (625/1,247) closed with failing red CI checks, and
-90.2\% (1,125/1,247) fall into three substantive filtering categories:
-anti-inflation, duplicate or superseded rejection (717; 57.5\%), direct
-Lean~4/CI verification failure (264; 21.2\%) and mathematical refutation or
-named obstacles (144; 11.6\%), with only 48 (3.8\%) merge-conflict or branch
-cleanups, 67 (5.4\%) closed after green checks and 7 (0.6\%) unclassified.
+We audited \gh{the-omega-institute/trureturing}{trureturing} via GitHub
+GraphQL on 28 November 2026 and examined the pinned Lean source tree
+(Table~\ref{tab:ablation}C). Across 25,375 completed pull requests, 23,351
+merged (92.0\%) and 2,024 closed unmerged (8.0\%). The repository had 9,976
+public issues, of which 4,126 were closed. Rule-based classification (defined
+in the table note) identifies 1,247 formal PRs among all 2,024 closed-unmerged
+PRs (61.6\%, median three commits and 760 added lines) and 777 infrastructure,
+tooling or documentation PRs (38.4\%).
 
-Monthly longitudinal sampling across July--November 2026 (200 merged PRs per
-month plus exact all-time monthly totals) pinpoints the rollout of the four
-anti-inflation gates in September 2026: overall unmerged closure more than
-doubled from 5.2\% in August to 12.1\% in September (424 closed formal PRs),
-escape-witness citations jumped 4.6-fold from 11.8\% (August) to 55.0\%
-(September) and 54.2\% (October), and preregistration issue linkage rose from
-51.6\% to 70.5\%--74.7\% across September--November while the formal share of
-merged PRs reached 94.5\% in November (and multi-commit formal repair fell from
-98.0\% in July to 36.0\% in November as workflows stabilized around the gates,
-versus 59.6\% in the 22--27 November recent window). Finally, because
+Among the 1,247 closed formal PRs, 625 (50.1\%) had failing CI status, and
+1,125 (90.2\%) fall into three substantive categories: anti-inflation,
+duplicate or superseded closure (717, 57.5\%), Lean~4/CI verification failure
+(264, 21.2\%) and mathematical refutation or named obstacle (144, 11.5\%).
+The remaining classifications are merge conflict or branch cleanup (48,
+3.8\%), otherwise unexplained closure after green checks (67, 5.4\%) and
+unclassified or abandoned (7, 0.6\%).
+
+For July--November 2026, the audit counts completed PRs and samples 200
+merged PRs per creation month. Around the September rollout of the four anti-inflation gates, the unmerged
+closure rate rose from 5.2\% in August to 12.1\% in September. The full
+closed-PR classification counts 424 formal PRs created in September.
+Among sampled formal merges, escape-witness mentions rose 4.65-fold from
+11.8\% in August to 55.0\% in September and were 54.2\% in October.
+Issue-link signals rose from 51.6\% to 70.5\%--74.7\% across
+September--November, and the formal share of sampled merges reached 94.5\%
+in November. The share of sampled formal merges with more than one commit
+fell from 98.0\% in July to 36.0\% in November. Across all 935 merged PRs in
+the separate 22--27 November sample, 557 (59.6\%) had more than one commit.
+Finally, because
 module-level imports can include unused type interfaces, we audited the pinned
 Lean source tree (commit \code{b4833c0}, 20,674 Lean modules, zero \code{sorry}
 in all frozen layers; one \code{sorry} in an unfrozen frontier scratch file):
 25,887 of 30,128 internal module import edges (85.9\%) carry direct
-declaration-level identifier references in downstream proofs, with 12,527
+declaration-name references in the importing source, with 12,527
 modules directly declaration-referenced by at least one downstream module,
 4,780 by two or more, and 851 core hub modules directly referenced by five or
 more downstream modules (up to 211 dependents for the top statistical-mechanics
@@ -970,16 +978,15 @@ transfer hub).
 \label{sec:scholars}
 \label{sec:production}
 Beyond the 30-paper benchmark, the live programme tests whether automated
-formalization strengthens a community of living scholars. At the 26 November
-2026 snapshot, the workflow had yielded 17 identity-checked public arXiv
-preprints, 16 of them coauthored with external academics (94.1\%; exact
-versions and scopes in Appendix~\ref{app:corpus} and Table~\ref{tab:corpus}),
-reaching six preprints per month in both October and November compared with one
-in July and four in September. Public dissemination and external coauthorship
+formalization strengthens a community of living scholars. By 2 December 2026,
+the workflow had yielded 20 public arXiv preprints, 19 coauthored with external
+academics (95.0\%, with current versions and scopes in Appendix~\ref{app:corpus}
+and Table~\ref{tab:corpus}). First submissions rose from one in July and four
+in September to seven in October and eight in November. Public dissemination and external coauthorship
 are tracked independently of subsequent journal peer review.
 
-Scholarly outreach produced active technical participation rather than passive
-acceptance. Of 1,049 living researchers contacted with readable proofs and
+At the 26 November programme snapshot, scholarly outreach showed active
+technical participation. Of 1,049 living researchers contacted with readable proofs and
 linked Lean~4 sources, 485 replied (46.2\%) and 316 returned positive
 mathematical assessments; within that overlapping cohort, 177 scholars engaged
 directly in checking proofs or formalization details, and 120 contributed
@@ -1003,22 +1010,29 @@ comprising 16,966 frozen modules across 18,367 verified dependency-graph nodes
 and 27,691 directed edges, indexing 2,248 formally resolved literature
 problems, alongside 212 internally reviewed drafts registering 1,480 explicit
 claims and seven curated executable Lean~4 targets (exact definitions and
-non-additive denominators in Table~\ref{tab:ops}). Together, the 17 public
+non-additive denominators in Table~\ref{tab:ops}). Together, the 20 public
 preprints span four active mathematical and physical domains:
 
-\paragraph{Quantum information (five preprints).}
+\paragraph{Quantum information and statistical mechanics (eight preprints).}
 \arxiv{2609.09753v3} proves failure of the data-processing inequality and
 convexity for generalized Bures--Wasserstein distance (induced by generalized
-fidelity) in every dimension $n\ge2$. \arxiv{2610.05623v2} establishes
+fidelity) in every dimension $n\ge2$. \arxiv{2610.05623v3} establishes
 positivity of signed Wigner periodizations of centered one-mode Gaussian states
-in odd dimensions $d\ge3$ together with continuous-variable approximation
-theorems. \arxiv{2610.18816v2} proves equality of discrete and continuous
+in odd dimensions $d\ge3$, with trace-norm approximation bounds and a sharp
+classification of squeezing regimes. \arxiv{2610.18816v2} proves equality of discrete and continuous
 Entanglement of Formation across the entire state space, including infinite
 values. \arxiv{2611.04568v1} characterizes entanglement regions and dynamics in
 a cyclic two-qutrit family, including time-invariant negativity and persistent
 bound entanglement. \arxiv{2611.15431v1} proves subadditivity across the
 Nichols--Wootters entropy family with spectra in a common ambient dimension and
 shows failure of strong subadditivity beyond von Neumann entropy.
+\arxiv{2611.35714v1} establishes a sharp comparison of multipartite subentropy
+and linear-entropy subadditivity gaps, including equality cases and optimal
+continuity bounds. \arxiv{2611.38858v1} derives a sharp lower bound on stationary
+entropy production from short-time correlation asymmetry, autocorrelation decay
+and the geometry of observable values. \arxiv{2611.39402v1} classifies
+finite-time negativity freezing and asymptotic decay under shared local Gaussian
+dephasing for a bipartite family with four levels per subsystem.
 
 \paragraph{Graph theory and combinatorics (five preprints).}
 \arxiv{2609.25128v4} establishes structural bounds, algorithms and exact
@@ -1138,22 +1152,20 @@ when human researchers retain scientific direction and proof judgment while an
 open, model-agnostic harness orchestrates derivation, counterexample search,
 cold cross-family critique, executable review obligations and Lean~4 admission
 gates, collaborative manuscripts outperform autonomous AI-only studies under
-every tested frontier model family, match sound human preprints while
-eliminating the unverified low-rigor tail, and bring living scholars directly
+every tested frontier model family, match sound human preprints in mean and
+dispersion with no low-scoring tail, and bring living scholars directly
 into checking proofs and repairing subtle gaps.
 
 Human involvement remains foundational even as reasoning models advance. As
 Terence Tao emphasizes in distinguishing proof generation from proof digestion
 \citep{tao2026age}, a theorem enriches science only when living researchers
 understand why it holds, pass the chalkboard test of explaining its conceptual
-mechanism and see which frontier opens next. Across our live programme, 177
-proof-checking scholars, 120 gap-repair collaborators, 1,247 pre-admission
-formal Lean pull-request rejections (out of 2,024 closed PRs) and 52 early
-refutations inside a single 33-hour run
-demonstrate how machine verification amplifies rather than replaces human
-judgment: delegating routine checking and formal search frees scholars to focus
-on taste, conceptual structure and scientific vision. Table~\ref{tab:principles}
-distills eight transferable design principles from these mechanisms.
+mechanism and see which frontier opens next. The live programme produced 20 collaborative preprints, engaged 177 scholars
+in proof checking and 120 in gap repair, closed 1,247 formal Lean PRs unmerged
+(out of 2,024), and refuted 52 claims early in a single 33-hour run. Delegating
+formal search and routine checks frees scholars to focus on scientific vision,
+conceptual structure and taste. Table~\ref{tab:principles} distills eight
+transferable design principles.
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -1215,38 +1227,28 @@ independent laboratory replication, preserving the identical division between
 human scientific judgment and non-circular verification.
 
 \subsection{Limitations}
-Several methodological and empirical boundaries govern how these results should
-be interpreted. In the live programme, formal gates and workflow practices
-evolved continuously without a randomized no-gate control arm; programme counts
-of modules, dependency nodes and manuscripts index distinct objects rather than
-additive discoveries, and an escape witness certifies non-trivial inference
-relative to declared operations rather than scoring mathematical importance.
-Scholar response rates and collaborative preprints likewise come from selected
-observational outreach cohorts shaped by correspondence propensity and
-unobserved abandoned lines, and faculty time-compression reports remain
-qualitative.
+Formal gates and workflow practices evolved continuously in the live programme
+without a randomized no-gate control arm. Module, dependency-node and manuscript
+counts index distinct objects, and escape witnesses certify non-trivial inference
+relative to declared operations. Mathematical importance requires expert judgment. Scholarly engagement and coauthorship reflect
+selected observational cohorts shaped by correspondence propensity and unobserved
+abandoned lines. Faculty time-compression reports are qualitative.
 
-In the 30-manuscript external benchmark, exact primary-category matching holds
-between the two arXiv cohorts across six specialist classes, whereas the
-ten-laboratory \code{AgentAlphaXiv} cohort represents a separate empirical-ML
-agent society; differences in genre, citation style and possible undisclosed AI
-assistance in contemporaneous human preprints can therefore confound that
-cross-cohort comparison. Our same-problem, matched-domain three-arm causal
-control (Table~\ref{tab:matched6}) directly removes this genre confound across
-all six specialist classes and adds objective pre-registered ground-truth
-checkpoints, yet its offline autonomous baselines operated without
-bibliographic retrieval (addressed analytically via the literature-excluded
-Tech-5 composite) and compared single-pass autonomous runs against finished
-collaborative preprints rather than prospectively randomized live research
-lines. Truncating texts at 36,000 characters omits proofs beyond that window,
-and although aggressive scrubbing removed author headers, URLs and platform
-tags, retained titles, domain terminology and occasional redaction markers
-prevent airtight de-identification. While all three frontier judge families
-(OpenAI Codex \code{gpt-6.1-sol}, Anthropic Claude \code{claude-opus-5-5} and
-Google Gemini), every selection and blinding script and all 144 JSON
-evaluations (90 external plus 54 matched-problem) are archived, shared
-pretraining distributions can still correlate model judgments, and our exact
-permutation tests remain exploratory and unadjusted.
+The two arXiv cohorts in the 30-manuscript external benchmark match exactly
+across six primary categories. The ten-laboratory \code{AgentAlphaXiv} cohort
+represents an empirical-ML agent society, so genre, citation style and possible
+undisclosed AI assistance in human preprints can confound comparisons. The
+three-arm matched-problem control (Table~\ref{tab:matched6}) aligns problems
+across arms. Its checkpoints were pre-specified in the script and scored by a
+model auditor. The public issue describes the design without registering the
+checkpoint list. Offline autonomous runs lack bibliographic retrieval (addressed
+via Tech-5) and are single-pass, compared with finished collaborative preprints.
+The 36,000-character cap omits subsequent proofs, and retained titles, domain
+terms and redaction markers can compromise de-identification. Shared pretraining
+can correlate the judgments of OpenAI Codex (\code{gpt-6.1-sol}), Anthropic Claude
+(\code{claude-opus-5-5}) and Google Gemini. All selection/blinding scripts and
+144 JSON evaluations (90 external, 54 matched-problem) are archived, and the
+exact permutation tests are exploratory and unadjusted.
 
 In the mechanistic ablations (Table~\ref{tab:ablation}), propositions and proof
 gaps were drawn from our published arXiv corpus domains rather than an external
@@ -1267,10 +1269,10 @@ open conjectures to embryonic conceptual intuitions) and expert proof judgment
 with an open model-agnostic harness, anti-inflation Lean~4 admission gates,
 executable review obligations and direct collaboration with living scholars,
 this methodology turns automated proof abundance into durable scientific
-knowledge. Across 30 external blinded manuscripts, a six-domain same-problem
-causal control (54 evaluations plus objective checkpoints), two-tier
+knowledge. Across 30 external blinded manuscripts, a six-domain
+matched-problem control (54 evaluations plus model-scored checkpoints), two-tier
 statement and Lean~4 proof-step ablations ($N=20$ and $N=30$), a stratified
-25,375-PR and 20,674-module public audit, 17 collaborative arXiv preprints and
+25,375-PR and 20,674-module public audit, 20 collaborative arXiv preprints and
 177 proof-checking scholars, these results establish a rigorous, transferable
 paradigm for human-in-the-loop scientific discovery.
 
@@ -1279,16 +1281,17 @@ paradigm for human-in-the-loop scientific discovery.
 \section{Programme Scope and Reproducibility Records}
 \label{app:repro}
 Table~\ref{tab:ops} defines the programme-wide scale measures cited in
-Section~\ref{sec:production} at the 26--28 November 2026 snapshot (public PR gate
-and reuse audits queried 27--28 November; case-study events occurred on 19--20 November); each
-row measures a distinct research object and rows are not additive.
+Section~\ref{sec:production}. Formal-base and scholar-engagement measures use
+26 November 2026 and the public preprint inventory uses 2 December 2026. Public
+PR gate and reuse audits were queried 27--28 November, and case-study events
+occurred on 19--20 November. Each row measures a distinct research object.
 Table~\ref{tab:repro} lists public reproducibility sources, pinned revisions
 and archived scripts; repository namespaces identify public code locations
 rather than author affiliations.
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Programme scope and measurement definitions at 26--28 November 2026.}
+\caption{Programme scope at 26 November 2026, public preprints at 2 December 2026 and PR/reuse audits at 27--28 November 2026.}
 \label{tab:ops}
 \begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}L{0.34\linewidth}Y@{}}
 \toprule
@@ -1300,8 +1303,8 @@ Resolved literature problems & 2,248 of 2,273 indexed problem records & Source-l
 Public admission-gate and reuse audit & 25,375 completed PRs (23,351 merged; 2,024 closed: 1,247 formal, 777 infra); 20,674 Lean modules (85.9\% decl-referenced edges) & Complete closed-PR formal taxonomy, Jul--Nov monthly gate evolution and pinned-tree declaration-level reuse audit (Table~\ref{tab:ablation}C) \\[4pt]
 Internal claim-review and formal-target pipeline & 212 drafts; 1,480 statements; 211 drafts linked to Lean~4 sources; 7 curated executable targets & Drafts, registered claims, source-linked drafts and selected formal propositions; linkage does not imply complete formalization \\[4pt]
 External scholarly engagement & 485/1,049 replies (46.2\%); 316 positive assessments; 177 proof-checking participants; 120 gap-repair participants & Unique scholars; participation categories overlap; 223 collaborators span 230 threads, including 32 joint-paper threads; 70 opt-outs honoured \\[4pt]
-Public collaborative preprints & 17 arXiv manuscripts; 16 with external coauthors (94.1\%) & Version-identified public outputs in Table~\ref{tab:corpus} \\[4pt]
-External and matched-problem benchmarks & 30 external manuscripts (90 evals) + 6 matched problems / 18 manuscripts (54 evals; $W=0.963$) & Three-cohort external comparison (Table~\ref{tab:benchmark}) and same-problem three-arm causal control with objective checkpoints (Table~\ref{tab:matched6}) \\
+Public collaborative preprints & 20 arXiv manuscripts; 19 with external coauthors (95.0\%) & Version-identified public outputs in Table~\ref{tab:corpus} \\[4pt]
+External and matched-problem benchmarks & 30 external manuscripts (90 evals) + 6 matched problems / 18 manuscripts (54 evals; $W=0.968$) & Three-cohort external comparison (Table~\ref{tab:benchmark}) and three-arm matched-problem control with model-scored pre-specified checkpoints (Table~\ref{tab:matched6}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1323,7 +1326,18 @@ Formal verification repository &
 Frozen Lean~4 modules, problem records and formal admission registrations.
 Escape-witness definitions are pinned at the
 \gh{the-omega-institute/trureturing/tree/c382bd13}{c382bd13 source revision}.
-Public PR gate and reuse audits queried 27--28 November 2026 (\code{data/benchmark/exp3_trureturing_audit.json}, \code{data/benchmark/exp3_deep_audit.json}; pinned Lean tree \code{b4833c0}).\\[5pt]
+Public PR gate and reuse audits queried 27--28 November 2026
+(\code{data/benchmark/exp3_trureturing_audit.json},
+\code{data/benchmark/exp3_deep_audit.json}, pinned Lean tree \code{b4833c0}).
+Formal PRs match Lean/formal-source paths. If paths are unavailable, formal
+classification excludes PRs matching infrastructure title patterns. Closed PRs are classified by
+priority-ordered keyword rules on titles, bodies, comments and reviews and
+last-commit CI status. Issue-link signals use closing-issue references or
+issue-number and preregistration patterns in titles/bodies. Escape-witness
+mentions match \emph{escape}, \emph{non-binding} or \emph{witness} there.
+Monthly commit measures are shares of sampled formal merges with more than
+one commit, with the recent separate sample using all its merged PRs. Reuse
+is a lexical match for imported declaration names in the importing source.\\[5pt]
 Six case-study formal units & Preregistration issues
 \gh{the-omega-institute/trureturing/issues/31739}{31739},
 \gh{the-omega-institute/trureturing/issues/31839}{31839},
@@ -1372,8 +1386,8 @@ Longitudinal arXiv records &
 \arxiv{2610.18816v1}$\to$\arxiv{2610.18816v2} (2 days);
 \arxiv{2610.39941v1}$\to$\arxiv{2610.39941v2} (12 days).
 Table~\ref{tab:benchmark}C gives the separate version-blinded scores.\\[5pt]
-Matched-problem causal control ($n=6$) &
-Six specialist problems (\code{mp_01}--\code{mp_06}), 18 anonymized manuscripts (AI-only prose, AI-only+Python exec, H+AI), 18 objective ground-truth audits and 54 three-family blind evaluations archived under \code{data/benchmark/matched6_control/} with scripts \code{exp4_matched6_control.py} and \code{score_matched6_control.py}.\\[5pt]
+Matched-problem control ($n=6$) &
+Six specialist problems (\code{mp_01}--\code{mp_06}), 18 anonymized manuscripts (AI-only prose, AI-only+Python exec, H+AI), 18 pre-specified checkpoint audits (\code{gpt-6.1-sol}, \code{high}) and 54 three-family blind evaluations archived under \code{data/benchmark/matched6_control/} with scripts \code{exp4_matched6_control.py} and \code{score_matched6_control.py}.\\[5pt]
 Mechanistic ablation records &
 Statement-level $N=20$ bundle (\code{ablation_obligation_threshold.json}, 20 Python scripts) plus three-stratum $N=30$ proof-soundness bundle (\code{ablation30_two_tier_summary.json}, 30 Python scripts in \code{arm4_scripts_n30/}, 20 standalone kernel-verified Lean~4 witnesses in \code{arm5_lean_witnesses/} and v1.0 paraphrase audit witness in \code{v1_paraphrase_audit/}).\\
 \end{longtable}
@@ -1382,12 +1396,12 @@ Statement-level $N=20$ bundle (\code{ablation_obligation_threshold.json}, 20 Pyt
 \clearpage
 \section{Collaborative arXiv Preprint Inventory}
 \label{app:corpus}
-Table~\ref{tab:corpus} lists all 17 preprints in ascending arXiv-ID order using
-the primary identities reconciled on 26 November 2026 (normalizing one reversed
-primary metadata record for Wenlin Zhang while retaining the raw record in the
-manifest). Sixteen entries include external academic coauthors; reported scopes
-summarize each linked preprint's stated results without claiming that every
-external proof was rerun for this methodology study.
+Table~\ref{tab:corpus} lists all 20 preprints in ascending arXiv-ID order,
+using the current public versions and primary author identities verified on
+2 December 2026 (the manifest preserves one reversed primary metadata record
+for Wenlin Zhang). Nineteen entries include external academic coauthors.
+Reported scopes summarize the linked preprints' stated results. Benchmark,
+matched-control, ablation and longitudinal inputs retain their archived versions.
 \input{corpus-table.tex}
 
 \clearpage
@@ -1439,8 +1453,8 @@ Public artifact sources and pinned revisions appear in
 Appendix~\ref{app:repro}, and exact collaborative arXiv versions in
 Appendix~\ref{app:corpus}. Under \code{data/benchmark/}, the repository
 archives all 90 external three-family benchmark JSON responses, the 18-manuscript
-same-problem causal control bundle (54 blind evaluations plus objective
-ground-truth audits under \code{matched6_control/}), the paired longitudinal
+matched-problem control bundle (54 blind evaluations plus pre-specified
+checkpoint audits by Codex under \code{matched6_control/}), the paired longitudinal
 revision records, the $N=20$ statement-level and $N=30$ three-stratum
 mechanistic ablation bundles (including all 20 standalone kernel-verified
 Lean~4 proof-step witnesses under \code{arm5_lean_witnesses/}) and the

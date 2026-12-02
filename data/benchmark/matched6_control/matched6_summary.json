@@ -3,8 +3,8 @@
   "n_manuscripts": 18,
   "n_blind_evaluations": 54,
   "agreement": {
-    "kendall_W_overall_N18": 0.963,
-    "kendall_W_tech5_N18": 0.843
+    "kendall_W_overall_N18": 0.968,
+    "kendall_W_tech5_N18": 0.847
   },
   "objective_ground_truth": {
     "ai_only_prose": {

@@ -277,5 +277,15 @@
       "exec_gate": "FLAWED",
       "exec_gate_status": "COUNTEREXAMPLE_VERIFIED"
     }
-  ]
+  ],
+  "valid_theorem_comparison": {
+    "n_paired": 10,
+    "prose_union_false_positives": 3,
+    "exec_gate_false_positives": 0,
+    "prose_union_only_false_positives": 3,
+    "exec_gate_only_false_positives": 0,
+    "fisher_exact_p_two_sided_unpaired": 0.21052631578947367,
+    "mcnemar_exact_p_two_sided": 0.25,
+    "exec_gate_fpr_clopper_pearson_upper_95_one_sided": 0.25886555089305224
+  }
 }

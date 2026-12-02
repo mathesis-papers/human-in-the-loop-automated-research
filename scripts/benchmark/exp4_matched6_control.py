@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Same-problem, matched-domain causal control across all 6 specialist arXiv categories (Issue #3).
+"""Three-arm matched-problem control across all 6 specialist arXiv categories (Issue #3).
 
 Generates two strictly isolated autonomous AI-only baselines on the exact originating open
 problems corresponding to six collaborative arXiv preprints (one per exact specialist class:
@@ -12,7 +12,9 @@ quant-ph, math.CO, math.NT, cs.IT, math.GR, cs.FL):
 All 18 manuscripts are then sanitized identically, shuffled under fixed seed 2026112902 into
 mc_01..mc_18.txt, and scored blindly by Codex (gpt-6.1-sol, xhigh) and Claude (claude-opus-5-5)
 under the exact Table 3A 7-axis rubric (leaving blinded files ready for isolated Gemini scoring
-and objective non-LLM mathematical ground-truth auditing).
+and model-scored checkpoint auditing). The three main-result checkpoints per problem are fixed
+in PROBLEMS from the corresponding collaborative preprints. The audit calls Codex
+gpt-6.1-sol at high reasoning effort. The prompt below preserves the archived wording.
 """
 from __future__ import annotations
 
@@ -583,7 +585,7 @@ def main() -> None:
         for fut in (fc, fl, fa):
             fut.result()
 
-    print("Step 4/4: Matched-6 causal control generation, blind Codex/Claude scoring, and executable ground-truth audit COMPLETE!", flush=True)
+    print("Step 4/4: Matched-problem generation, blind Codex/Claude scoring, and model-scored checkpoint audit COMPLETE!", flush=True)
 
 
 if __name__ == "__main__":
