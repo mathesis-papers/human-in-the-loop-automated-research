@@ -4,7 +4,7 @@ All notable immutable versions of *Human-in-the-Loop Automated Research: Verific
 
 ## v1.1 (PR) — 2026-11-29
 
-Strengthened matched-problem controls, Lean 4 proof-step verification ablation, and stratified repository audit (`27` A4 pages, SHA-256 `20253f6a0b68a148b4fac200f8ac63c36d4b9745372044c3d9b79f3b80529c17`; resolves Issues #1, #2, #3).
+Strengthened matched-problem controls, Lean 4 proof-step verification ablation, and stratified repository audit (`27` A4 pages, SHA-256 `e17f6fd6c28b04746962a8a5b0a968b34d4b2eae2a8e524a06a1e3998e2f856d`; resolves Issues #1, #2, #3).
 
 - **Three-arm matched-problem control (#3)**: Added six flagship problems spanning all six specialist arXiv categories (`quant-ph`, `math.CO`, `math.NT`, `cs.IT`, `math.GR`, `cs.FL`; 18 anonymized manuscripts; 54 three-family blind evaluations; Kendall $W = 0.968$ overall, $W = 0.847$ excluding literature attribution). Holding the autonomous model fixed (`gpt-6.1-sol`, `high`), isolated Python execution raises autonomous resolution of pre-specified checkpoints from 13/18 (4/6 problems) to 18/18 (6/6) under Codex audit (`gpt-6.1-sol`, `high`), while H+AI collaboration still wins 6/6 pairings over AI-only+execution under both cross-family referees (Claude $+0.72$, Gemini $+0.80$; paired $p = 0.03125$) even strictly excluding literature attribution, with a smaller margin under Codex ($+0.18$).
 - **Two-tier three-stratum mechanistic ablation with Lean 4 proof-step kernel gate (#1)**: Expanded blinded ablation to $N = 30$ (10 false statements, 10 true theorems with fatal proof gaps, 10 audited self-contained sound proofs). Tier-1 Python statement-counterexample search scores 9/10 on false statements yet 0/10 on true theorems with buggy proofs; Tier-2 standalone Lean 4 proof-step auditing achieves 10/10 false-statement recall, 10/10 buggy-proof recall, and 0/10 false positives, archiving 20 standalone zero-`sorry`, zero-`native_decide`, standard-axiom `.lean` witnesses (`data/benchmark/arm5_lean_witnesses/`) plus the v1.0 compressed-paraphrase Lean 4 audit witness (`data/benchmark/v1_paraphrase_audit/gap_valid03_majorization.lean`).
@@ -16,6 +16,8 @@ Strengthened matched-problem controls, Lean 4 proof-step verification ablation, 
 - **Admission-gate audit definitions**: Documented the path and title rules for formal PRs, the keyword and CI rules for closed PRs, and the measures for issue-link signals, escape-witness mentions and merged PRs with more than one commit.
 - **Collaborative preprint inventory**: Updated to 20 public arXiv preprints (19 with external academic coauthors, 95.0%) at 2 December 2026, including three new November submissions and the current Gaussian approximation revision (`2610.05623v3`).
 - **Matched-problem checkpoint protocol**: Clarified that the checkpoints are the main results of the corresponding collaborative preprints (reference 18/18), fixed in the script before the autonomous runs and scored by a Codex model auditor. The checkpoint list was not publicly preregistered.
+- **arXiv preparation**: Shortened the abstract to fit arXiv's limit, dated the title page 3 December 2026, and revised the AI-use statement to point to the archived scripts and data for reproduction.
+- **External benchmark reporting**: Described the two low-scoring human-only preprints by field and topic in Section 4.1 and retained their identifiers in the appendix cohort list.
 
 ## v1.0 — 2026-11-27
 
