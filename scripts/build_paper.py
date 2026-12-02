@@ -55,8 +55,8 @@ LOCKED_AI_STATEMENT = (
     "In preparing this manuscript, the authors used AI tools "
     "(ChatGPT Pro, Codex, Claude and Gemini) for literature search, "
     "computation, checking and formal verification in Lean. "
-    "All proofs can be checked by hand, and the computations can be "
-    "reproduced from the accompanying verification package. "
+    "All reported statistics and computations can be reproduced from the "
+    "archived scripts and data. "
     "The authors take full responsibility for the content."
 )
 
@@ -159,7 +159,7 @@ def main():
     env["TZ"] = "UTC"
     env["FORCE_SOURCE_DATE"] = "1"
     env.setdefault("SOURCE_DATE_EPOCH", str(int(
-        datetime(2026, 11, 29, tzinfo=timezone.utc).timestamp())))
+        datetime(2026, 12, 3, tzinfo=timezone.utc).timestamp())))
     env["BIBINPUTS"] = str(ROOT / "paper") + os.pathsep + env.get("BIBINPUTS", "")
     latex = [executable("xelatex"), "-interaction=nonstopmode", "-halt-on-error",
              "-file-line-error", "-output-driver=xdvipdfmx -z 0",

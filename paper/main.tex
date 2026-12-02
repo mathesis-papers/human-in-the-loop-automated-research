@@ -68,52 +68,31 @@ executable review, and scholarly validation\par}
 \vspace{0.9em}
 {\normalsize\authorblock\par}
 \vspace{0.6em}
-Working manuscript, 29 November 2026
+3 December 2026
 \end{center}
 \vspace{0.5em}
 \begin{abstract}
-Scientific discovery is defined by the ability to recognize the boundaries of
-existing knowledge, decide which questions matter, and establish new truths
-that a scholarly community can inspect and build upon. As foundation models and
-neural theorem provers shift theoretical research from proof scarcity toward
-automated abundance, artificial intelligence is moving from a passive assistant
-to an active partner in discovery. Yet full autonomy without human guidance or
-formal grounding faces a sharp failure mode: unguided agents generate locally
-plausible ``scientific slop'' whose global logic collapses, while unchecked
-theorem provers produce opaque formal code (``proof indigestion'') that
-outpaces human comprehension. Here we introduce a verification-centered,
-human-in-the-loop methodology for automated scientific discovery and evaluate
-it on its strictest deductive proving ground across mathematics, quantum
-information, mathematical physics and theoretical computer science.
-Specifically, human researchers provide scientific direction (from sharp open
-conjectures to embryonic conceptual intuitions), redirect false premises and
-evaluate the readable proof. An open, model-agnostic orchestration harness
-stores authoritative state outside any single model and coordinates derivation,
-counterexample search, cold cross-family adversarial critique and four
-anti-inflation Lean~4 admission gates. Internal review translates disputed
-claims into executable verification targets, while direct collaboration with
-living domain scholars reconnects machine-checked arguments to human
-understanding. Across 30 public manuscripts evaluated blindly by three
-independent frontier model families (OpenAI Codex, Anthropic Claude and Google
-Gemini; 90 evaluations; Kendall $W=0.828$), collaborative preprints rank
-highest under every judge (260 of 300 wins over autonomous studies,
-$p\le 0.0149$). Every collaborative preprint scores at least 5.9 (judge minima 7.3, 5.9
-and 7.2), while two of ten human-only preprints score at most 4.4 under all
-three judges. The other eight match the collaborative cohort in mean and
-dispersion. A matched-problem control across six specialist classes (18 manuscripts,
-54 evaluations, $W=0.968$) finds that isolated Python execution raises autonomous
-resolution of pre-specified checkpoints scored by a model auditor from 13/18
-to 18/18. Collaboration also outperforms AI+execution on all six problems under
-both cross-family referees with literature attribution excluded ($p=0.03125$).
-Statement counterexample search yields 0/10 false positives versus 3/10
-for the prose union ($N=20$). In the proof-soundness suite ($N=30$), a Lean~4 gate
-finds 10/10 buggy proofs compared with 0/10 for Python and supplies kernel-checked
-witnesses for all 20/20 defect rejections (0/20 for prose), with 0/10 false positives.
-A stratified audit of 25,375 public PRs (all 2,024 closed PRs classified;
-90.2\% of 1,247 closed formal PRs substantive) and 20,674 Lean modules (85.9\%
-declaration-referenced import edges), alongside 20 collaborative arXiv
-preprints (19 with external coauthors), 177 proof-checking scholars and a
-33-hour instrumented trace, shows how verification-centered collaboration expands rigorous scientific knowledge.
+AI can generate mathematical arguments at scale, making it increasingly
+important to identify which claims are worth pursuing and which arguments
+withstand scrutiny. We present a verification-centered human-in-the-loop
+methodology for automated scientific discovery that combines external shared
+state and model-agnostic orchestration, Lean~4 admission gates that curb
+library inflation, cross-family adversarial critique with executable review
+obligations, and collaboration with domain scholars through readable exposition.
+In a blinded benchmark of 30 manuscripts from autonomous AI, human-only and
+human-AI collaborative cohorts, the collaborative cohort ranks highest under
+each judge (Codex, Claude and Gemini) and wins 260 of 300 pairwise comparisons
+with autonomous AI. Every collaborative preprint scores at least 5.9 under every
+judge. Two of ten human-only preprints score at most 4.4 under all three judges,
+and the other eight match the collaborative cohort in mean and dispersion. In a
+matched-problem control, adding isolated Python execution to the same autonomous
+model raises resolution of pre-specified checkpoints from 13/18 to 18/18 under
+model audit. In controlled ablations, a Lean~4 proof-step gate supplies
+kernel-checked witnesses for 20/20 defect rejections, versus 0/20 for prose
+review. The executable statement gate yields 0/10 false positives versus 3/10
+for the union of prose reviews. The collaborative corpus comprises 20 arXiv
+preprints, 19 with external academic coauthors. The methodology links human
+scientific judgment to evidence that other researchers can inspect and reproduce.
 \end{abstract}
 \vspace{0.5em}
 \noindent\textbf{Keywords:} human-in-the-loop automated research; scientific
@@ -696,14 +675,13 @@ balanced category-matched head-to-head outcomes across the ten matched pairs
 (6--4 under Codex, 5--5 under Claude, 4--6 under Gemini). The lowest
 collaborative overall scores are 7.3, 5.9 and 7.2 under Codex, Claude and
 Gemini, respectively. Two of the ten human-only preprints score at most
-4.4 under every judge. All three judges questioned the interpretation of
-the bound-state spectrum in the singular-potential \code{quant-ph} preprint
-(\arxiv{2610.21044v1}), scoring it 4.4, 3.5 and 3.2. They also flagged the
-operator-splitting \code{math.CO} preprint (\arxiv{2611.00145v1}), scoring it
-3.0, 3.5 and 2.8. An exact computation confirms the flaw in Theorem~4.
-The single edge has two acyclic orientations. The stated coproduct gives
-the edgeless term coefficient 2, and the theorem gives 1. The check is archived
-in \code{data/benchmark/external_flag_checks/}.
+4.4 under every judge. All three judges questioned how a quantum physics
+preprint on singular potentials interpreted the bound-state spectrum, scoring
+it 4.4, 3.5 and 3.2. They also flagged a combinatorics preprint on operator
+splitting, scoring it 3.0, 3.5 and 2.8. An exact computation archived in
+\code{data/benchmark/external_flag_checks/} confirms the flaw in its central
+theorem. The single edge has two acyclic orientations. The stated coproduct
+gives the edgeless term a coefficient of 2, while the theorem gives 1.
 
 With those two preprints set aside, the eight human-only preprints have means
 and sample SDs of $8.10\pm0.57$, $6.91\pm0.80$ and $8.29\pm0.88$ under Codex,
@@ -1469,7 +1447,7 @@ scholar and thread counts, and starter workflow templates appear in
 Appendix~\ref{app:templates}.
 
 \section*{Statement on the use of AI}
-In preparing this manuscript, the authors used AI tools (ChatGPT Pro, Codex, Claude and Gemini) for literature search, computation, checking and formal verification in Lean. All proofs can be checked by hand, and the computations can be reproduced from the accompanying verification package. The authors take full responsibility for the content.
+In preparing this manuscript, the authors used AI tools (ChatGPT Pro, Codex, Claude and Gemini) for literature search, computation, checking and formal verification in Lean. All reported statistics and computations can be reproduced from the archived scripts and data. The authors take full responsibility for the content.
 
 \renewcommand{\bibfont}{\footnotesize\raggedright\interlinepenalty=10000}
 \setlength{\bibsep}{0pt}
