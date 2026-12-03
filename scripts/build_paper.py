@@ -102,8 +102,8 @@ def audit_sources():
     cited = set()
     for group in re.findall(r"\\cite[pt]?\*?(?:\[[^\]]*\])*\{([^}]+)\}", source):
         cited.update(key.strip() for key in group.split(","))
-    if len(keys) != 78 or len(set(keys)) != 78:
-        raise SystemExit("Expected exactly 78 unique external bibliography entries.")
+    if len(keys) != 80 or len(set(keys)) != 80:
+        raise SystemExit("Expected exactly 80 unique external bibliography entries.")
     if re.search(r"(?:Zhang,\s*Wenlin|Ma,\s*Haobo|Wenlin\s+Zhang|Haobo\s+Ma)", bibliography, re.I):
         raise SystemExit("Self-citation in the external bibliography.")
     identities = re.findall(r"(?mi)^\s*(?:doi|url)\s*=\s*\{([^}]+)\}", bibliography)
