@@ -22,7 +22,7 @@
 \usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,breaklinks=true]{hyperref}
 \hypersetup{pdftitle={Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery},
  pdfsubject={Human scientific direction, anti-inflation formalization, executable review, and scholarly validation},
- pdfkeywords={human-in-the-loop automated research, scientific discovery, scientific slop, formal verification, Lean 4, executable peer review, scholarly collaboration}}
+ pdfkeywords={human-in-the-loop automated research, recursive self-improvement, scientific discovery, scientific slop, formal verification, Lean 4, executable peer review, scholarly collaboration}}
 \urlstyle{same}
 \setlength{\emergencystretch}{2.5em}
 \setlength{\parskip}{3pt}
@@ -78,28 +78,30 @@ scholarly community can inspect and build upon. As foundation models and
 neural theorem provers shift theoretical research from proof scarcity toward
 automated abundance, full autonomy without human guidance or formal grounding
 meets a sharp failure mode: unguided agents generate locally plausible
-``scientific slop'' whose global logic collapses, while unchecked provers
-emit opaque formal code that outpaces human comprehension. We introduce a
-verification-centered, human-in-the-loop methodology for automated scientific
-discovery. Human researchers provide scientific direction, redirect false
-premises and evaluate the readable proof. An open, model-agnostic
-orchestration harness stores authoritative state outside any single model and
-coordinates derivation, counterexample search, cold cross-family adversarial
-critique and four anti-inflation Lean~4 admission gates. Internal review
-translates disputed claims into executable verification targets, while direct
-collaboration with living domain scholars reconnects machine-checked
-arguments to human understanding. As of 3 December 2026, the programme has
-produced 20 public arXiv preprints spanning mathematics, quantum information,
+``scientific slop'' whose global logic collapses, while unchecked provers emit
+opaque formal code that outpaces human comprehension. We introduce
+human-in-the-loop recursive self-improvement, a verification-centered
+methodology for automated scientific discovery. Human researchers provide
+scientific direction, redirect false premises and evaluate the readable proof.
+An open, model-agnostic harness keeps authoritative state outside any single
+model and coordinates derivation, counterexample search, cross-family
+adversarial critique and four anti-inflation Lean~4 admission gates. Every
+admitted result joins a frozen formal base that later cycles build on, so the
+research system improves recursively under human direction. Internal review
+translates disputed claims into executable verification targets, while
+collaboration with domain scholars reconnects machine-checked arguments to
+human understanding. As of 3 December 2026, researchers using this methodology
+have published 20 arXiv preprints spanning mathematics, quantum information,
 mathematical physics and theoretical computer science, including resolutions
-of open problems from the literature. External scholars coauthored 19, and
-the team published one after external confirmation of its result. Of 1,066 scholars contacted with readable proofs and linked Lean~4
-sources, 509 replied, 380 returned positive assessments and 223 entered
-collaboration or research exchange. A blinded three-judge benchmark, a
-matched-problem control and gate ablations support the design.
+of open problems. External scholars coauthored 19, and the team published one
+after external confirmation. Of 1,066 scholars contacted, 509 replied, 380
+returned positive assessments and 223 entered collaboration or research
+exchange. A blinded benchmark, a matched-problem control and gate ablations
+support the design.
 \end{abstract}
 \vspace{0.5em}
-\noindent\textbf{Keywords:} human-in-the-loop automated research; scientific
-discovery; scientific slop; Lean~4; formal verification; executable peer
+\noindent\textbf{Keywords:} human-in-the-loop automated research; recursive
+self-improvement; scientific discovery; scientific slop; Lean~4; formal verification; executable peer
 review; scholarly collaboration.
 \end{titlepage}
 \setcounter{page}{2}
@@ -143,8 +145,18 @@ theorem provers certify logical validity for a given syntax without curating
 significance or curbing synthetic library inflation, and session-bound coding
 agents lose verified state whenever models or tasks change.
 
-This paper contributes a research methodology and documents the results it
-has produced.
+This paper contributes a research methodology and documents the results
+researchers have obtained with it.
+
+The methodology realizes recursive self-improvement, a long-standing idea in
+artificial intelligence \citep{good1966,dgm}, at the level of the whole
+research system and with human researchers in every cycle. The verified
+outputs of one cycle (frozen Lean~4 theorems, executable review targets,
+scholars' counterexamples and gap repairs, and refined admission gates) become
+the starting base and the working tools of the next. The improvement resides
+in externally stored, machine-checked state that every model family and every
+human collaborator draws on, and human researchers set the direction and judge
+the proofs at each turn of the loop.
 
 First, we introduce a verification-centered,
 human-in-the-loop methodology for automated scientific discovery and evaluate
@@ -180,7 +192,7 @@ direction.
 \end{itemize}
 
 \pagebreak[3]
-Second, the programme has produced 20 public arXiv preprints and engaged
+Second, researchers working under the methodology have published 20 arXiv preprints and engaged
 scholars in checking proofs and pursuing new research directions. External
 scholars coauthored 19 preprints, and the team published one after external
 confirmation. Flagship results include the exact zero-forcing numbers of
@@ -209,8 +221,9 @@ accompany substantive mathematical repairs, including a 4.2-point gain within
 30 days. The ablations show that executable gates reduce false positives and
 that Lean~4 proof-step checks supply kernel-checked witnesses for all 20
 defect rejections. The public admission-gate audit documents pre-admission
-filtering across 25,375 completed pull requests and theorem reuse across
-20,674 Lean modules.
+filtering across 25,375 completed pull requests and measures the recursion
+directly: in the 20,674-module Lean tree, 85.9\% of internal import edges carry
+declaration-level reuse of earlier verified results.
 
 Sections~\ref{sec:position} and~\ref{sec:methods} diagnose why unguided
 automation stalls and specify our architecture.
@@ -456,6 +469,14 @@ living exposition, claim-centered internal review (Section~\ref{sec:feedback})
 and direct engagement with living domain scholars under the control boundaries
 of Sections~\ref{sec:control} and~\ref{sec:harness}.
 
+Together these loops make the research system recursively self-improving with
+human researchers in the loop. Verified units admitted in one cycle are
+imported by later derivations through the library-first reuse gate, settled
+review disputes return as executable targets and library theorems, and
+scholars' corrections re-enter as new verified units. Human researchers choose
+the direction and accept the proof in every cycle, and
+Section~\ref{sec:ablation} measures the resulting reuse at declaration level.
+
 This coupling enforces a bidirectional discipline between formal code and
 human prose. A manuscript claim may invoke a frozen Lean~4 theorem only after
 its informal definitions, quantifiers and hypotheses are verified to match the
@@ -640,7 +661,7 @@ and formal reuse (Section~\ref{sec:ablation}).
 \subsection{Public Preprints and Scholar Engagement}
 \label{sec:scholars}
 \label{sec:production}
-By 3 December 2026, the programme had produced 20 public arXiv preprints.
+By 3 December 2026, researchers working under the methodology had published 20 arXiv preprints.
 External scholars who joined the work coauthored 19, and the team published
 one after an external specialist checked and confirmed its result.
 Flagship results include the exact zero-forcing numbers of generalized
@@ -820,7 +841,7 @@ The blinded benchmark evaluates 30 real public manuscripts equally divided
 among three cohorts ($n=10$ per cohort): autonomous AI-only studies from ten
 distinct laboratories in \code{alphaXiv/AgentAlphaXiv}, contemporaneous
 human-only arXiv preprints across six specialist subject classes, and
-preprints produced by the programme workflow (human-in-the-loop, H+AI)
+preprints written by researchers under the programme workflow (human-in-the-loop, H+AI)
 matched to those six classes. External scholars coauthored nine of the ten
 H+AI preprints. OpenAI Codex (\code{gpt-6.1-sol} at \code{xhigh}), Anthropic Claude
 (\code{claude-opus-5-5}) and Google Gemini independently assigned six axis
@@ -1135,7 +1156,8 @@ declaration-name references in the importing source, with 12,527
 modules directly declaration-referenced by at least one downstream module,
 4,780 by two or more, and 851 core hub modules directly referenced by five or
 more downstream modules (up to 211 dependents for the top statistical-mechanics
-transfer hub).
+transfer hub). This declaration-level reuse is the measurable form of the
+recursive improvement: later verified results build on earlier ones.
 
 \FloatBarrier
 
@@ -1244,7 +1266,8 @@ open conjectures to embryonic conceptual intuitions) and expert proof judgment
 with an open model-agnostic harness, anti-inflation Lean~4 admission gates,
 executable review obligations and direct collaboration with living scholars,
 this methodology turns automated proof abundance into durable scientific
-knowledge. The live programme demonstrates the methodology through 20 public
+knowledge and makes the research system recursively self-improving under human
+direction: each verified result strengthens the base of the next cycle. The live programme demonstrates the methodology through 20 public
 arXiv preprints (19 coauthored with external scholars and one published by the
 team after external confirmation), 380 scholars returning positive assessments
 and 223 in collaboration or research exchange. Supporting evidence comes from a blinded benchmark of 30 external
