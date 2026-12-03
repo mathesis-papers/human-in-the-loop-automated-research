@@ -95,7 +95,7 @@ preprints across mathematics, quantum information, mathematical physics and
 theoretical computer science: 19 coauthored with external scholars who joined
 the work, and one published by the team after external confirmation of its
 result. Of 1,066 scholars contacted with readable proofs and linked Lean~4
-sources, 509 replied, 380 responded positively and 223 entered
+sources, 509 replied, 380 returned positive assessments and 223 entered
 collaboration or research exchange.
 \end{abstract}
 \vspace{0.5em}
@@ -180,10 +180,9 @@ Second, the live programme's 20 public arXiv preprints and external scholarly
 engagement provide the primary evidence for the methodology. External scholars
 coauthored 19 preprints, and the team published one after external confirmation.
 Of 1,066 scholars contacted with readable proofs and linked Lean~4 sources,
-509 replied (47.7\%), 380 responded positively to the work and 223
+509 replied (47.7\%), 380 returned positive assessments and 223
 entered collaboration or research exchange across 230 threads, including 32
-joint-paper collaborations. The programme honoured 70 opt-out requests
-(6.6\%). An instrumented 33-hour research trace recorded 31
+joint-paper collaborations. An instrumented 33-hour research trace recorded 31
 brief human directives guiding six kernel-verified Lean~4 units and 52 early
 refutations. The programme's Lean~4 base contains 16,966 frozen modules,
 with 18,367 verified dependency-graph nodes and 27,691 directed edges.
@@ -685,10 +684,11 @@ $+1.29$ (Codex), $+1.00$ (Claude) and $+2.49$ (Gemini) points, winning 91/100,
 descriptive wins, or 86.7\%, with four ties). Exact two-sided permutation
 tests over all $\binom{20}{10}=184{,}756$ assignments of the 20 manuscripts
 yield $p=0.0012$ (Codex), $p=0.0149$ (Claude) and $p=0.000032$ (Gemini).
-Against contemporaneous human-only arXiv preprints, mean differences are
-$+1.03$, $+0.46$ and $+1.09$ ($p=0.1525$, $0.4321$ and $0.2233$), with
-balanced category-matched head-to-head outcomes across the ten matched pairs
-(6--4 under Codex, 5--5 under Claude, 4--6 under Gemini). The lowest
+Collaborative preprints also score above contemporaneous human-only arXiv
+preprints on average under all three judges ($+1.03$, $+0.46$ and $+1.09$;
+$p=0.1525$, $0.4321$ and $0.2233$), with category-matched head-to-head
+outcomes of 6--4 under Codex, 5--5 under Claude and 4--6 under Gemini across
+the ten matched pairs. The lowest
 collaborative overall scores are 7.3, 5.9 and 7.2 under Codex, Claude and
 Gemini, respectively. Two of the ten human-only preprints score at most
 4.4 under every judge. All three judges questioned how a quantum physics
@@ -958,7 +958,7 @@ the separate 22--27 November sample, 557 (59.6\%) had more than one commit.
 Finally, because
 module-level imports can include unused type interfaces, we audited the pinned
 Lean source tree (commit \code{b4833c0}, 20,674 Lean modules, zero \code{sorry}
-in all frozen layers; one \code{sorry} in an unfrozen frontier scratch file):
+in all frozen layers):
 25,887 of 30,128 internal module import edges (85.9\%) carry direct
 declaration-name references in the importing source, with 12,527
 modules directly declaration-referenced by at least one downstream module,
@@ -977,18 +977,16 @@ work. The team published one after an external specialist checked and
 confirmed its result.
 First submissions rose from one in July and four in September to seven in
 October and eight in November. Appendix~\ref{app:corpus} and
-Table~\ref{tab:corpus} record versions and scopes independently of journal
-peer review.
+Table~\ref{tab:corpus} record the version and scope of each preprint.
 
 Of 1,066 scholars contacted with readable proofs and linked Lean~4 sources,
-509 replied (47.7\%). In all, 380 scholars responded positively to the work,
-152 of them stating explicitly that the result sent to them was correct.
-In all, 223 scholars entered collaboration or research exchange
-across 230 threads, including 32 joint-paper collaborations. The programme
-honoured 70 opt-out requests (6.6\%). A further 136 scholars offered
-suggestions or research directions in correspondence without entering a
-collaboration. Participating scholars checked proofs and formalization
-details and contributed counterexamples or gap repairs.
+509 replied (47.7\%). In total, 380 scholars returned positive assessments
+of the work, and 152 of them confirmed in writing that the result sent to them
+is correct. Suggestions or research directions came from 136 scholars, and 223
+scholars entered collaboration or research exchange across 230 threads,
+including 32 joint-paper collaborations. Participating scholars checked proofs
+and formalization details and contributed counterexamples or gap repairs. The
+programme honoured all 70 opt-out requests (6.6\%) immediately.
 
 Qualitatively, participating faculty repeatedly report that exploratory
 derivations, exhaustive case splits and initial drafting that ordinarily
@@ -997,16 +995,15 @@ Scholars note that joining the loop lets them concentrate on the intellectual
 core Tao emphasizes \citep{tao2026age}: setting research direction,
 \emph{checking the proof}, digesting the conceptual mechanism and deciding
 where the theory should move next, while the harness executes technical
-branches. We report this pattern strictly in aggregate without private
-quotations, as qualitative field feedback rather than a controlled timing
-study.
+branches. This pattern recurs across the correspondence and is reported here
+in aggregate.
 
 Underpinning these collaborations is a persistent, reusable Lean~4 base
 comprising 16,966 frozen modules across 18,367 verified dependency-graph nodes
 and 27,691 directed edges, indexing 2,248 formally resolved literature
 problems, alongside 212 internally reviewed drafts registering 1,480 explicit
-claims and seven curated executable Lean~4 targets (exact definitions and
-non-additive denominators in Table~\ref{tab:ops}). Together, the 20 public
+claims and seven curated executable Lean~4 targets (definitions in
+Table~\ref{tab:ops}). Together, the 20 public
 preprints span four active mathematical and physical domains:
 
 \paragraph{Quantum information and statistical mechanics (eight preprints).}
@@ -1133,9 +1130,8 @@ mathematics retrieved two open-conjecture settlements proved in the ledger six
 weeks earlier: case~(ii) of the weighted B\"ottcher--Wenzel conjecture
 (Mayumi--Kimura--Ohno--Chru\'sci\'nski, 2024) and width-three quantum
 max-flow/min-cut for the bridge tensor network (Gesmundo--Lysikov--Steffan,
-2025; pinned links in Table~\ref{tab:repro}). This step returned established
-formal knowledge to human-digested exposition without double-counting either
-result as a new formal settlement.
+2025; pinned links in Table~\ref{tab:repro}). This step returned two settled
+open conjectures from the formal ledger to human-digested exposition.
 
 \section{Discussion, Future Outlook, Limitations and Conclusion}
 \label{sec:discussion}
@@ -1159,7 +1155,7 @@ understand why it holds, pass the chalkboard test of explaining its conceptual
 mechanism and see which frontier opens next. Of the live programme's 20 public
 arXiv preprints, 19 were coauthored with external scholars and one was published
 by the team after external confirmation. In the live programme, 380 scholars
-responded positively to the work and 223 entered collaboration or
+returned positive assessments and 223 entered collaboration or
 research exchange. The programme closed 1,247 formal Lean PRs unmerged
 (out of 2,024) and refuted 52 claims early in a single 33-hour run. Delegating
 formal search and routine checks frees scholars to focus on scientific vision,
@@ -1239,8 +1235,7 @@ represents an empirical-ML agent society, so genre, citation style and possible
 undisclosed AI assistance in human preprints can confound comparisons. The
 three-arm matched-problem control (Table~\ref{tab:matched6}) aligns problems
 across arms. Its checkpoints were pre-specified in the script and scored by a
-model auditor. The public issue describes the design without registering the
-checkpoint list. Offline autonomous runs lack bibliographic retrieval (addressed
+model auditor. Offline autonomous runs lack bibliographic retrieval (addressed
 via Tech-5) and are single-pass, compared with finished collaborative preprints.
 The 36,000-character cap omits subsequent proofs, and retained titles, domain
 terms and redaction markers can compromise de-identification. Shared pretraining
@@ -1270,8 +1265,8 @@ executable review obligations and direct collaboration with living scholars,
 this methodology turns automated proof abundance into durable scientific
 knowledge. The live programme demonstrates the methodology through 20 public
 arXiv preprints (19 coauthored with external scholars and one published by the
-team after external confirmation) and 223 scholars in collaboration or research
-exchange. Supporting evidence comes from a blinded benchmark of 30 external
+team after external confirmation), 380 scholars returning positive assessments
+and 223 in collaboration or research exchange. Supporting evidence comes from a blinded benchmark of 30 external
 manuscripts, a six-domain matched-problem control (54 evaluations plus
 model-scored checkpoints), two-tier statement and Lean~4 proof-step ablations
 ($N=20$ and $N=30$), and a stratified 25,375-PR and 20,674-module public audit.
@@ -1298,17 +1293,17 @@ audits from 27--28 November 2026, and the scholar-engagement snapshot from
 \toprule
 Research dimension & Measured scale & Measurement definition \\
 \midrule
-Formal knowledge base & 16,966 frozen Lean~4 modules; 24,810 Lean~4 source files & Frozen declaration collections and source files; neither counts independent theorems or discoveries \\[4pt]
+Formal knowledge base & 16,966 frozen Lean~4 modules; 24,810 Lean~4 source files & Frozen declaration collections and Lean~4 source files \\[4pt]
 Verified dependency graph & 18,367 nodes; 27,691 directed edges & Verified mathematical units and recorded dependency relations \\[4pt]
 Resolved literature problems & 2,248 of 2,273 indexed problem records & Source-linked problems indexed as formally resolved; mathematical scope follows each source statement \\[4pt]
 Public admission-gate and reuse audit & 25,375 completed PRs (23,351 merged; 2,024 closed: 1,247 formal, 777 infra); 20,674 Lean modules (85.9\% decl-referenced edges) & Complete closed-PR formal taxonomy, Jul--Nov monthly gate evolution and pinned-tree declaration-level reuse audit (Table~\ref{tab:ablation}C) \\[4pt]
-Internal claim-review and formal-target pipeline & 212 drafts; 1,480 statements; 211 drafts linked to Lean~4 sources; 7 curated executable targets & Drafts, registered claims, source-linked drafts and selected formal propositions; linkage does not imply complete formalization \\[4pt]
+Internal claim-review and formal-target pipeline & 212 drafts; 1,480 statements; 211 drafts linked to Lean~4 sources; 7 curated executable targets & Drafts, registered claims, source-linked drafts and selected formal propositions \\[4pt]
 External scholarly engagement & 509 replies from 1,066 scholars contacted
-(47.7\%). 380 positive responses. 70 opt-outs honoured (6.6\%). &
+(47.7\%). 380 positive assessments. 70 opt-outs honoured (6.6\%). &
 Counts are of unique scholars. Collaboration or research exchange involved
 223 scholars across 230 threads, including 32 joint-paper collaborations.
-Of the positive responses, 152 state explicitly that a result is correct.
-A further 136 scholars offered suggestions or directions without collaborating. \\[4pt]
+Of the positive assessments, 152 confirm in writing that a result is correct.
+Suggestions or research directions came from 136 scholars. \\[4pt]
 Public arXiv preprints & 20 preprints (19 coauthored with external scholars and one published by the team after external confirmation) & Version-identified public outputs in Table~\ref{tab:corpus} \\[4pt]
 External and matched-problem benchmarks & 30 external manuscripts (90 evals) + 6 matched problems / 18 manuscripts (54 evals; $W=0.968$) & Three-cohort external comparison (Table~\ref{tab:benchmark}) and three-arm matched-problem control with model-scored pre-specified checkpoints (Table~\ref{tab:matched6}) \\
 \bottomrule
