@@ -1,5 +1,6 @@
 {
   "checked_at_utc": "2026-12-02T14:26:40.549020+00:00",
+  "recheck": {"date": "2026-12-03", "status": "unchanged"},
   "selection": "Twenty distinct public arXiv records with exact Haobo Ma and Wenlin Zhang author identities (including the displayed Zhang Wenlin variant), verified against current primary arXiv abstract pages on 2 December 2026. External scholars joined the work and coauthored 19 preprints. The team published arXiv:2611.01064 after an external specialist checked and confirmed its result. Candidates were drawn from the arXiv author listing and the public publication index.",
   "scope": "Primary identities, author blocks, abstracts and version history; includes mathematical theorems, quantum information, statistical mechanics, combinatorics, automated reasoning and empirical evaluation.",
   "discovery": {

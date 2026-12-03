@@ -14,8 +14,7 @@ import statistics
 from pathlib import Path
 from scipy.stats import spearmanr, rankdata
 
-ORIG = Path("data/benchmark/ext_bench")
-N30 = Path("data/benchmark/ext_bench_n30")
+N30 = Path(__file__).resolve().parents[2] / "data/benchmark"
 
 AXES = [
     "correctness_rigor",
@@ -28,29 +27,12 @@ AXES = [
 ]
 COHORTS = ["autonomous_ai", "human_only_arxiv", "human_in_the_loop"]
 
-gt15 = json.loads((ORIG / "ext_ground_truth.json").read_text())
-gt_new15 = json.loads((N30 / "new15_ground_truth.json").read_text())
-gt30 = gt15 + gt_new15
+gt30 = json.loads((N30 / "ext_n30_ground_truth.json").read_text())
 gt_by_id = {r["blind_id"]: r for r in gt30}
 
-codex30 = {
-    **json.loads((ORIG / "judge_codex_ext.json").read_text()),
-    **json.loads((N30 / "judge_codex_ext16_30.json").read_text()),
-}
-claude30 = {
-    **json.loads((ORIG / "judge_claude_opus55_ext15.json").read_text()),
-    **json.loads((N30 / "judge_claude_opus55_ext16_30.json").read_text()),
-}
-gemini15 = {
-    **json.loads((ORIG / "judge_gemini_batch1.json").read_text()),
-    **json.loads((ORIG / "judge_gemini_batch2.json").read_text()),
-    **json.loads((ORIG / "judge_gemini_batch3.json").read_text()),
-}
-(ORIG / "judge_gemini_ext15.json").write_text(json.dumps(gemini15, indent=2))
-gemini30 = {
-    **gemini15,
-    **json.loads((N30 / "judge_gemini_ext16_30.json").read_text()),
-}
+codex30 = json.loads((N30 / "judge_codex_ext30.json").read_text())
+claude30 = json.loads((N30 / "judge_claude_opus55_ext30.json").read_text())
+gemini30 = json.loads((N30 / "judge_gemini_ext30.json").read_text())
 
 JUDGES = {
     "codex_gpt61sol": {"label": "OpenAI Codex (gpt-6.1-sol)", "short": "Codex (gpt-6.1-sol)", "scores": codex30},
@@ -76,6 +58,7 @@ for c in COHORTS:
     proofs = [r["struct"]["proof_blocks"] for r in recs]
     fver_m = [r["struct"]["formal_verif_mentions"] for r in recs]
     refs = [r["struct"]["references_est"] for r in recs]
+    median_refs = statistics.median(refs)
     fv_papers = sum(1 for r in recs if r["blind_id"] in FORMAL_VERIF_IDS)
     structural[c] = {
         "n": len(recs),
@@ -87,7 +70,7 @@ for c in COHORTS:
         "proof_blocks_mean": round(statistics.mean(proofs), 1),
         "papers_with_formal_verif": fv_papers,
         "formal_verif_mentions_total": sum(fver_m),
-        "references_median": int(round(statistics.median(refs))),
+        "references_median": int(median_refs) if median_refs % 1 == 0 else median_refs,
     }
 
 print("=== Structural Summary (N=30, n=10 per cohort) ===")
@@ -234,8 +217,4 @@ for jk, jdata in JUDGES.items():
     }
 
 (N30 / "ext_n30_summary.json").write_text(json.dumps(summary, indent=2))
-(N30 / "ext_n30_ground_truth.json").write_text(json.dumps(gt30, indent=2))
-(N30 / "judge_codex_ext30.json").write_text(json.dumps(codex30, indent=2))
-(N30 / "judge_claude_opus55_ext30.json").write_text(json.dumps(claude30, indent=2))
-(N30 / "judge_gemini_ext30.json").write_text(json.dumps(gemini30, indent=2))
-print("Saved complete N=30 artifacts cleanly.")
+print("Saved N=30 summary.")

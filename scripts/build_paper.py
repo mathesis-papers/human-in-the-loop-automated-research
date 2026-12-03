@@ -55,8 +55,8 @@ LOCKED_AI_STATEMENT = (
     "In preparing this manuscript, the authors used AI tools "
     "(ChatGPT Pro, Codex, Claude and Gemini) for literature search, "
     "computation, checking and formal verification in Lean. "
-    "All reported statistics and computations can be reproduced from the "
-    "archived scripts and data. "
+    "The benchmark, audit and verification computations can be reproduced "
+    "from the archived scripts and data. "
     "The authors take full responsibility for the content."
 )
 
@@ -130,14 +130,17 @@ def audit_sources():
     if r"\label{tab:scorecard}" in source or r"\label{sec:infrastructure}" in source:
         raise SystemExit("Remove the introductory operational table and infrastructure subsection.")
     results = main_source.split(r"\label{sec:results}", 1)[1]
-    first_result = re.search(r"\\subsection\{[^}]+\}\s*\\label\{([^}]+)\}", results)
-    if not first_result or first_result.group(1) != "sec:benchmark":
-        raise SystemExit("The external benchmark must be Section 4.1.")
+    result_subsections = re.findall(
+        r"\\subsection\{[^}]+\}\s*\\label\{([^}]+)\}",
+        results.split(r"\section", 1)[0],
+    )
+    if result_subsections != ["sec:scholars", "sec:case", "sec:benchmark", "sec:ablation"]:
+        raise SystemExit("Section 4 must present outcomes, the trace, the benchmark and the ablations in that order.")
     if re.search(r"\\cite[pt]?", texts.get(ROOT / "paper/corpus-table.tex", "")):
         raise SystemExit("The collaborative inventory must use inline links, not bibliography citations.")
     labels = re.findall(r"\\label\{([^}]+)\}", source)
     for label in labels:
-        if not re.search(r"\\ref\{" + re.escape(label) + r"\}", main_source):
+        if rf"\ref{{{label}}}" not in main_source and rf"\hyperref[{label}]" not in main_source:
             raise SystemExit(f"Missing prose reference in main manuscript: {label}")
     boxes = source.count(r"\begin{protocol}")
     wrapped = len(re.findall(
@@ -180,12 +183,13 @@ def main():
         raise SystemExit("Resolve references before delivery; see tmp/pdfs/latex/main.log")
     aux = (BUILD / "main.aux").read_text()
     expected_numbers = {
-        "tab:position": "1", "tab:legend": "2", "tab:benchmark": "3",
-        "tab:matched6": "4", "tab:ablation": "5", "tab:caught": "6",
+        "tab:position": "1", "tab:legend": "2", "tab:caught": "3",
+        "tab:benchmark": "4", "tab:matched6": "5", "tab:ablation": "6",
         "tab:principles": "7", "tab:ops": "8", "tab:repro": "9", "tab:corpus": "10",
-        "fig:model": "1", "fig:loop": "2", "fig:benchmark": "3", "fig:timeline": "4",
+        "fig:model": "1", "fig:loop": "2", "fig:timeline": "3", "fig:benchmark": "4",
         "box:model": "1", "box:antiinflation": "2", "box:delegate": "3",
-        "sec:benchmark": "4.1",
+        "sec:scholars": "4.1", "sec:production": "4.1", "sec:case": "4.2",
+        "sec:benchmark": "4.3", "sec:ablation": "4.4",
     }
     for label, number in expected_numbers.items():
         if not re.search(r"\\newlabel\{" + re.escape(label) + r"\}\{\{" + re.escape(number) + r"\}", aux):
