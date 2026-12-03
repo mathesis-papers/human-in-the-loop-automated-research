@@ -40,9 +40,12 @@ def main():
             f"{n.split(', ', 1)[1]} {n.split(', ', 1)[0]}" if ", " in n else n
             for n in names
         )
+        scope = tex(p["reported_scope"])
+        if p.get("outcome") == "public_team_preprint_after_external_confirmation":
+            scope += r"\par\emph{Published by the team after external confirmation.}"
         rows.append(r"\arxiv{" + version + r"}\par " + tex(p["domain"]) + " & "
                     + tex(p["title"]) + r"\par\emph{" + tex(display_authors) + r"}\par\smallskip "
-                    + tex(p["reported_scope"]) + r" \\[8pt]")
+                    + scope + r" \\[8pt]")
     rows.extend([r"\bottomrule\end{tabularx}", r"\end{table}"])
     (ROOT / "paper/corpus-table.tex").write_text("\n".join(rows) + "\n")
     print(f"Rendered {len(papers)} versioned output entries.")
