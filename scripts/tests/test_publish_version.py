@@ -285,7 +285,9 @@ class PublishVersionTests(unittest.TestCase):
         self.assertEqual(envelope["paper"]["kind"], "methodology")
         self.assertEqual(envelope["paper"]["license"], "CC-BY-4.0")
         self.assertEqual(len(envelope["paper"]["authors"]), 16)
-        self.assertIn("AI can generate mathematical arguments at scale", envelope["paper"]["abstract"])
+        self.assertTrue(envelope["paper"]["abstract"].startswith(
+            "Scientific discovery rests on recognizing the boundaries of existing knowledge"
+        ))
         self.assertEqual(source_name, "source-v1.zip")
         self.assertEqual(envelope["review"]["pdf_sha256"], hashlib.sha256(pdf).hexdigest())
         self.assertEqual(envelope["review"]["source_sha256"], hashlib.sha256(source).hexdigest())

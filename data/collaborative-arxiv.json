@@ -1,6 +1,6 @@
 {
   "checked_at_utc": "2026-12-02T14:26:40.549020+00:00",
-  "selection": "Twenty distinct public arXiv records with exact Haobo Ma and Wenlin Zhang author identities (including the displayed Zhang Wenlin variant), verified against current primary arXiv abstract pages on 2 December 2026. Nineteen of the twenty list external academic coauthors. Candidates were drawn from the arXiv author listing and the public publication index.",
+  "selection": "Twenty distinct public arXiv records with exact Haobo Ma and Wenlin Zhang author identities (including the displayed Zhang Wenlin variant), verified against current primary arXiv abstract pages on 2 December 2026. External scholars joined the work and coauthored 19 preprints. The team published arXiv:2611.01064 after an external specialist checked and confirmed its result. Candidates were drawn from the arXiv author listing and the public publication index.",
   "scope": "Primary identities, author blocks, abstracts and version history; includes mathematical theorems, quantum information, statistical mechanics, combinatorics, automated reasoning and empirical evaluation.",
   "discovery": {
     "author_searches": [
@@ -338,7 +338,7 @@
       "version_history_display": "[Submitted on 31 Oct 2026]",
       "abstract": "Abstract: Under uniform transmission, we determine the received binary words that maximize input entropy for two-deletion and two-insertion channels. For two deletions the maximizers are exactly the two alternating words at every positive received length. For two insertions the same conclusion holds from received length five onward; we give all smaller cases and exact maximal values. The proof combines an embedding-count identity organized by runs with strict convexity estimates, and a grouping of two-position deletion masks. For every insertion radius we give the complete positive embedding histogram of an alternating received word. We also determine its three-deletion histogram for every length, and certify all three-deletion maximizers through received length twelve and all three-insertion maximizers through length eighteen by exact integer comparison. These computations give precise three-error conjectures with their small-length exceptions.",
       "identity_response_sha256": "4ba332e45149d5b9246659a5c7677ddf30dfd444fbd275c402bc787df570ed1d",
-      "outcome": "public_collaborative_preprint",
+      "outcome": "public_team_preprint_after_external_confirmation",
       "peer_review_acceptance_inferred": false,
       "review_input_sha256": null,
       "review_status": "not_run",

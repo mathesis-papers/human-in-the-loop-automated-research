@@ -72,27 +72,31 @@ executable review, and scholarly validation\par}
 \end{center}
 \vspace{0.5em}
 \begin{abstract}
-AI can generate mathematical arguments at scale, making it increasingly
-important to identify which claims are worth pursuing and which arguments
-withstand scrutiny. We present a verification-centered human-in-the-loop
-methodology for automated scientific discovery that combines external shared
-state and model-agnostic orchestration, Lean~4 admission gates that curb
-library inflation, cross-family adversarial critique with executable review
-obligations, and collaboration with domain scholars through readable exposition.
-In a blinded benchmark of 30 manuscripts from autonomous AI, human-only and
-human-AI collaborative cohorts, the collaborative cohort ranks highest under
-each judge (Codex, Claude and Gemini) and wins 260 of 300 pairwise comparisons
-with autonomous AI. Every collaborative preprint scores at least 5.9 under every
-judge. Two of ten human-only preprints score at most 4.4 under all three judges,
-and the other eight match the collaborative cohort in mean and dispersion. In a
-matched-problem control, adding isolated Python execution to the same autonomous
-model raises resolution of pre-specified checkpoints from 13/18 to 18/18 under
-model audit. In controlled ablations, a Lean~4 proof-step gate supplies
-kernel-checked witnesses for 20/20 defect rejections, versus 0/20 for prose
-review. The executable statement gate yields 0/10 false positives versus 3/10
-for the union of prose reviews. The collaborative corpus comprises 20 arXiv
-preprints, 19 with external academic coauthors. The methodology links human
-scientific judgment to evidence that other researchers can inspect and reproduce.
+Scientific discovery rests on recognizing the boundaries of existing
+knowledge, deciding which questions matter, and establishing truths that a
+scholarly community can inspect and build upon. As foundation models and
+neural theorem provers shift theoretical research from proof scarcity toward
+automated abundance, full autonomy without human guidance or formal grounding
+meets a sharp failure mode: unguided agents generate locally plausible
+``scientific slop'' whose global logic collapses, while unchecked provers
+emit opaque formal code that outpaces human comprehension. We introduce a
+verification-centered, human-in-the-loop methodology for automated scientific
+discovery. Human researchers provide scientific direction, redirect false
+premises and evaluate the readable proof. An open, model-agnostic
+orchestration harness stores authoritative state outside any single model and
+coordinates derivation, counterexample search, cold cross-family adversarial
+critique and four anti-inflation Lean~4 admission gates. Internal review
+translates disputed claims into executable verification targets, while direct
+collaboration with living domain scholars reconnects machine-checked
+arguments to human understanding. Controlled experiments (a blinded
+three-judge benchmark, a matched-problem control and gate ablations) support
+the design. As of 3 December 2026, the programme has produced 20 public arXiv
+preprints across mathematics, quantum information, mathematical physics and
+theoretical computer science: 19 coauthored with external scholars who joined
+the work, and one published by the team after external confirmation of its
+result. Of 1,064 scholars contacted with readable proofs and linked Lean~4
+sources, 509 replied, 355 returned positive assessments and 223 entered
+collaboration or research exchange.
 \end{abstract}
 \vspace{0.5em}
 \noindent\textbf{Keywords:} human-in-the-loop automated research; scientific
@@ -140,7 +144,7 @@ theorem provers certify logical validity for a given syntax without curating
 significance or curbing synthetic library inflation, and session-bound coding
 agents lose verified state whenever models or tasks change.
 
-To overcome these challenges, we introduce a verification-centered,
+First, we introduce a verification-centered,
 human-in-the-loop methodology for automated scientific discovery and evaluate
 it on its strictest deductive proving ground across mathematics, quantum
 information, mathematical physics and theoretical computer science. Our
@@ -172,8 +176,23 @@ authors of the original open problems) tests mathematical meaning, attribution
 and the next research direction.
 \end{itemize}
 
-We evaluate this methodology through six converging lines of empirical
-evidence. First, in a blinded external benchmark of 30 public manuscripts
+Second, the live programme's 20 public arXiv preprints and external scholarly
+engagement provide the primary evidence for the methodology. External scholars
+coauthored 19 preprints, and the team published one after external confirmation.
+Of 1,064 scholars contacted with readable proofs and linked Lean~4 sources,
+509 replied (47.8\%), 355 returned positive mathematical assessments and 223
+entered collaboration or research exchange across 230 threads, including 32
+joint-paper collaborations. The programme honoured 70 opt-out requests
+(6.6\%). An instrumented 33-hour research trace recorded 31
+brief human directives guiding six kernel-verified Lean~4 units and 52 early
+refutations. The programme's Lean~4 base contains 16,966 frozen modules,
+with 18,367 verified dependency-graph nodes and 27,691 directed edges.
+It indexes 2,248 formally resolved literature problems, and the internal
+review register records 212 drafts.
+
+The benchmark, matched-problem control, longitudinal revision study, ablations
+and admission-gate audit provide supporting analyses. Third, in a blinded
+external benchmark of 30 public manuscripts
 scored independently by three named frontier model families (OpenAI Codex
 \code{gpt-6.1-sol}, Anthropic Claude \code{claude-opus-5-5} and Google Gemini;
 90 evaluations; Kendall concordance $W=0.828$), collaborative preprints rank
@@ -184,35 +203,32 @@ all judges, with minima of 7.3, 5.9 and 7.2 under Codex, Claude and Gemini,
 respectively. Two of ten human-only preprints score at most 4.4 under all three
 judges, while the other eight match the collaborative cohort in mean and sample SD. All ten collaborative
 preprints carry formal or certified checks, versus one of ten human preprints
-and none of ten autonomous studies. Second, a three-arm matched-problem control
+and none of ten autonomous studies. Fourth, a three-arm matched-problem control
 across all six specialist arXiv classes (18 manuscripts, 54 three-family blind
 evaluations, $W=0.968$) holds the problem and model fixed across autonomous runs.
 Local Python execution raises resolution of pre-specified main-result checkpoints
 from 13/18 to 18/18 under model audit. Collaboration wins 6/6 head-to-head
 comparisons over AI+execution under both cross-family referees even with
-literature attribution excluded ($p=0.03125$). version-blinded
+literature attribution excluded ($p=0.03125$). Fifth, version-blinded
 longitudinal arXiv revisions tie large score gains directly to mathematical
-repairs, including a 4.2-point jump over 30 days. Fourth, two-tier controlled
+repairs, including a 4.2-point jump over 30 days. Sixth, two-tier controlled
 ablations ($N=20$ statement-level, $N=30$ three-stratum) show that the
 Python counterexample gate yields 0/10 false positives versus 3/10 for the
 prose union. The Lean~4 proof-step gate backs 20/20 defect rejections with
 kernel-checked witnesses versus 0/20 for prose, catches 10/10 buggy proofs
 versus 0/10 for the Python tier, and returns 0/10 false positives.
-Fifth, a stratified public audit of 25,375 completed Lean-repository pull
+Seventh, a stratified public audit of 25,375 completed Lean-repository pull
 requests (separating all 2,024 closed PRs into 1,247 formal versus 777
 infrastructure PRs, with 90.2\% of closed formal PRs substantive) and 20,674
 Lean modules (85.9\% of internal import edges directly declaration-referenced)
 documents real pre-admission filtering, gate rollout dynamics and theorem reuse.
-Sixth, across the live programme, 20 collaborative arXiv preprints (19 with
-external academic coauthors), 177 proof-checking living scholars and an
-instrumented 33-hour research trace (31 brief human directives guiding six
-kernel-verified Lean~4 units and 52 early refutations) show human digestion
-working in practice. Sections~\ref{sec:position}
-and~\ref{sec:methods} diagnose why unguided automation stalls and specify our
-architecture; Sections~\ref{sec:results} and~\ref{sec:discussion} present the
-empirical evaluation, design principles, future outlook and limitations, with
-programme counts and archived reproducibility records in
-Appendix~\ref{app:repro}.
+
+Sections~\ref{sec:position} and~\ref{sec:methods} diagnose why unguided
+automation stalls and specify our architecture.
+Section~\ref{sec:results} presents the programme outcomes and supporting
+analyses. Section~\ref{sec:discussion} gives the design principles,
+future outlook and limitations. Appendix~\ref{app:repro} gives programme
+counts and archived reproducibility records.
 
 \section{Why Unguided Automation Stalls}
 \label{sec:position}
@@ -955,22 +971,21 @@ transfer hub).
 \subsection{Collaborative Mathematical Outputs and the Shift to Human Digestion}
 \label{sec:scholars}
 \label{sec:production}
-Beyond the 30-paper benchmark, the live programme tests whether automated
-formalization strengthens a community of living scholars. By 2 December 2026,
-the workflow had yielded 20 public arXiv preprints, 19 coauthored with external
-academics (95.0\%, with current versions and scopes in Appendix~\ref{app:corpus}
-and Table~\ref{tab:corpus}). First submissions rose from one in July and four
-in September to seven in October and eight in November. Public dissemination and external coauthorship
-are tracked independently of subsequent journal peer review.
+By 3 December 2026, the scholar-engagement stage had yielded 20
+public arXiv preprints, 19 coauthored with external scholars who joined the
+work. The team published one after an external specialist checked and
+confirmed its result.
+First submissions rose from one in July and four in September to seven in
+October and eight in November. Appendix~\ref{app:corpus} and
+Table~\ref{tab:corpus} record versions and scopes independently of journal
+peer review.
 
-At the 26 November programme snapshot, scholarly outreach showed active
-technical participation. Of 1,049 living researchers contacted with readable proofs and
-linked Lean~4 sources, 485 replied (46.2\%) and 316 returned positive
-mathematical assessments; within that overlapping cohort, 177 scholars engaged
-directly in checking proofs or formalization details, and 120 contributed
-counterexamples or gap repairs. Across the programme, 223 collaborating
-scholars participate in 230 active threads, including 32 joint-paper
-collaborations, while 70 opt-out requests (6.7\%) were immediately honoured.
+Of 1,064 scholars contacted with readable proofs and linked Lean~4 sources,
+509 replied (47.8\%) and 355 returned positive mathematical assessments.
+In all, 223 scholars entered collaboration or research exchange
+across 230 threads, including 32 joint-paper collaborations. The programme
+honoured 70 opt-out requests (6.6\%). Participating scholars checked proofs
+and formalization details and contributed counterexamples or gap repairs.
 
 Qualitatively, participating faculty repeatedly report that exploratory
 derivations, exhaustive case splits and initial drafting that ordinarily
@@ -1138,9 +1153,12 @@ Human involvement remains foundational even as reasoning models advance. As
 Terence Tao emphasizes in distinguishing proof generation from proof digestion
 \citep{tao2026age}, a theorem enriches science only when living researchers
 understand why it holds, pass the chalkboard test of explaining its conceptual
-mechanism and see which frontier opens next. The live programme produced 20 collaborative preprints, engaged 177 scholars
-in proof checking and 120 in gap repair, closed 1,247 formal Lean PRs unmerged
-(out of 2,024), and refuted 52 claims early in a single 33-hour run. Delegating
+mechanism and see which frontier opens next. Of the live programme's 20 public
+arXiv preprints, 19 were coauthored with external scholars and one was published
+by the team after external confirmation. In the live programme, 355 scholars
+returned positive mathematical assessments and 223 entered collaboration or
+research exchange. The programme closed 1,247 formal Lean PRs unmerged
+(out of 2,024) and refuted 52 claims early in a single 33-hour run. Delegating
 formal search and routine checks frees scholars to focus on scientific vision,
 conceptual structure and taste. Table~\ref{tab:principles} distills eight
 transferable design principles.
@@ -1247,29 +1265,31 @@ open conjectures to embryonic conceptual intuitions) and expert proof judgment
 with an open model-agnostic harness, anti-inflation Lean~4 admission gates,
 executable review obligations and direct collaboration with living scholars,
 this methodology turns automated proof abundance into durable scientific
-knowledge. Across 30 external blinded manuscripts, a six-domain
-matched-problem control (54 evaluations plus model-scored checkpoints), two-tier
-statement and Lean~4 proof-step ablations ($N=20$ and $N=30$), a stratified
-25,375-PR and 20,674-module public audit, 20 collaborative arXiv preprints and
-177 proof-checking scholars, these results establish a rigorous, transferable
-paradigm for human-in-the-loop scientific discovery.
+knowledge. The live programme demonstrates the methodology through 20 public
+arXiv preprints (19 coauthored with external scholars and one published by the
+team after external confirmation) and 223 scholars in collaboration or research
+exchange. Supporting evidence comes from a blinded benchmark of 30 external
+manuscripts, a six-domain matched-problem control (54 evaluations plus
+model-scored checkpoints), two-tier statement and Lean~4 proof-step ablations
+($N=20$ and $N=30$), and a stratified 25,375-PR and 20,674-module public audit.
 
 \clearpage
 \appendix
 \section{Programme Scope and Reproducibility Records}
 \label{app:repro}
 Table~\ref{tab:ops} defines the programme-wide scale measures cited in
-Section~\ref{sec:production}. Formal-base and scholar-engagement measures use
-26 November 2026 and the public preprint inventory uses 2 December 2026. Public
-PR gate and reuse audits were queried 27--28 November, and case-study events
-occurred on 19--20 November. Each row measures a distinct research object.
+Section~\ref{sec:production}. The case-study events occurred on 19--20 November
+2026. Each row measures a distinct research object.
 Table~\ref{tab:repro} lists public reproducibility sources, pinned revisions
 and archived scripts; repository namespaces identify public code locations
 rather than author affiliations.
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Programme scope at 26 November 2026, public preprints at 2 December 2026 and PR/reuse audits at 27--28 November 2026.}
+\caption{The formal-base measures are from 26 November 2026, the PR and reuse
+audits from 27--28 November 2026, and the scholar-engagement snapshot from
+3 December 2026. The public preprint inventory was verified on 2 December
+2026 and confirmed unchanged on 3 December 2026.}
 \label{tab:ops}
 \begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}L{0.34\linewidth}Y@{}}
 \toprule
@@ -1280,8 +1300,11 @@ Verified dependency graph & 18,367 nodes; 27,691 directed edges & Verified mathe
 Resolved literature problems & 2,248 of 2,273 indexed problem records & Source-linked problems indexed as formally resolved; mathematical scope follows each source statement \\[4pt]
 Public admission-gate and reuse audit & 25,375 completed PRs (23,351 merged; 2,024 closed: 1,247 formal, 777 infra); 20,674 Lean modules (85.9\% decl-referenced edges) & Complete closed-PR formal taxonomy, Jul--Nov monthly gate evolution and pinned-tree declaration-level reuse audit (Table~\ref{tab:ablation}C) \\[4pt]
 Internal claim-review and formal-target pipeline & 212 drafts; 1,480 statements; 211 drafts linked to Lean~4 sources; 7 curated executable targets & Drafts, registered claims, source-linked drafts and selected formal propositions; linkage does not imply complete formalization \\[4pt]
-External scholarly engagement & 485/1,049 replies (46.2\%); 316 positive assessments; 177 proof-checking participants; 120 gap-repair participants & Unique scholars; participation categories overlap; 223 collaborators span 230 threads, including 32 joint-paper threads; 70 opt-outs honoured \\[4pt]
-Public collaborative preprints & 20 arXiv manuscripts; 19 with external coauthors (95.0\%) & Version-identified public outputs in Table~\ref{tab:corpus} \\[4pt]
+External scholarly engagement & 509 replies from 1,064 scholars contacted
+(47.8\%). 355 positive assessments. 70 opt-outs honoured (6.6\%). &
+Counts are of unique scholars. Collaboration or research exchange involved
+223 scholars across 230 threads, including 32 joint-paper collaborations. \\[4pt]
+Public arXiv preprints & 20 preprints (19 coauthored with external scholars and one published by the team after external confirmation) & Version-identified public outputs in Table~\ref{tab:corpus} \\[4pt]
 External and matched-problem benchmarks & 30 external manuscripts (90 evals) + 6 matched problems / 18 manuscripts (54 evals; $W=0.968$) & Three-cohort external comparison (Table~\ref{tab:benchmark}) and three-arm matched-problem control with model-scored pre-specified checkpoints (Table~\ref{tab:matched6}) \\
 \bottomrule
 \end{tabularx}
@@ -1372,12 +1395,14 @@ Statement-level $N=20$ bundle (\code{ablation_obligation_threshold.json}, 20 Pyt
 \endgroup
 
 \clearpage
-\section{Collaborative arXiv Preprint Inventory}
+\section{Public arXiv Preprint Inventory}
 \label{app:corpus}
 Table~\ref{tab:corpus} lists all 20 preprints in ascending arXiv-ID order,
-using the current public versions and primary author identities verified on
-2 December 2026 (the manifest preserves one reversed primary metadata record
-for Wenlin Zhang). Nineteen entries include external academic coauthors.
+using public versions and primary author identities from the inventory snapshot
+in Table~\ref{tab:ops} (the manifest preserves one reversed primary metadata record
+for Wenlin Zhang). External scholars coauthored 19 entries. The team
+published \arxiv{2611.01064v1} after an external specialist checked and
+confirmed its result.
 Reported scopes summarize the linked preprints' stated results. Benchmark,
 matched-control, ablation and longitudinal inputs retain their archived versions.
 \input{corpus-table.tex}
@@ -1428,7 +1453,7 @@ snapshot. Record the accepted digest and each unresolved dependency.
 
 \section*{Data and code availability}
 Public artifact sources and pinned revisions appear in
-Appendix~\ref{app:repro}, and exact collaborative arXiv versions in
+Appendix~\ref{app:repro}, and exact arXiv versions for all programme preprints in
 Appendix~\ref{app:corpus}. Under \code{data/benchmark/}, the repository
 archives all 90 external three-family benchmark JSON responses, the 18-manuscript
 matched-problem control bundle (54 blind evaluations plus pre-specified
@@ -1442,9 +1467,10 @@ selection, blinding, scoring, Lean-verification and permutation-test scripts
 are archived under \code{scripts/benchmark/}, and
 \code{scripts/render_benchmark.py} generates Table~\ref{tab:benchmark},
 Figure~\ref{fig:benchmark}, Table~\ref{tab:matched6} and
-Table~\ref{tab:ablation} directly from archived JSON records. Correspondence findings are reported strictly as aggregate
-scholar and thread counts, and starter workflow templates appear in
-Appendix~\ref{app:templates}.
+Table~\ref{tab:ablation} directly from archived JSON records. We report
+programme correspondence through aggregate engagement counts and the
+publication outcomes in Section~\ref{sec:scholars}. Starter workflow
+templates appear in Appendix~\ref{app:templates}.
 
 \section*{Statement on the use of AI}
 In preparing this manuscript, the authors used AI tools (ChatGPT Pro, Codex, Claude and Gemini) for literature search, computation, checking and formal verification in Lean. All reported statistics and computations can be reproduced from the archived scripts and data. The authors take full responsibility for the content.
