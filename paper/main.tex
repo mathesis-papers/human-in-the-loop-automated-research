@@ -79,24 +79,24 @@ neural theorem provers shift theoretical research from proof scarcity toward
 automated abundance, full autonomy without human guidance or formal grounding
 meets a sharp failure mode: unguided agents generate locally plausible
 ``scientific slop'' whose global logic collapses, while unchecked provers emit
-opaque formal code that outpaces human comprehension. We introduce
-human-in-the-loop recursive self-improvement, a verification-centered
-methodology for automated scientific discovery. Human researchers provide
-scientific direction, redirect false premises and evaluate the readable proof.
-An open, model-agnostic harness keeps authoritative state outside any single
-model and coordinates derivation, counterexample search, cross-family
-adversarial critique and four anti-inflation Lean~4 admission gates. Every
-admitted result joins a frozen formal base that later cycles build on, so the
-research system improves recursively under human direction. Internal review
-translates disputed claims into executable verification targets, while
-collaboration with domain scholars reconnects machine-checked arguments to
-human understanding. As of 3 December 2026, researchers using this methodology
-have published 20 arXiv preprints spanning mathematics, quantum information,
-mathematical physics and theoretical computer science, including resolutions
-of open problems. External scholars coauthored 19, and the team published one
-after external confirmation. Of 1,066 scholars contacted, 509 replied, 380
-returned positive assessments and 223 entered collaboration or research
-exchange. A blinded benchmark, a matched-problem control and gate ablations
+opaque formal code that outpaces human comprehension. Here we introduce a
+verification-centered methodology for human-in-the-loop recursive
+self-improvement in scientific discovery. An open, model-agnostic harness
+keeps authoritative state outside any single model and automates derivation,
+counterexample search, cross-family adversarial critique with executable
+review targets, and four anti-inflation Lean~4 admission gates. Human
+researchers set the direction, redirect false premises and judge the readable
+proof. The loop extends to living domain scholars: each machine-checked result
+reaches them as a readable proof with linked Lean~4 sources, and their checks,
+counterexamples and questions return to the shared state. Every admitted
+result joins a frozen formal base that the next cycle builds on, so the
+research system improves recursively under human direction. As of 3 December
+2026, we have been collaborating with 223 scholars in more than 35 countries,
+and this work has led to 20 arXiv preprints in mathematics, quantum
+information, mathematical physics and theoretical computer science, 19 of them
+coauthored with external scholars, including resolutions of open problems. Of
+1,066 scholars we contacted, 509 replied and 380 returned positive
+assessments. A blinded benchmark, a matched-problem control and gate ablations
 support the design.
 \end{abstract}
 \vspace{0.5em}
@@ -145,21 +145,9 @@ theorem provers certify logical validity for a given syntax without curating
 significance or curbing synthetic library inflation, and session-bound coding
 agents lose verified state whenever models or tasks change.
 
-This paper contributes a research methodology and documents the results
-researchers have obtained with it.
-
-The methodology realizes recursive self-improvement, a long-standing idea in
-artificial intelligence \citep{good1966,dgm}, at the level of the whole
-research system and with human researchers in every cycle. The verified
-outputs of one cycle (frozen Lean~4 theorems, executable review targets,
-scholars' counterexamples and gap repairs, and refined admission gates) become
-the starting base and the working tools of the next. The improvement resides
-in externally stored, machine-checked state that every model family and every
-human collaborator draws on, and human researchers set the direction and judge
-the proofs at each turn of the loop.
-
-First, we introduce a verification-centered,
-human-in-the-loop methodology for automated scientific discovery and evaluate
+To overcome these challenges, we introduce a verification-centered methodology
+for human-in-the-loop recursive self-improvement in scientific discovery and
+evaluate
 it on its strictest deductive proving ground across mathematics, quantum
 information, mathematical physics and theoretical computer science. Our
 framework rests on a clear division of labor: human researchers provide the
@@ -167,7 +155,24 @@ scientific vision (from precise open conjectures to embryonic conceptual
 intuitions), redirect false premises, evaluate the readable proof and retain
 authorship and publication authority, while an open, model-agnostic
 orchestration harness executes large-scale derivation, refutation and formal
-verification. Four tightly coupled mechanisms anchor the workflow:
+verification.
+
+Recursive self-improvement describes a system whose outputs raise its own
+future capability \citep{good1966}. Recent systems close this loop around an
+agent's own code or search policy \citep{dgm,aide2,dreamrsi}. A 2026 survey
+orders such loops by what is improved and by how far the loop is closed, ranks
+formal verifiers as the strongest grounding signal and identifies research
+direction-setting as the step that keeps humans in the loop
+\citep{rsisurvey}. Our methodology applies the recursion to the research
+process itself. The verified outputs of one cycle (frozen Lean~4 theorems,
+executable review targets, scholars' counterexamples and gap repairs, and
+refined admission gates) become the starting base and the working tools of the
+next. The Lean~4 kernel grounds every admission, and human researchers and
+collaborating scholars set the direction and judge the proofs in every cycle.
+The improvement is held in externally stored, machine-checked state that every
+model family and every human collaborator draws on.
+
+Four tightly coupled mechanisms anchor the workflow:
 \begin{itemize}
 \item \textbf{External shared state and model-agnostic orchestration.}
 Authoritative objectives, versioned snapshots, claim statuses and gate outcomes
@@ -192,17 +197,17 @@ direction.
 \end{itemize}
 
 \pagebreak[3]
-Second, researchers working under the methodology have published 20 arXiv preprints and engaged
-scholars in checking proofs and pursuing new research directions. External
-scholars coauthored 19 preprints, and the team published one after external
-confirmation. Flagship results include the exact zero-forcing numbers of
+The live programme shows this loop at work. As of 3 December 2026,
+we have been collaborating with 223 scholars in more than 35 countries across
+230 threads, including 32 joint-paper collaborations. This work has led to 20
+arXiv preprints: external scholars coauthored 19, and we published one after
+an external specialist confirmed its result. Flagship results include the exact zero-forcing numbers of
 generalized Petersen graphs, subadditivity across the Nichols--Wootters
 entropy family, and two open-conjecture settlements in the formal ledger
 (case~(ii) of the weighted B\"ottcher--Wenzel conjecture and width-three quantum
-max-flow/min-cut for the bridge tensor network). Of 1,066 scholars contacted
-with readable proofs and linked Lean~4 sources, 509 replied (47.7\%), 380
-returned positive assessments and 223 entered collaboration or research exchange
-across 230 threads, including 32 joint-paper collaborations. Participating
+max-flow/min-cut for the bridge tensor network). Of 1,066 scholars we contacted
+with readable proofs and linked Lean~4 sources, 509 replied (47.7\%) and 380
+returned positive assessments. Participating
 faculty report that exploratory work that ordinarily takes months compresses
 into days or a single week. An instrumented 33-hour research trace recorded
 31 brief human messages guiding six kernel-verified Lean~4 units and 52 early
@@ -469,13 +474,15 @@ living exposition, claim-centered internal review (Section~\ref{sec:feedback})
 and direct engagement with living domain scholars under the control boundaries
 of Sections~\ref{sec:control} and~\ref{sec:harness}.
 
-Together these loops make the research system recursively self-improving with
-human researchers in the loop. Verified units admitted in one cycle are
-imported by later derivations through the library-first reuse gate, settled
-review disputes return as executable targets and library theorems, and
-scholars' corrections re-enter as new verified units. Human researchers choose
-the direction and accept the proof in every cycle, and
-Section~\ref{sec:ablation} measures the resulting reuse at declaration level.
+Together these loops close a recursion with human researchers inside it. In
+the notation of Box~\ref{box:model}, every accepted artifact enlarges the
+shared state, and $S_{t+1}$ is the base from which the next derivations,
+reviews and scholarly exchanges start. Verified units are imported by later
+derivations through the library-first reuse gate, settled review disputes
+return as executable targets and library theorems, and scholars' corrections
+re-enter as new verified units. Human researchers choose the direction and
+accept the proof in every cycle, and Section~\ref{sec:ablation} measures the
+resulting reuse at declaration level.
 
 This coupling enforces a bidirectional discipline between formal code and
 human prose. A manuscript claim may invoke a frozen Lean~4 theorem only after
@@ -661,9 +668,10 @@ and formal reuse (Section~\ref{sec:ablation}).
 \subsection{Public Preprints and Scholar Engagement}
 \label{sec:scholars}
 \label{sec:production}
-By 3 December 2026, researchers working under the methodology had published 20 arXiv preprints.
-External scholars who joined the work coauthored 19, and the team published
-one after an external specialist checked and confirmed its result.
+As of 3 December 2026, we have been collaborating with 223 scholars at
+institutions in 38 countries and regions, and this work has led to 20 public
+arXiv preprints. External scholars who joined the work coauthored 19, and we
+published one after an external specialist checked and confirmed its result.
 Flagship results include the exact zero-forcing numbers of generalized
 Petersen graphs (see \hyperref[par:graphs]{Graph theory and combinatorics}),
 subadditivity across the Nichols--Wootters entropy family (see
@@ -841,7 +849,7 @@ The blinded benchmark evaluates 30 real public manuscripts equally divided
 among three cohorts ($n=10$ per cohort): autonomous AI-only studies from ten
 distinct laboratories in \code{alphaXiv/AgentAlphaXiv}, contemporaneous
 human-only arXiv preprints across six specialist subject classes, and
-preprints written by researchers under the programme workflow (human-in-the-loop, H+AI)
+human-in-the-loop preprints from our programme (H+AI)
 matched to those six classes. External scholars coauthored nine of the ten
 H+AI preprints. OpenAI Codex (\code{gpt-6.1-sol} at \code{xhigh}), Anthropic Claude
 (\code{claude-opus-5-5}) and Google Gemini independently assigned six axis
@@ -1305,7 +1313,8 @@ Internal claim-review and formal-target pipeline & 212 drafts; 1,480 statements;
 External scholarly engagement & 509 replies from 1,066 scholars contacted
 (47.7\%). 380 positive assessments. 70 opt-outs honoured (6.6\%). &
 Counts are of unique scholars. Collaboration or research exchange involved
-223 scholars across 230 threads, including 32 joint-paper collaborations.
+223 scholars across 230 threads, including 32 joint-paper collaborations;
+their institutional e-mail domains identify 38 countries and regions.
 Of the 380 scholars who gave positive assessments, 152 confirmed in writing
 that the result was correct.
 Suggestions or research directions came from 136 scholars. \\[4pt]
