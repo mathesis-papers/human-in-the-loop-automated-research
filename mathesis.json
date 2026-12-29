@@ -2,13 +2,13 @@
   "schema": "mathesis.pre-reviewed-delivery.v1",
   "producer": "mathesis-papers",
   "work_id": "human-in-the-loop-automated-research",
-  "version": 2,
-  "previous_version": 1,
+  "version": 3,
+  "previous_version": 2,
   "authorize_publication": true,
   "paper": {
     "kind": "methodology",
     "title": "Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery",
-    "abstract": "Scientific discovery rests on recognizing the boundaries of existing knowledge, deciding which questions matter, and establishing truths that a scholarly community can inspect and build upon. As foundation models and neural theorem provers shift theoretical research from proof scarcity toward automated abundance, full autonomy without human guidance or formal grounding meets a sharp failure mode: unguided agents generate locally plausible \"scientific slop\" whose global logic collapses, while unchecked provers emit opaque formal code that outpaces human comprehension. Here we introduce a verification-centered methodology for human-in-the-loop recursive self-improvement in scientific discovery. An open, model-agnostic harness keeps authoritative state outside any single model and automates derivation, counterexample search, cross-family adversarial critique with executable review targets, and four anti-inflation Lean 4 admission gates. Human researchers set the direction, redirect false premises and judge the readable proof. The loop extends to living domain scholars: each machine-checked result reaches them as a readable proof with linked Lean 4 sources, and their checks, counterexamples and questions return to the shared state. Every admitted result joins a frozen formal base that the next cycle builds on, so the research system improves recursively under human direction. As of 3 December 2026, we have been collaborating with 223 scholars in more than 35 countries, and this work has led to 20 arXiv preprints in mathematics, quantum information, mathematical physics and theoretical computer science, 19 of them coauthored with external scholars, including resolutions of open problems. Of 1,066 scholars we contacted, 509 replied and 380 returned positive assessments. A blinded benchmark, a matched-problem control and gate ablations support the design.",
+    "abstract": "How can researchers build on one another's work with AI while a problem is still open? We describe a research process in which people choose the questions and judge the arguments, AI agents search for proofs and counterexamples, and Lean 4 checks formal submissions. A shared record preserves partial results and the questions they leave open. Each accepted proof becomes available for the next investigation. We evaluate this approach to human-in-the-loop recursive self-improvement through a blinded manuscript benchmark, a six-domain comparison, verification ablations and an audit of 25,375 completed pull requests. The programme brought together 223 scholars at institutions in 38 countries and regions for collaboration or research exchange. On 29 December 2026, the public Lean4Human catalogue held 5,176 verified results in mathematics and physics. We trace two paths through that record. Three accounts contributed successive bounds and the exact answer to a question about quantum noise. In two quantum games, an idea from the first problem led to a counterexample for the second, whose proof supplied lemmas for the first. Both cases show what researchers can learn from the steps leading up to an accepted proof.",
     "authors": [
       {
         "name": "Chloe Chew",
@@ -79,15 +79,15 @@
     "msc": [],
     "repository_url": "https://github.com/mathesis-papers/human-in-the-loop-automated-research",
     "issues_url": "https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues",
-    "version_label": "v1.2",
-    "changelog": "This edition opens with the research programme and adds a [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=2#page=30). Coauthors listed 18 affiliations on joint preprints. We exchanged correspondence with researchers at 330 more institutions and wrote to researchers at another 352. The directory reflects contact through 29 December 2026. The 28-page study dated 3 December remains unchanged. It includes the 20-preprint inventory, the six-domain comparison, the Lean proof audit and the analysis of 25,375 pull requests."
+    "version_label": "v1.3",
+    "changelog": "How does one researcher pick up where another left off? [Section 4.1.1](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=11) follows three contributors from a partial bound on quantum noise to an exact answer. It then traces a construction from one quantum game to a second and follows the proof code back to the first. The Lean4Human snapshot records 5,176 verified results on 29 December 2026. The [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=30) groups affiliations by coauthorship, two-way correspondence and outgoing contact."
   },
   "review": {
     "verdict": "INTERNAL_EDITORIAL",
     "record": {
       "route": "internal_editorial_methodology",
       "repository": "https://github.com/mathesis-papers/human-in-the-loop-automated-research",
-      "version_label": "v1.2"
+      "version_label": "v1.3"
     }
   }
 }
