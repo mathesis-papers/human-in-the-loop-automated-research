@@ -162,7 +162,7 @@ def main():
     env["TZ"] = "UTC"
     env["FORCE_SOURCE_DATE"] = "1"
     env.setdefault("SOURCE_DATE_EPOCH", str(int(
-        datetime(2026, 12, 3, tzinfo=timezone.utc).timestamp())))
+        datetime(2026, 12, 29, tzinfo=timezone.utc).timestamp())))
     env["BIBINPUTS"] = str(ROOT / "paper") + os.pathsep + env.get("BIBINPUTS", "")
     latex = [executable("xelatex"), "-interaction=nonstopmode", "-halt-on-error",
              "-file-line-error", "-output-driver=xdvipdfmx -z 0",
@@ -204,9 +204,12 @@ def main():
     if "—" in extracted:
         raise SystemExit("Remove em-dashes from rendered PDF text.")
     pages = extracted.split("\f")
-    if ("Keywords:" not in pages[0] or re.search(r"\b1\s+Introduction\b", pages[0])
-            or not re.search(r"\b1\s+Introduction\b", pages[1])):
-        raise SystemExit("Keep title, abstract and keywords on page 1; begin Introduction on page 2.")
+    if ("RESEARCH PROGRAMME" not in pages[0] or "Chloe Chew" in pages[0]
+            or "Keywords:" not in pages[1] or "Chloe Chew" not in pages[1]
+            or re.search(r"\b1\s+Introduction\b", pages[1])
+            or not re.search(r"\b1\s+Introduction\b", pages[2])
+            or not any("Institution directory" in page for page in pages[3:])):
+        raise SystemExit("Expected programme cover, title with byline and keywords, Introduction, then directory.")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(pdf, OUTPUT)
     count = re.search(r"(?m)^Pages:\s+(\d+)", info).group(1)

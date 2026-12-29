@@ -1,0 +1,109 @@
+% Programme cover and institution directory. The paper keeps its original pagination.
+\usepackage{multicol}
+\newfontfamily\programmeSans{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\definecolor{programmeInk}{HTML}{142439}
+\definecolor{programmeBlue}{HTML}{174D9A}
+\definecolor{programmeLight}{HTML}{AAC4D9}
+\newcommand{\programmeKicker}[1]{{\programmeSans\bfseries\fontsize{9}{11}\selectfont
+  \addfontfeatures{LetterSpace=6}\color{programmeBlue}#1}}
+\newcommand{\programmeRule}{\par\nointerlineskip
+  {\color{programmeLight}\hrule height 0.5pt}\nointerlineskip}
+\newcommand{\programmeMotif}{%
+  \tikz[overlay,x=1pt,y=1pt,shift={(400,-90)}]{
+    \foreach \angle in {0,6,...,174}{
+      \draw[programmeBlue!64,line width=0.38pt,rotate=\angle]
+        (0,0) ellipse [x radius=72,y radius=32];
+    }
+    \foreach \angle in {0,20,...,340}{
+      \fill[programmeBlue] (\angle:72) circle[radius=1.35];
+    }
+  }%
+}
+\newcommand{\programmeCover}{%
+  \pagenumbering{roman}
+  \thispagestyle{empty}
+  \pdfbookmark[0]{Research programme}{programme}
+  \begingroup
+  \color{programmeInk}\parindent=0pt\parskip=0pt\raggedright
+  \programmeMotif\programmeKicker{RESEARCH PROGRAMME}\hfill
+  {\programmeSans\small 29 December 2026}\par
+  \vspace{20pt}
+  {\fontsize{34}{35}\selectfont\bfseries Human-in-the-Loop\\Automated Research\par}
+  \vspace{10pt}
+  {\fontsize{18}{20}\selectfont\itshape\color{programmeBlue}%
+  Verification-Centered Scientific Discovery\par}
+  \vspace{17pt}
+  \begin{minipage}[t]{0.655\linewidth}
+    \raggedright\fontsize{12.5}{16}\selectfont
+    We work with AI to solve open problems and share
+    proofs that other researchers can check, challenge and build on.
+  \end{minipage}\par
+  \vspace{26pt}
+  \programmeRule
+  \vspace{17pt}
+  {\fontsize{19}{22}\selectfont\bfseries Our research community\par}
+  \vspace{5pt}
+  {\fontsize{11}{14}\selectfont
+    We have coauthored papers or corresponded with researchers at \correspondingCount{} institutions, including these \selectedCount.\par}
+  \vspace{15pt}
+  \coverInstitutions
+  \vfill
+  \programmeRule
+  \vspace{11pt}
+  {\programmeSans\bfseries\small
+    \hyperlink{research-paper.0}{Read the paper}\hfill
+    \hyperlink{directory.0}{All \institutionCount{} institutions\enspace$\rightarrow$}\par}
+  \endgroup
+  \clearpage
+}
+\newcommand{\coverColumn}[1]{%
+  \begin{minipage}[t]{.483\linewidth}
+    \raggedright\fontsize{11.5}{13.5}\selectfont
+    \setlength{\parskip}{4pt}\hyphenpenalty=10000
+    #1%
+  \end{minipage}%
+}
+\newcommand{\institution}[1]{{\interlinepenalty=10000 #1\par}}
+\newcounter{institutionsection}
+\newcommand{\institutionGroup}[4]{%
+  \par\addvspace{14pt}
+  \stepcounter{institutionsection}
+  \markboth{#1}{#1}\pdfbookmark[1]{#1}{directory-\theinstitutionsection}
+  \programmeKicker{\MakeUppercase{#1}}\hspace{7pt}{\programmeSans\small #2 institutions}\par
+  \vspace{3pt}{\fontsize{10.5}{13}\selectfont #3\par}
+  \setlength{\multicolsep}{9pt}
+  \setlength{\columnsep}{15pt}
+  \begin{multicols}{3}
+    \raggedright\fontsize{9.5}{11.5}\selectfont
+    \setlength{\parskip}{2.6pt}\hyphenpenalty=10000
+    #4%
+  \end{multicols}
+}
+\newcommand{\institutionDirectory}{%
+  \clearpage
+  \pdfbookmark[0]{Institution directory}{directory}
+  \thispagestyle{plain}\pagestyle{institutionDirectory}
+  \begingroup
+  \parindent=0pt\parskip=0pt\raggedright\color{programmeInk}
+  \programmeKicker{RESEARCH PROGRAMME}\hfill
+  {\programmeSans\small 29 December 2026}\par
+  \vspace{14pt}
+  {\fontsize{26}{28}\selectfont\bfseries Institution directory\par}
+  \vspace{9pt}
+  \programmeRule
+  \vspace{8pt}
+  {\fontsize{10.5}{13}\selectfont We identified affiliations from public preprints, researcher profiles and institutional email addresses. Each institution appears once, under its closest connection to the programme.\par}
+  \input{institutions.tex}
+  \clearpage
+  \endgroup
+}
+\input{institutions-cover.tex}
+\makeatletter
+\newcommand{\ps@institutionDirectory}{%
+  \def\@oddhead{{\programmeSans\small\color{programmeBlue}%
+    Institution directory\hfill\rightmark}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother

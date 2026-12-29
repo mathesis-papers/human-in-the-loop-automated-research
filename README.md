@@ -2,19 +2,34 @@
 
 **Methodology manuscript** — open for community feedback, verification checks, and iterative revision.
 
-- **Published on Mathesis (`v1.0`)**: [Read on Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1)
+- [Read the programme edition on Mathesis (v1.2)](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2)
 - **Zenodo Archive DOI (`v1.0`)**: [`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946) (All-versions Concept DOI: [`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945))
-- **Latest PDF**: [`paper.pdf`](paper.pdf) (28 pages A4; also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
+- **Latest PDF**: [`paper.pdf`](paper.pdf) (35 A4 pages, also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
 - **LaTeX Source**: [`paper/main.tex`](paper/main.tex) and [`paper/references.bib`](paper/references.bib) (83 external references)
 - **License**: Creative Commons Attribution 4.0 International ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt))
 - **Suggest a Revision or Check**: [Open a GitHub Issue](https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues/new/choose)
 
-## Authors
+## Research programme
+
+We work with AI to solve open problems and share proofs that other researchers can check, challenge and build on.
+
+The [programme cover](paper.pdf#page=1) and the [institution directory](paper.pdf#page=30) reflect our records through 29 December 2026. The directory groups 700 institutions by the strongest documented connection with individual researchers.
+
+- 18 affiliations appear on joint preprints. The names link to the papers.
+- At 330 further institutions, researchers exchanged ideas or correspondence with us.
+- At another 352 institutions, we have a record of outgoing email only.
+
+We used published affiliations, academic profiles and institutional email domains. We combined variants of the same name and omitted ambiguous matches. The directory records contact with people and does not imply endorsement by their institutions.
+
+<details>
+<summary>Authors and affiliations</summary>
 
 Chloe Chew<sup>1</sup>, Abigail Deng<sup>1</sup>, Zongzhe Huang<sup>1</sup>, Louis Li<sup>1</sup>, Rona Liang<sup>1</sup>, Kai Huei Lim<sup>1</sup>, Kai Wei Lim<sup>1</sup>, Yitian Liu<sup>1</sup>, Haobo Ma<sup>1</sup>, Wen Niu<sup>1</sup>, Jianwei Su<sup>1</sup>, Calvin Tan<sup>1</sup>, Haylee Wang<sup>1</sup>, Jason Wang<sup>1</sup>, Shining Wang<sup>1</sup>, Wenlin Zhang<sup>1,2</sup>
 
 <sup>1</sup>ChronoAI Pte Ltd, Singapore &nbsp;&nbsp; <sup>2</sup>National University of Singapore, Singapore  
 *Authors are listed in alphabetical order by surname.*
+
+</details>
 
 ## Overview
 
@@ -38,7 +53,7 @@ The benchmark, matched-problem control, ablations, and audit support the methodo
 ## Reproducing the Manuscript and Checks
 
 ```bash
-# Rebuild all tables, figures, and the audited 28-page PDF (requires XeLaTeX + BibTeX + Python 3)
+# Rebuild all tables, figures, and the audited 35-page PDF (requires XeLaTeX + BibTeX + Python 3)
 TZ=UTC FORCE_SOURCE_DATE=1 python3 scripts/build_paper.py
 
 # Re-run any individual executable counterexample witness from the statement ablation
@@ -54,23 +69,24 @@ This repository is the living collaborative source for the manuscript. Readers, 
 
 ## Citation
 
-If you cite `v1.0` of this methodology manuscript or its archived benchmark artifacts, please use [`CITATION.cff`](CITATION.cff) or the BibTeX entry below:
+Use the [citation metadata](CITATION.cff) or the following BibTeX entry for the programme edition.
 
 ```bibtex
 @misc{chew2026hitl,
   title        = {Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery},
   author       = {Chew, Chloe and Deng, Abigail and Huang, Zongzhe and Li, Louis and Liang, Rona and Lim, Kai Huei and Lim, Kai Wei and Liu, Yitian and Ma, Haobo and Niu, Wen and Su, Jianwei and Tan, Calvin and Wang, Haylee and Wang, Jason and Wang, Shining and Zhang, Wenlin},
   year         = {2026},
-  month        = nov,
-  version      = {v1.0},
-  publisher    = {Zenodo / Mathesis},
-  doi          = {10.5281/zenodo.24626946},
-  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1}
+  month        = dec,
+  version      = {v1.2},
+  publisher    = {Mathesis},
+  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2}
 }
 ```
 
 ---
 
 ### 中文简介
+
+[Mathesis 的 v1.2 研究计划版](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2) 在封面列出 46 所机构。完整目录按共同署名、科研通信和单向联络分列 700 所机构，统计截至 2026 年 12 月 29 日。研究正文保留 12 月 3 日的数据。
 
 本仓库为方法学论文《人在回路的自动化科研：以验证为中心的科学发现》的公开源码、实验数据与可复现脚本仓库。`v1.0` 正式版本现已发布于 [Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1) 并归档至 Zenodo（版本 DOI：[`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946)，全版本 Concept DOI：[`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945)）。欢迎各界学者和合作者直接通过 [GitHub Issues](https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues) 提出修改意见、数学/统计复核意见或补充实验建议；每次阶段性修订将以不可变版本标签（`v1.0`、`v1.1` 等）冻结发布并同步展示至 Mathesis 平台。

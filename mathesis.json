@@ -79,15 +79,15 @@
     "msc": [],
     "repository_url": "https://github.com/mathesis-papers/human-in-the-loop-automated-research",
     "issues_url": "https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues",
-    "version_label": "v1.1",
-    "changelog": "Revised methodology manuscript (28 A4 pages). Leads with the 20 public preprints, scholar engagement and the 33-hour trace, followed by the blinded benchmark, six-domain matched-problem control, longitudinal arXiv revision comparisons, two-tier gate ablations and the stratified audit of 25,375 completed pull requests."
+    "version_label": "v1.2",
+    "changelog": "This edition opens with the research programme and adds a [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=2#page=30). Coauthors listed 18 affiliations on joint preprints. We exchanged correspondence with researchers at 330 more institutions and wrote to researchers at another 352. The directory reflects contact through 29 December 2026. The 28-page study dated 3 December remains unchanged. It includes the 20-preprint inventory, the six-domain comparison, the Lean proof audit and the analysis of 25,375 pull requests."
   },
   "review": {
     "verdict": "INTERNAL_EDITORIAL",
     "record": {
       "route": "internal_editorial_methodology",
       "repository": "https://github.com/mathesis-papers/human-in-the-loop-automated-research",
-      "version_label": "v1.1"
+      "version_label": "v1.2"
     }
   }
 }
