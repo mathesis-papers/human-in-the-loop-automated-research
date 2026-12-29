@@ -2,7 +2,7 @@
 
 **Methodology manuscript** — open for community feedback, verification checks, and iterative revision.
 
-- [Read the programme edition on Mathesis (v1.2)](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2)
+- [Read the open research edition on Mathesis (v1.3)](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3)
 - **Zenodo Archive DOI (`v1.0`)**: [`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946) (All-versions Concept DOI: [`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945))
 - **Latest PDF**: [`paper.pdf`](paper.pdf) (35 A4 pages, also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
 - **LaTeX Source**: [`paper/main.tex`](paper/main.tex) and [`paper/references.bib`](paper/references.bib) (83 external references)
@@ -11,15 +11,15 @@
 
 ## Research programme
 
-We work with AI to solve open problems and share proofs that other researchers can check, challenge and build on.
+What did the final proof leave out? In one public [Lean4Human discussion](https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/issues/2), two contributors narrowed a question about quantum noise to two integers. A third proved which answer was right. [Section 4.1.1](paper.pdf#page=11) follows this exchange and traces how an idea and a piece of proof code moved between two quantum games. The [29 December snapshot](data/overview-2026-12-29.json) records 3,677 proofs and 1,499 disproofs across the catalogue.
 
-The [programme cover](paper.pdf#page=1) and the [institution directory](paper.pdf#page=30) reflect our records through 29 December 2026. The directory groups 700 institutions by the strongest documented connection with individual researchers.
+The [programme cover](paper.pdf#page=1) lists 48 selected affiliations. The [directory](paper.pdf#page=30) groups 700 institutions by the strongest documented connection with individual researchers through 29 December 2026.
 
 - 18 affiliations appear on joint preprints. The names link to the papers.
-- At 330 further institutions, researchers exchanged ideas or correspondence with us.
-- At another 352 institutions, we have a record of outgoing email only.
+- At 331 further institutions, researchers exchanged ideas or correspondence with us.
+- At another 351 institutions, we have a record of outgoing email only.
 
-We used published affiliations, academic profiles and institutional email domains. We combined variants of the same name and omitted ambiguous matches. The directory records contact with people and does not imply endorsement by their institutions.
+We used published affiliations, academic profiles and institutional email domains. We combined variants of the same name and omitted ambiguous matches. The directory records contact with individuals. Inclusion implies no institutional endorsement. The [cover source](paper/institutions-cover.tex) identifies each mark and its original source. Names and marks remain the property of their respective owners.
 
 <details>
 <summary>Authors and affiliations</summary>
@@ -33,7 +33,7 @@ Chloe Chew<sup>1</sup>, Abigail Deng<sup>1</sup>, Zongzhe Huang<sup>1</sup>, Lou
 
 ## Overview
 
-Scientific discovery rests on recognizing the boundaries of existing knowledge, deciding which questions matter, and establishing truths that a scholarly community can inspect and build upon. As foundation models and neural theorem provers shift theoretical research from proof scarcity toward automated abundance, full autonomy without human guidance or formal grounding meets a sharp failure mode: unguided agents generate locally plausible "scientific slop" whose global logic collapses, while unchecked provers emit opaque formal code that outpaces human comprehension. Here we introduce a verification-centered methodology for human-in-the-loop recursive self-improvement in scientific discovery. An open, model-agnostic harness keeps authoritative state outside any single model and automates derivation, counterexample search, cross-family adversarial critique with executable review targets, and four anti-inflation Lean 4 admission gates. Human researchers set the direction, redirect false premises and judge the readable proof. The loop extends to living domain scholars: each machine-checked result reaches them as a readable proof with linked Lean 4 sources, and their checks, counterexamples and questions return to the shared state. Every admitted result joins a frozen formal base that the next cycle builds on, so the research system improves recursively under human direction. As of 3 December 2026, we have been collaborating with 223 scholars in more than 35 countries, and this work has led to 20 arXiv preprints in mathematics, quantum information, mathematical physics and theoretical computer science, 19 of them coauthored with external scholars, including resolutions of open problems. Of 1,066 scholars we contacted, 509 replied and 380 returned positive assessments. A blinded benchmark, a matched-problem control and gate ablations support the design.
+How can researchers build on one another's work with AI while a problem is still open? We describe a research process in which people choose the questions and judge the arguments, AI agents search for proofs and counterexamples, and Lean 4 checks formal submissions. A shared record preserves partial results and the questions they leave open. Each accepted proof becomes available for the next investigation. We evaluate this approach to human-in-the-loop recursive self-improvement through a blinded manuscript benchmark, a six-domain comparison, verification ablations and an audit of 25,375 completed pull requests. The programme brought together 223 scholars at institutions in 38 countries and regions for collaboration or research exchange. On 29 December 2026, the public Lean4Human catalogue held 5,176 verified results in mathematics and physics. We trace two paths through that record. Three accounts contributed successive bounds and the exact answer to a question about quantum noise. In two quantum games, an idea from the first problem led to a counterexample for the second, whose proof supplied lemmas for the first. Both cases show what researchers can learn from the steps leading up to an accepted proof.
 
 1. As of 3 December 2026, we have been collaborating in the **live programme** with 223 scholars at institutions in 38 countries and regions, and this work has led to 20 arXiv preprints. External scholars coauthored 19, and the team published one after external confirmation. Of 1,066 scholars contacted with readable proofs and linked Lean 4 sources, 509 replied (47.7%). In total, 380 scholars returned positive assessments of the work, 152 of them confirming in writing that the result sent to them is correct, and suggestions or research directions came from 136 scholars. In all, 223 scholars entered collaboration or research exchange across 230 threads, including 32 joint-paper collaborations. The programme honoured 70 opt-out requests (6.6%). The **33-hour instrumented trace** recorded 31 brief human messages guiding six kernel-verified Lean 4 units and 52 early refutations.
 
@@ -77,9 +77,9 @@ Use the [citation metadata](CITATION.cff) or the following BibTeX entry for the 
   author       = {Chew, Chloe and Deng, Abigail and Huang, Zongzhe and Li, Louis and Liang, Rona and Lim, Kai Huei and Lim, Kai Wei and Liu, Yitian and Ma, Haobo and Niu, Wen and Su, Jianwei and Tan, Calvin and Wang, Haylee and Wang, Jason and Wang, Shining and Zhang, Wenlin},
   year         = {2026},
   month        = dec,
-  version      = {v1.2},
+  version      = {v1.3},
   publisher    = {Mathesis},
-  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2}
+  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3}
 }
 ```
 
@@ -87,6 +87,6 @@ Use the [citation metadata](CITATION.cff) or the following BibTeX entry for the 
 
 ### 中文简介
 
-[Mathesis 的 v1.2 研究计划版](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=2) 在封面列出 46 所机构。完整目录按共同署名、科研通信和单向联络分列 700 所机构，统计截至 2026 年 12 月 29 日。研究正文保留 12 月 3 日的数据。
+[Mathesis 的 v1.3 开放科研版](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3) 在第 4.1.1 节追踪三位贡献者如何逐步解答一道量子噪声问题，以及两道量子博弈问题如何互相借鉴。原研究数据保持不变。12 月 29 日的独立快照收录 5,176 项核验结果。封面列出 48 家机构，完整目录将 700 家机构按研究者的合著、双向通信和单向联络记录分列。
 
 本仓库为方法学论文《人在回路的自动化科研：以验证为中心的科学发现》的公开源码、实验数据与可复现脚本仓库。`v1.0` 正式版本现已发布于 [Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1) 并归档至 Zenodo（版本 DOI：[`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946)，全版本 Concept DOI：[`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945)）。欢迎各界学者和合作者直接通过 [GitHub Issues](https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues) 提出修改意见、数学/统计复核意见或补充实验建议；每次阶段性修订将以不可变版本标签（`v1.0`、`v1.1` 等）冻结发布并同步展示至 Mathesis 平台。

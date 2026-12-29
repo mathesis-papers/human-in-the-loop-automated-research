@@ -2,6 +2,14 @@
 
 All notable immutable versions of *Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery* are documented here.
 
+## v1.3 · 2026-12-30
+
+How does one researcher pick up where another left off? [Section 4.1.1](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=11) follows three contributors from a partial bound on quantum noise to an exact answer. It then traces a construction from one quantum game to a second and follows the proof code back to the first. The Lean4Human snapshot records 5,176 verified results on 29 December 2026. The [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=30) groups affiliations by coauthorship, two-way correspondence and outgoing contact.
+
+The cover lists 48 selected affiliations. The directory records 18 coauthor affiliations, two-way correspondence at another 331 institutions, and outgoing contact at 351. The authors, original study cohorts, benchmark data, table and figure numbering remain unchanged. The source includes the [dated catalogue snapshot](data/overview-2026-12-29.json) and the sources for the cover artwork.
+
+SHA-256 of the 35-page PDF is `cdf7f63e478bfcbe7bdc2beb9beb2668665348d765c43c9b3682b594085762b9`.
+
 ## v1.2 — 2026-12-29
 
 This edition opens with the research programme and adds a [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=2#page=30). Coauthors listed 18 affiliations on joint preprints. We exchanged correspondence with researchers at 330 more institutions and wrote to researchers at another 352. The directory reflects contact through 29 December 2026. The 28-page study dated 3 December remains unchanged. It includes the 20-preprint inventory, the six-domain comparison, the Lean proof audit and the analysis of 25,375 pull requests.

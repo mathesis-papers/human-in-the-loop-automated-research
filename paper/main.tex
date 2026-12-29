@@ -72,36 +72,28 @@ executable review, and scholarly validation\par}
 \vspace{0.9em}
 {\normalsize\authorblock\par}
 \vspace{0.6em}
-3 December 2026
+3 December 2026 \quad$\cdot$\quad Public research update 29 December 2026
 \end{center}
 \vspace{0.5em}
 \begin{abstract}
-Scientific discovery rests on recognizing the boundaries of existing
-knowledge, deciding which questions matter, and establishing truths that a
-scholarly community can inspect and build upon. As foundation models and
-neural theorem provers shift theoretical research from proof scarcity toward
-automated abundance, full autonomy without human guidance or formal grounding
-meets a sharp failure mode: unguided agents generate locally plausible
-``scientific slop'' whose global logic collapses, while unchecked provers emit
-opaque formal code that outpaces human comprehension. Here we introduce a
-verification-centered methodology for human-in-the-loop recursive
-self-improvement in scientific discovery. An open, model-agnostic harness
-keeps authoritative state outside any single model and automates derivation,
-counterexample search, cross-family adversarial critique with executable
-review targets, and four anti-inflation Lean~4 admission gates. Human
-researchers set the direction, redirect false premises and judge the readable
-proof. The loop extends to living domain scholars: each machine-checked result
-reaches them as a readable proof with linked Lean~4 sources, and their checks,
-counterexamples and questions return to the shared state. Every admitted
-result joins a frozen formal base that the next cycle builds on, so the
-research system improves recursively under human direction. As of 3 December
-2026, we have been collaborating with 223 scholars in more than 35 countries,
-and this work has led to 20 arXiv preprints in mathematics, quantum
-information, mathematical physics and theoretical computer science, 19 of them
-coauthored with external scholars, including resolutions of open problems. Of
-1,066 scholars we contacted, 509 replied and 380 returned positive
-assessments. A blinded benchmark, a matched-problem control and gate ablations
-support the design.
+How can researchers build on one another's work with AI while a problem
+is still open? We describe a research process in which people choose the
+questions and judge the arguments, AI agents search for proofs and
+counterexamples, and Lean~4 checks formal submissions. A shared record
+preserves partial results and the questions they leave open. Each accepted
+proof becomes available for the next investigation.
+We evaluate this approach to human-in-the-loop recursive self-improvement
+through a blinded manuscript benchmark, a six-domain comparison, verification
+ablations and an audit of 25,375 completed pull requests.
+The programme brought together 223 scholars at institutions in 38 countries
+and regions for collaboration or research exchange. On 29 December 2026,
+the public Lean4Human catalogue held 5,176 verified results in mathematics
+and physics. We trace two paths through that record. Three accounts
+contributed successive bounds and the exact answer to a question about
+quantum noise. In two quantum games, an idea from the first problem led to
+a counterexample for the second, whose proof supplied lemmas for the first.
+Both cases show what researchers can learn from the steps leading up to
+an accepted proof.
 \end{abstract}
 \vspace{0.5em}
 \noindent\textbf{Keywords:} human-in-the-loop automated research; recursive
@@ -111,24 +103,21 @@ review; scholarly collaboration.
 \setcounter{page}{2}
 
 \section{Introduction}
-Scientific discovery has long been defined by the capacity to locate the
-boundaries of existing knowledge and establish new truths that endure under
-scrutiny. With rapid advances in foundation models and neural theorem provers,
-artificial intelligence is transitioning from a passive conversational
-assistant into an active participant in the research process
-\citep{tao2026age,scientisttwo}. This shift is moving theoretical disciplines
-from proof scarcity toward automated abundance. Yet expanding the scientific
-frontier requires far more than generating fluent manuscripts or formal code at
-speed. Without sustained human involvement and non-circular verification,
-automated research breaks down from two opposite directions. On the informal
-side, autonomous paper generators produce ``scientific slop'': manuscripts
-whose local paragraphs and equations read smoothly while global logic,
-attribution and evidentiary grounding collapse \citep{oh2026slop,societyai}. On
-the formal side, Terence Tao in his 2026 International Congress of
-Mathematicians lecture and the signatories of the Leiden Declaration warn that
-releasing opaque machine proofs without readable exposition or scholarly
-dialogue creates ``proof indigestion'', weakening human comprehension and
-eroding the living communities that sustain a discipline
+How many terms can a bound on quantum noise cover? One contributor found
+an example that put a ceiling on the answer. A second combined that example
+with a new estimate to narrow the answer to two adjacent integers in
+every dimension from three onwards. A third proved that the larger integer
+was correct. We can follow all three contributions because Lean4Human
+keeps the discussion alongside the precise question and the verified proof
+(Section~\ref{sec:public-reuse}).
+
+As AI agents take on more of the work of discovery
+\citep{tao2026age,scientisttwo}, the value of a research record depends on
+what others can check and reuse. Fluent manuscripts can conceal errors in
+logic, evidence and attribution \citep{oh2026slop,societyai}. A machine
+proof can also be hard to understand. Terence Tao and the signatories of
+the Leiden Declaration warn of ``proof indigestion'' when formal results
+appear faster than researchers can explain and assess them
 \citep{tao2026age,leiden2026}.
 
 Existing automated research architectures leave four fundamental requirements
@@ -640,21 +629,28 @@ tracked as distinct scopes. As this review and formal-target automation
 matures, the loop aims to pair every resolved research line with a
 self-contained manuscript and active external collaboration.
 
-The architecture in Section~\ref{sec:architecture} connects machine-checked
-results to scholars through two channels. First, bilingual Chinese and
+The architecture in Section~\ref{sec:architecture} connects researchers
+through three channels. First, bilingual Chinese and
 English living books present each research line in continuously updated,
 human-readable prose where formal
 theorems link to pinned frozen declarations, prose-only arguments state their
-exact status and open problems remain visibly open; corrections update the
+exact status and open problems remain visibly open. Corrections update the
 statement and its dependent exposition in place. Second, direct scholarly
 correspondence shares the original problem context, readable proof and exact
 Lean~4 link with living domain experts, often the authors who posed the open
 problem. Scholars challenge steps, refine hypotheses, identify missing
-literature or enter joint authorship; opt-outs are honoured immediately, and
-authorship, personal and publication decisions remain reserved to humans.
-Section~\ref{sec:scholars} opens the programme outcomes with the resulting
-public preprints and scholar engagement. Section~\ref{sec:case} traces the
-workflow through a 33-hour research run.
+literature or enter joint authorship. We honour opt-outs immediately.
+Researchers retain control of authorship and publication.
+
+Third, \href{https://lean4human.org/en/problems}{Lean4Human} opens the
+discussion before a proof is complete. Each problem links a source question
+to a fixed Lean statement. Anyone can inspect the work, contribute an
+intermediate argument or use an AI agent to pursue the remaining case.
+The discussion records what the contributors tried. The verification record
+identifies the precise statement proved or disproved, the submitted code
+and the account credited with the first accepted solution. Reading the two
+records together reveals contributions that the final attribution alone
+cannot capture (Section~\ref{sec:public-reuse}).
 
 \section{Programme Outcomes and Supporting Analyses}
 \label{sec:results}
@@ -776,6 +772,70 @@ certificate-producing EQT2 equational implication solver with derivations
 replayed inside Lean. \arxiv{2611.01064v1} proves that alternating binary
 words maximize input entropy at every positive length under two deletions and
 from received length five onward under two insertions.
+
+\subsubsection{Open research on Lean4Human}
+\label{sec:public-reuse}
+On 29 December 2026 at 15:37:53 UTC, the
+\href{https://lean4human.org/api/v1/problems/overview}{Lean4Human catalogue}
+listed 7,049 propositions in mathematics and physics. Of these, 3,677 had
+proofs and 1,499 had disproofs, giving 5,176 verified results. The catalogue
+credited 28 distinct GitHub accounts with first accepted solutions.
+These totals include formalizations of known results. We selected two cases
+with explicit references to earlier work and followed those references
+from the public discussions to the accepted proofs.
+
+\paragraph{Three contributions to one bound.}
+In \href{https://arxiv.org/pdf/2009.06666v3\#page=18}{Remark~4.18},
+Caro and Graswald asked how many of the largest singular values of a matrix
+describing quantum noise one can sum while retaining their bound.
+Write $k_*(d)$ for the largest admissible number in dimension $d$.
+On 19 December, \gh{lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/issues/2}{loning}
+used a matrix with a single nonzero entry to show that $k_*(d)\le 2d-2$
+for $d\ge2$. On 26 December,
+\href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/issues/2\#issuecomment-8095955865}{ryanhumesg}
+combined this example with a lower bound of $2d-3$ for every $d\ge3$.
+Only the larger of the two integers remained to be tested.
+On 28 December, \gh{lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/pull/3}{ElonSG}
+cited that discussion and submitted the
+\href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/blob/a3b6913b93cfb345aaaeecea5029e8569cf3c41f/lean/proofs/proposition/Modules/FinalCutoff.lean\#L5-L17}{Lean proof}
+that the upper bound is sharp. The
+\href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/blob/a3b6913b93cfb345aaaeecea5029e8569cf3c41f/lean/proofs/proposition/Modules/Bridge.lean\#L84}{exact answer}
+is $2d-2$ for all $d\ge2$, including $k_*(2)=2$, and $k_*(1)=1$.
+The \href{https://lean4human.org/en/problems/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators}{catalogue entry}
+credits one account with the verified solution. The discussion shows
+how two others isolated the last question.
+
+\paragraph{An idea travels between two proofs.}
+Two questions about
+\href{https://arxiv.org/pdf/2611.19002v1\#page=28}{Bolduc and Jennings' quantum coloring games}
+concern optimal play and the entanglement it requires. On 27 December,
+in a discussion of optimal play, ElonSG proposed a
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/issues/2\#issuecomment-8131157352}{strategy using five vectors}
+for a particular game. To answer the
+\gh{lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/pull/3}{question about entanglement},
+ElonSG enlarged the construction to 65 vectors. In a three-color game,
+the resulting strategy beats every finite-dimensional pure strategy using at most
+$\log_2 3$ ebits of entanglement.
+The \href{https://doi.org/10.5281/zenodo.25701121}{short paper}
+archived on 28 December credits the five-vector example on page~2.
+It also records how a proof agent developed the estimates and drafted the
+paper, a coordinating agent supplied constants and replayed the proof, and
+the submitting author authorized Lean4Human to archive the paper and source
+on Zenodo.
+
+The proof then supplied tools for the
+\gh{lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/pull/3}{first problem}.
+The Hilbert--Schmidt identities in
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/blob/1722ae979342565789c5a193807535bafeaa4513/lean/proofs/proposition/Modules/HS.lean\#L8-L28}{the second proof}
+reappear verbatim and with credit in
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/blob/b54e75e72ac5a5fd6c1a7ab1683df5de6c072312/lean/proofs/proposition/Modules/Coordinates.lean\#L2-L29}{the solution to the first}.
+For certain three-color games, they help prove that
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/blob/b54e75e72ac5a5fd6c1a7ab1683df5de6c072312/lean/proofs/proposition/Modules/Better.lean\#L17-L19}{every finite-dimensional strategy}
+can be beaten by another. Thus no such strategy attains the supremum
+of the winning probabilities. The same account
+submitted both proofs. Here the public record shows how a construction
+led to reusable code, whereas the bound on quantum noise shows how a
+partial result passed between contributors.
 
 \subsection{Instrumented 33-Hour Research Trace}
 \label{sec:case}
@@ -1168,8 +1228,9 @@ declaration-name references in the importing source, with 12,527
 modules directly declaration-referenced by at least one downstream module,
 4,780 by two or more, and 851 core hub modules directly referenced by five or
 more downstream modules (up to 211 dependents for the top statistical-mechanics
-transfer hub). This declaration-level reuse is the measurable form of the
-recursive improvement: later verified results build on earlier ones.
+transfer hub). This measures reuse along internal module dependencies.
+The cases in Section~\ref{sec:public-reuse} trace a different relation,
+namely an explicit reference to an earlier argument or proof.
 
 \FloatBarrier
 
@@ -1271,21 +1332,14 @@ come from the programme's own corpus. Engagement and coauthorship are
 observational.
 
 \subsection{Conclusion}
-Scientific discovery advances fastest when human researchers command direction
-and understanding while automated systems shoulder derivation, refutation and
-machine-checked verification. By uniting human scientific vision (from sharp
-open conjectures to embryonic conceptual intuitions) and expert proof judgment
-with an open model-agnostic harness, anti-inflation Lean~4 admission gates,
-executable review obligations and direct collaboration with living scholars,
-this methodology turns automated proof abundance into durable scientific
-knowledge and makes the research system recursively self-improving under human
-direction: each verified result strengthens the base of the next cycle. The live programme demonstrates the methodology through 20 public
-arXiv preprints (19 coauthored with external scholars and one published by the
-team after external confirmation), 380 scholars returning positive assessments
-and 223 in collaboration or research exchange. Supporting evidence comes from a blinded benchmark of 30 external
-manuscripts, a six-domain matched-problem control (54 evaluations plus
-model-scored checkpoints), two-tier statement and Lean~4 proof-step ablations
-($N=20$ and $N=30$), and a stratified 25,375-PR and 20,674-module public audit.
+Human researchers choose the questions, judge the arguments and decide
+what to publish. AI agents can keep testing conjectures and searching for
+counterexamples while Lean checks the resulting formal proofs. The value
+of keeping this work open begins before a complete proof exists. A bound
+can tell another researcher exactly which case to try. A construction
+proposed for one problem can yield a proof for another and return as code
+that helps settle the first. Preserving those steps alongside the verified
+results lets the next contributor see both what we know and where to begin.
 
 \clearpage
 \appendix
@@ -1470,17 +1524,21 @@ snapshot. Record the accepted digest and each unresolved dependency.
 \endgroup
 
 \section*{Data and code availability}
-Public artifact sources and pinned revisions appear in
-Appendix~\ref{app:repro}, and exact arXiv versions for all programme preprints in
-Appendix~\ref{app:corpus}. Under \code{data/benchmark/}, the repository
-archives all 90 external three-family benchmark JSON responses, the 18-manuscript
-matched-problem control bundle (54 blind evaluations plus pre-specified
-checkpoint audits by Codex under \code{matched6_control/}), the paired longitudinal
+Appendix~\ref{app:repro} identifies the public sources and the revisions we
+examined. Appendix~\ref{app:corpus} lists the version of each arXiv preprint
+in the original study. Section~\ref{sec:public-reuse} links the discussions
+to the corresponding proofs. We preserved the Lean4Human catalogue counts
+for that section in \code{data/overview-2026-12-29.json}.
+
+We archive all 90 responses from the three model families in
+\code{data/benchmark/}. Its \code{matched6_control/} directory contains
+the 54 blind evaluations of 18 manuscripts and the Codex audits of the
+pre-specified checkpoints. The archive also includes the paired longitudinal
 revision records, the $N=20$ statement-level and $N=30$ three-stratum
 mechanistic ablation bundles (including all 20 standalone kernel-verified
 Lean~4 proof-step witnesses under \code{arm5_lean_witnesses/}) and the
 stratified 25,375-PR and 20,674-module public audit
-(\code{exp3_deep_audit.json}; exact filenames in Table~\ref{tab:repro}). All
+(\code{exp3_deep_audit.json}). Table~\ref{tab:repro} lists the filenames. All
 selection, blinding, scoring, Lean-verification and permutation-test scripts
 are archived under \code{scripts/benchmark/}, and
 \code{scripts/render_benchmark.py} generates Table~\ref{tab:benchmark},

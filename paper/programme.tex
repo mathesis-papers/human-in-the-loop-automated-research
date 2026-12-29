@@ -1,4 +1,4 @@
-% Programme cover and institution directory. The paper keeps its original pagination.
+% The programme is the public-facing cover of the research report.
 \usepackage{multicol}
 \newfontfamily\programmeSans{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
 \definecolor{programmeInk}{HTML}{142439}
@@ -8,60 +8,79 @@
   \addfontfeatures{LetterSpace=6}\color{programmeBlue}#1}}
 \newcommand{\programmeRule}{\par\nointerlineskip
   {\color{programmeLight}\hrule height 0.5pt}\nointerlineskip}
-\newcommand{\programmeMotif}{%
-  \tikz[overlay,x=1pt,y=1pt,shift={(400,-90)}]{
-    \foreach \angle in {0,6,...,174}{
-      \draw[programmeBlue!64,line width=0.38pt,rotate=\angle]
-        (0,0) ellipse [x radius=72,y radius=32];
-    }
-    \foreach \angle in {0,20,...,340}{
-      \fill[programmeBlue] (\angle:72) circle[radius=1.35];
-    }
-  }%
-}
+\definecolor{coverInk}{HTML}{111921}
+\definecolor{coverNote}{HTML}{444D55}
+\definecolor{coverHair}{HTML}{BDC8D0}
+\definecolor{coverGold}{HTML}{B4812B}
+\let\coverSans\programmeSans
+\newlength{\coverStep}
+\setlength{\coverStep}{20pt}
+\newcommand{\coverColumn}[1]{%
+  \vbox{\hsize=.478\linewidth\linewidth=\hsize\offinterlineskip
+    \coverSans\fontsize{11.75}{13}\selectfont#1}}
+\newcommand{\coverDivide}{{\color{coverHair}\vrule width .42pt height \dimexpr24\coverStep\relax depth 0pt}}
+\newcommand{\coverEntry}[2]{%
+  \vbox to \coverStep{\vfil\hbox to \linewidth{%
+    \makebox[18.5pt][c]{\raisebox{\dimexpr 3.9pt-.5\height\relax}{%
+      \includegraphics[width=17.6pt,height=13.8pt,keepaspectratio]{marks/#1.png}}}%
+    \hspace{6pt}#2\hfil}\vfil}}
+\newcommand{\coverBand}[1]{%
+  \par\nointerlineskip\hbox to \linewidth{%
+    {\color{coverHair}\leaders\hrule height 3.5pt depth -3pt\hfill}
+    \hspace{11pt}#1\hspace{11pt}%
+    {\color{coverHair}\leaders\hrule height 3.5pt depth -3pt\hfill}}\nointerlineskip}
 \newcommand{\programmeCover}{%
+  \newgeometry{left=0.54in,right=0.54in,top=0.31in,bottom=0.27in}
   \pagenumbering{roman}
   \thispagestyle{empty}
-  \pdfbookmark[0]{Research programme}{programme}
+  \pdfbookmark[0]{Lean4Human}{programme}
   \begingroup
-  \color{programmeInk}\parindent=0pt\parskip=0pt\raggedright
-  \programmeMotif\programmeKicker{RESEARCH PROGRAMME}\hfill
-  {\programmeSans\small 29 December 2026}\par
-  \vspace{20pt}
-  {\fontsize{34}{35}\selectfont\bfseries Human-in-the-Loop\\Automated Research\par}
-  \vspace{10pt}
-  {\fontsize{18}{20}\selectfont\itshape\color{programmeBlue}%
-  Verification-Centered Scientific Discovery\par}
-  \vspace{17pt}
-  \begin{minipage}[t]{0.655\linewidth}
-    \raggedright\fontsize{12.5}{16}\selectfont
-    We work with AI to solve open problems and share
-    proofs that other researchers can check, challenge and build on.
-  \end{minipage}\par
-  \vspace{26pt}
-  \programmeRule
-  \vspace{17pt}
-  {\fontsize{19}{22}\selectfont\bfseries Our research community\par}
-  \vspace{5pt}
-  {\fontsize{11}{14}\selectfont
-    We have coauthored papers or corresponded with researchers at \correspondingCount{} institutions, including these \selectedCount.\par}
-  \vspace{15pt}
-  \coverInstitutions
+  \color{coverInk}\parindent=0pt\parskip=0pt
+  \hbox to \linewidth{%
+    \raisebox{-3.7pt}{\includegraphics[height=17pt]{marks/lean4human.png}}%
+    \hspace{5.5pt}{\coverSans\bfseries\fontsize{12.4}{14}\selectfont Lean4Human}%
+    \hfill{\itshape\fontsize{10.5}{12}\selectfont\color{coverNote}%
+    {\upshape\coverSans\fontsize{8.7}{10}\selectfont\addfontfeatures{LetterSpace=7}RESEARCH PROGRAMME}\hspace{9pt}{\color{coverGold}\rule[-1.4pt]{.85pt}{9.5pt}}%
+    \hspace{9pt}29 December 2026}}
+  \vspace{4pt}{\color{coverHair}\hrule height .55pt}
+  \vspace{18pt}
+  {\centering
+    {\fontsize{25.6}{29}\selectfont\bfseries Human-in-the-Loop Automated Research\par}
+    \vspace{5pt}
+    {\fontsize{19.6}{22}\selectfont\itshape Verification-Centered Scientific Discovery\par}
+    \vspace{11pt}
+    {\fontsize{14}{16}\selectfont Omega%
+    \hspace{7pt}{\color{coverGold}\textperiodcentered}\hspace{7pt}%
+    {\coverSans\fontsize{11}{13}\selectfont\color{coverNote}A Chrono AI project}\par}}
+  \vspace{19pt}
+  \coverBand{{\coverSans\fontsize{8.45}{10}\selectfont\addfontfeatures{LetterSpace=9}%
+    \color{coverNote}COAUTHORS AND CORRESPONDENTS AT SELECTED INSTITUTIONS}}
+  \vspace{9pt}
+  \nointerlineskip\hbox to \linewidth{\coverInstitutions}
+  \vspace{12pt}
+  {\centering\bfseries\fontsize{14}{16}\selectfont Lean4Human\par}
+  \vspace{6pt}
+  {\fontsize{11.8}{14.6}\selectfont
+    Together, we have verified \textbf{5,176 results} in mathematics and physics on Lean4Human.
+    Our research connects scholars across \textbf{38 countries and regions}.
+    We decide which questions to pursue. AI agents keep searching for proofs and counterexamples.
+    Lean~4 checks each proof. With the author’s approval, a verified result can become a paper
+    with its own DOI. Anyone can join us in building a public knowledge graph and pushing
+    the boundaries of what we know.\par}
   \vfill
-  \programmeRule
-  \vspace{11pt}
-  {\programmeSans\bfseries\small
-    \hyperlink{research-paper.0}{Read the paper}\hfill
-    \hyperlink{directory.0}{All \institutionCount{} institutions\enspace$\rightarrow$}\par}
+  \coverBand{{\coverSans\bfseries\fontsize{10.6}{12}\selectfont
+    \href{https://lean4human.org/}{\raisebox{-1.8pt}{\includegraphics[height=10.8pt]{marks/lean4human.png}}\hspace{4pt}lean4human.org}%
+    \hspace{12pt}{\color{coverHair}\rule[-1.5pt]{.55pt}{10pt}}\hspace{12pt}%
+    \href{https://github.com/the-omega-institute/lean4human}{\raisebox{-1.8pt}{\includegraphics[height=10.8pt]{marks/gh.png}}\hspace{4pt}Lean4Human on GitHub}}}
+  \vspace{9pt}
+  {\centering\fontsize{9.6}{11}\selectfont\color{coverNote}\itshape
+    These affiliations refer to individual researchers.\quad
+    \hyperlink{research-paper.0}{Read the paper}\enspace\textperiodcentered\enspace
+    \hyperlink{section.1}{Introduction}\enspace\textperiodcentered\enspace
+    \hyperlink{directory.0}{Institution directory}\par}
   \endgroup
   \clearpage
-}
-\newcommand{\coverColumn}[1]{%
-  \begin{minipage}[t]{.483\linewidth}
-    \raggedright\fontsize{11.5}{13.5}\selectfont
-    \setlength{\parskip}{4pt}\hyphenpenalty=10000
-    #1%
-  \end{minipage}%
+  \restoregeometry
 }
 \newcommand{\institution}[1]{{\interlinepenalty=10000 #1\par}}
 \newcounter{institutionsection}
