@@ -2,7 +2,7 @@
 
 **Methodology manuscript** — open for community feedback, verification checks, and iterative revision.
 
-- [Read the open research edition on Mathesis (v1.3)](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3)
+- [Read the open research edition on Mathesis (v1.4)](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=4)
 - **Zenodo Archive DOI (`v1.0`)**: [`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946) (All-versions Concept DOI: [`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945))
 - **Latest PDF**: [`paper.pdf`](paper.pdf) (35 A4 pages, also mirrored at [`main.pdf`](main.pdf) and [`output/pdf/research-lifecycle.pdf`](output/pdf/research-lifecycle.pdf))
 - **LaTeX Source**: [`paper/main.tex`](paper/main.tex) and [`paper/references.bib`](paper/references.bib) (83 external references)
@@ -77,9 +77,9 @@ Use the [citation metadata](CITATION.cff) or the following BibTeX entry for the 
   author       = {Chew, Chloe and Deng, Abigail and Huang, Zongzhe and Li, Louis and Liang, Rona and Lim, Kai Huei and Lim, Kai Wei and Liu, Yitian and Ma, Haobo and Niu, Wen and Su, Jianwei and Tan, Calvin and Wang, Haylee and Wang, Jason and Wang, Shining and Zhang, Wenlin},
   year         = {2026},
   month        = dec,
-  version      = {v1.3},
+  version      = {v1.4},
   publisher    = {Mathesis},
-  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3}
+  url          = {https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=4}
 }
 ```
 
@@ -87,6 +87,6 @@ Use the [citation metadata](CITATION.cff) or the following BibTeX entry for the 
 
 ### 中文简介
 
-[Mathesis 的 v1.3 开放科研版](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3) 在第 4.1.1 节追踪三位贡献者如何逐步解答一道量子噪声问题，以及两道量子博弈问题如何互相借鉴。原研究数据保持不变。12 月 29 日的独立快照收录 5,176 项核验结果。封面列出 48 家机构，完整目录将 700 家机构按研究者的合著、双向通信和单向联络记录分列。
+[Mathesis 的 v1.4 开放科研版](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=4) 在第 4.1.1 节追踪三位贡献者如何逐步解答一道量子噪声问题，以及两道量子博弈问题如何互相借鉴。原研究数据保持不变。12 月 29 日的独立快照收录 5,176 项核验结果。封面列出 48 家机构，完整目录将 700 家机构按研究者的合著、双向通信和单向联络记录分列。
 
 本仓库为方法学论文《人在回路的自动化科研：以验证为中心的科学发现》的公开源码、实验数据与可复现脚本仓库。`v1.0` 正式版本现已发布于 [Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=1) 并归档至 Zenodo（版本 DOI：[`10.5281/zenodo.24626946`](https://doi.org/10.5281/zenodo.24626946)，全版本 Concept DOI：[`10.5281/zenodo.24626945`](https://doi.org/10.5281/zenodo.24626945)）。欢迎各界学者和合作者直接通过 [GitHub Issues](https://github.com/mathesis-papers/human-in-the-loop-automated-research/issues) 提出修改意见、数学/统计复核意见或补充实验建议；每次阶段性修订将以不可变版本标签（`v1.0`、`v1.1` 等）冻结发布并同步展示至 Mathesis 平台。

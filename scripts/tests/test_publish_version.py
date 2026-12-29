@@ -15,6 +15,7 @@ import zipfile
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import build_paper as build
 import publish_version as pv
 
 
@@ -269,6 +270,26 @@ class MockTransport:
 
 
 class PublishVersionTests(unittest.TestCase):
+    def test_programme_name_is_reserved_for_the_cover(self):
+        texts = build.sources()
+        programme = REPO_ROOT / "paper/programme.tex"
+        manuscript = REPO_ROOT / "paper/main.tex"
+        label = "Lean4Human (The Omega Institute)"
+        self.assertEqual(texts[programme].count(label), 1)
+        self.assertNotIn("Omega Institute", texts[manuscript])
+        for extra in ("The Omega Institute", label):
+            changed = {**texts, manuscript: texts[manuscript].replace(
+                "ChronoAI Pte Ltd, Singapore", f"ChronoAI Pte Ltd, Singapore, {extra}", 1
+            )}
+            with patch.object(build, "sources", return_value=changed):
+                with self.assertRaisesRegex(SystemExit, "Forbidden source string"):
+                    build.audit_sources()
+        for copies in (0, 2):
+            changed = {**texts, programme: texts[programme].replace(label, label * copies)}
+            with patch.object(build, "sources", return_value=changed):
+                with self.assertRaisesRegex(SystemExit, "exactly one"):
+                    build.audit_sources()
+
     def test_deterministic_zip_and_repo_envelope_valid(self):
         zip1 = pv.build_source_zip(REPO_ROOT)
         zip2 = pv.build_source_zip(REPO_ROOT)
@@ -294,20 +315,21 @@ class PublishVersionTests(unittest.TestCase):
         self.assertEqual(envelope["paper"]["kind"], "methodology")
         self.assertEqual(envelope["paper"]["license"], "CC-BY-4.0")
         self.assertEqual(len(envelope["paper"]["authors"]), 16)
+        self.assertNotIn("Omega Institute", json.dumps(envelope["paper"]["authors"]))
         self.assertTrue(envelope["paper"]["abstract"].startswith(
             "How can researchers build on one another's work with AI while a problem is still open?"
         ))
         abstract = manuscript.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
         self.assertEqual(envelope["paper"]["abstract"], " ".join(abstract.replace("~", " ").split()))
-        self.assertEqual(envelope["version"], 3)
-        self.assertEqual(envelope["previous_version"], 2)
-        self.assertEqual(envelope["paper"]["version_label"], "v1.3")
+        self.assertEqual(envelope["version"], 4)
+        self.assertEqual(envelope["previous_version"], 3)
+        self.assertEqual(envelope["paper"]["version_label"], "v1.4")
         self.assertIn("directory of 700 institutions", envelope["paper"]["changelog"])
         for filename in ("programme.tex", "institutions-cover.tex", "institutions.tex"):
             self.assertIn("paper/" + filename, names)
         self.assertEqual(pdf, (REPO_ROOT / "main.pdf").read_bytes())
         self.assertEqual(pdf, (REPO_ROOT / "output/pdf/research-lifecycle.pdf").read_bytes())
-        self.assertEqual(source_name, "source-v3.zip")
+        self.assertEqual(source_name, "source-v4.zip")
         self.assertEqual(envelope["review"]["pdf_sha256"], hashlib.sha256(pdf).hexdigest())
         self.assertEqual(envelope["review"]["source_sha256"], hashlib.sha256(source).hexdigest())
 
@@ -336,11 +358,11 @@ class PublishVersionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             code = pv.main([str(REPO_ROOT), "--out-dir", tmp, "--dry-run"])
             self.assertEqual(code, 0)
-            receipt = json.loads((Path(tmp) / "publication-receipt-v3.json").read_text(encoding="utf-8"))
+            receipt = json.loads((Path(tmp) / "publication-receipt-v4.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["mode"], "dry-run")
             self.assertTrue((Path(tmp) / "paper.pdf").is_file())
-            self.assertTrue((Path(tmp) / "source-v3.zip").is_file())
-            self.assertTrue((Path(tmp) / "zenodo-metadata-v3.json").is_file())
+            self.assertTrue((Path(tmp) / "source-v4.zip").is_file())
+            self.assertTrue((Path(tmp) / "zenodo-metadata-v4.json").is_file())
 
     def test_cli_full_v1_recovery_and_v2_without_leaking_tokens(self):
         mock = MockTransport()
@@ -392,7 +414,6 @@ class PublishVersionTests(unittest.TestCase):
             )
 
             # 3) Replay the historical v2 release with its own predecessor.
-            # The current edition's metadata points at v2 itself.
             with patch.dict(os.environ, env, clear=False):
                 code = pv.main(
                     [
