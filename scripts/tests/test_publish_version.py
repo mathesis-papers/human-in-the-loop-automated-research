@@ -290,7 +290,12 @@ class PublishVersionTests(unittest.TestCase):
         ))
         self.assertEqual(envelope["version"], 2)
         self.assertEqual(envelope["previous_version"], 1)
-        self.assertEqual(envelope["paper"]["version_label"], "v1.1")
+        self.assertEqual(envelope["paper"]["version_label"], "v1.2")
+        self.assertIn("directory of 700 institutions", envelope["paper"]["changelog"])
+        for filename in ("programme.tex", "institutions-cover.tex", "institutions.tex"):
+            self.assertIn("paper/" + filename, names)
+        self.assertEqual(pdf, (REPO_ROOT / "main.pdf").read_bytes())
+        self.assertEqual(pdf, (REPO_ROOT / "output/pdf/research-lifecycle.pdf").read_bytes())
         self.assertEqual(source_name, "source-v2.zip")
         self.assertEqual(envelope["review"]["pdf_sha256"], hashlib.sha256(pdf).hexdigest())
         self.assertEqual(envelope["review"]["source_sha256"], hashlib.sha256(source).hexdigest())

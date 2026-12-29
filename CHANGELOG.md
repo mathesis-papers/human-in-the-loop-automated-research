@@ -2,6 +2,14 @@
 
 All notable immutable versions of *Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery* are documented here.
 
+## v1.2 — 2026-12-29
+
+This edition opens with the research programme and adds a [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=2#page=30). Coauthors listed 18 affiliations on joint preprints. We exchanged correspondence with researchers at 330 more institutions and wrote to researchers at another 352. The directory reflects contact through 29 December 2026. The 28-page study dated 3 December remains unchanged. It includes the 20-preprint inventory, the six-domain comparison, the Lean proof audit and the analysis of 25,375 pull requests.
+
+The research paper occupies physical pages 2–29, with its original page numbers. The cover lists 46 institutions and links to the full directory on physical pages 30–35. Institution names in the first group link to the joint preprints on arXiv. Each institution appears once. The original study counts individual scholars. The original authors and their affiliations remain on the title page.
+
+SHA-256 of the 35-page PDF is `442a2947b57863bfd0c1c3a4737583d34fcf2ee0ac450bb7e7d6f285a03d9d46`.
+
 ## v1.1 — 2026-12-03
 
 Strengthened matched-problem controls, Lean 4 proof-step verification ablation, and stratified repository audit (`28` A4 pages, SHA-256 `837d5ad0f6d8f4101cc73b9330d155c890890f5538b384343742137e29c2c7a9`; resolves Issues #1, #2, #3).
