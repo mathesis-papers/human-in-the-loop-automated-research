@@ -2,6 +2,12 @@
 
 All notable immutable versions of *Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery* are documented here.
 
+## v1.4 · 2026-12-30
+
+The [programme cover](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=4#page=1) now identifies the project as Lean4Human (The Omega Institute). The study, authors, affiliations and [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=4#page=30) are unchanged.
+
+SHA-256 of the 35-page PDF is `acb9027dbc7b696e8407fe50b5a94c2cd2e082ddadfe89403d792b7e57be4ebf`.
+
 ## v1.3 · 2026-12-30
 
 How does one researcher pick up where another left off? [Section 4.1.1](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=11) follows three contributors from a partial bound on quantum noise to an exact answer. It then traces a construction from one quantum game to a second and follows the proof code back to the first. The Lean4Human snapshot records 5,176 verified results on 29 December 2026. The [directory of 700 institutions](https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/human-in-the-loop-automated-research/files/pdf?version=3#page=30) groups affiliations by coauthorship, two-way correspondence and outgoing contact.

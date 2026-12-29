@@ -51,6 +51,17 @@ FORBIDDEN = re.compile(
     re.IGNORECASE,
 )
 
+# Permit the project name once on the programme cover. All other pages,
+# affiliations, references and metadata still use the full audit.
+PROGRAMME_NAME = "Lean4Human (The Omega Institute)"
+
+
+def without_programme_name(cover):
+    if cover.count(PROGRAMME_NAME) != 1:
+        raise SystemExit("Expected exactly one Lean4Human project label on the cover.")
+    return cover.replace(PROGRAMME_NAME, "", 1)
+
+
 LOCKED_AI_STATEMENT = (
     "In preparing this manuscript, the authors used AI tools "
     "(ChatGPT Pro, Codex, Claude and Gemini) for literature search, "
@@ -82,7 +93,10 @@ def sources():
 
 def audit_sources():
     texts = sources()
-    source = "\n".join(texts.values())
+    source = "\n".join(
+        without_programme_name(text) if path == ROOT / "paper/programme.tex" else text
+        for path, text in texts.items()
+    )
     main_source = texts[ROOT / "paper/main.tex"]
     bibliography = (ROOT / "paper/references.bib").read_text()
     authorblock = re.search(r"\\newcommand\{\\authorblock\}\{%.*?\n\n", main_source, re.S)
@@ -199,11 +213,14 @@ def main():
     info = subprocess.check_output([executable("pdfinfo"), str(pdf)], env=env, text=True)
     extracted = subprocess.check_output([executable("pdftotext"), "-layout", str(pdf), "-"],
                                         env=env, text=True)
-    if raw_plus_08 or FORBIDDEN.search(info + extracted):
+    pages = extracted.split("\f")
+    if not any(line.strip() == PROGRAMME_NAME for line in pages[0].splitlines()):
+        raise SystemExit("Expected a standalone Lean4Human project label on the cover.")
+    audited = "\f".join([info, without_programme_name(pages[0]), *pages[1:]])
+    if raw_plus_08 or FORBIDDEN.search(audited):
         raise SystemExit("Forbidden PDF text or metadata.")
     if "—" in extracted:
         raise SystemExit("Remove em-dashes from rendered PDF text.")
-    pages = extracted.split("\f")
     if ("RESEARCH PROGRAMME" not in pages[0] or "Chloe Chew" in pages[0]
             or "Keywords:" not in pages[1] or "Chloe Chew" not in pages[1]
             or re.search(r"\b1\s+Introduction\b", pages[1])

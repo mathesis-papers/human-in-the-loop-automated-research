@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you cite this methodology manuscript or its archived benchmark artifacts, please use the metadata below."
 title: "Human-in-the-Loop Automated Research: Verification-Centered Scientific Discovery"
-version: "1.3"
+version: "1.4"
 date-released: "2026-12-30"
-url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/human-in-the-loop-automated-research?version=4"
 license: CC-BY-4.0
 repository-code: "https://github.com/mathesis-papers/human-in-the-loop-automated-research"
 authors:
